@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/shell.css';
 import App from './App';
 import { AppStateProvider } from './hooks/useAppState';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import Home from './pages/Home';
 
 const FundDetail = lazy(() => import('./pages/FundDetail'));
@@ -62,10 +63,12 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <AppStateProvider>
-        <RouterProvider router={router} />
-      </AppStateProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AppStateProvider>
+          <RouterProvider router={router} />
+        </AppStateProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

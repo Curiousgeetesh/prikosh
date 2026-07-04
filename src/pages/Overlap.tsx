@@ -100,11 +100,24 @@ function FundSlot({
   onPick: (c: number | null) => void;
   accent: string;
 }) {
-  const { data: fund } = useFund(picked);
+  const { data: fund, isError } = useFund(picked);
   return (
     <div className="card card-pad" style={{ borderTop: `3px solid ${accent}` }}>
       <label className="field-label">{title}</label>
-      {picked && fund ? (
+      {picked && isError ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <span className="muted" style={{ fontSize: 13.5 }}>
+            Couldn’t load this fund’s data — pick another.
+          </span>
+          <button
+            className="btn btn-ghost"
+            style={{ padding: '4px 10px', fontSize: 12.5, marginLeft: 'auto' }}
+            onClick={() => onPick(null)}
+          >
+            Change
+          </button>
+        </div>
+      ) : picked && fund ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <strong style={{ fontSize: 14.5 }}>{tidySchemeName(fund.meta.schemeName)}</strong>
           <button

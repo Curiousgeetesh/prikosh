@@ -42,6 +42,7 @@ export interface FundNavData {
 
 export interface KuveraMeta {
   expenseRatio: number | null;
+  expenseRatioDate: string | null;
   aumCr: number | null;
   fundManagers: string[];
   fundRating: number | null;
@@ -49,7 +50,35 @@ export interface KuveraMeta {
   volatility: number | null;
   category: string | null;
   investmentObjective: string | null;
+  sipMin: number | null;
+  lumpMin: number | null;
+  portfolioTurnover: number | null;
+  maturityType: string | null;
+  /** AMC's official scheme-document page (SID/KIM) */
+  schemeDocsUrl: string | null;
   returns: { year1: number | null; year3: number | null; year5: number | null; inception: number | null };
+}
+
+/** Factsheet fields captured from AMC monthly disclosures (via the pipeline). */
+export interface Factsheet {
+  benchmark: string | null;
+  exitLoad: string | null;
+  launchDate: string | null;
+  minInvestment: number | null;
+  minSip: number | null;
+  registrar: string | null;
+  schemeDocUrl: string | null;
+  categoryAvg: { y1: number | null; y3: number | null; y5: number | null } | null;
+}
+
+let factsheetsPromise: Promise<Record<string, Factsheet> | null> | null = null;
+
+export async function getFactsheet(schemeCode: number): Promise<Factsheet | null> {
+  factsheetsPromise ??= import('../data/factsheets.json')
+    .then((m) => (m.default as { funds: Record<string, Factsheet> }).funds)
+    .catch(() => null);
+  const all = await factsheetsPromise;
+  return all?.[String(schemeCode)] ?? null;
 }
 
 async function getJSON<T>(url: string, timeoutMs = 20_000): Promise<T> {
@@ -196,8 +225,15 @@ export async function getKuveraMeta(schemeName: string): Promise<KuveraMeta | nu
     };
     const returns = (k.returns ?? {}) as Record<string, unknown>;
     const aumRaw = num(k.aum);
+    const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
     return {
       expenseRatio: num(k.expense_ratio),
+      expenseRatioDate: str(k.expense_ratio_date),
+      sipMin: num(k.sip_min),
+      lumpMin: num(k.lump_min),
+      portfolioTurnover: num(k.portfolio_turnover),
+      maturityType: str(k.maturity_type),
+      schemeDocsUrl: str(k.detail_info),
       aumCr: aumRaw !== null ? aumRaw / 10 : null, // Kuvera reports ₹ million
       fundManagers:
         typeof k.fund_manager === 'string'

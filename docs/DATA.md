@@ -69,3 +69,15 @@ For funds not in `holdings.json`, the client tries
 `https://mfdata.in/api/v1/schemes/<code>/holdings` directly and then through
 public CORS proxies (allorigins, corsproxy.io) — best-effort with a clear
 empty-state when unavailable.
+
+## Validation
+
+- `npm test` — golden tests for every formula in `analytics.ts` (offline).
+- `npm run validate` — recomputes trailing returns from raw MFAPI NAV series
+  and asserts they match Kuvera's independently published returns for a
+  spread of real funds (equity/small-cap/mid-cap/index). Run after any change
+  to parsing or return math, and periodically in CI.
+- `factsheets.json` — benchmark, exit load, launch date, minimums, registrar
+  and category-average returns per bundled fund, from Groww disclosures
+  (`npm run build:data:factsheets`, run after `build:data`). Popular
+  non-leader funds are included via `POPULAR_EXTRAS` in the enrichment script.

@@ -1,6 +1,6 @@
 /** TanStack Query hooks around the data sources. NAV data is cached for an hour. */
 import { useQuery } from '@tanstack/react-query';
-import { getFund, getHoldings, getKuveraMeta, searchFunds } from '../lib/api';
+import { getFactsheet, getFund, getHoldings, getKuveraMeta, searchFunds } from '../lib/api';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -30,6 +30,15 @@ export function useFundSearch(query: string) {
     enabled: query.trim().length >= 2,
     staleTime: HOUR,
     placeholderData: (prev) => prev,
+  });
+}
+
+export function useFactsheet(schemeCode: number | null) {
+  return useQuery({
+    queryKey: ['factsheet', schemeCode],
+    queryFn: () => getFactsheet(schemeCode!),
+    enabled: schemeCode !== null,
+    staleTime: Infinity, // bundled data — changes only with a redeploy
   });
 }
 

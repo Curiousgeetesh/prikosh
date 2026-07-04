@@ -122,8 +122,10 @@ export default function Leaders() {
             <motion.div
               key={f.name}
               className="card card-lift"
+              layout
               initial={{ opacity: 0, x: -14 }}
               animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 14 }}
               transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 display: 'grid',

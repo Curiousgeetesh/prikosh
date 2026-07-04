@@ -6,6 +6,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useQueryClient } from '@tanstack/react-query';
+import { getFund } from '../lib/api';
 import { useFundSearch } from '../hooks/useFundData';
 import { isIndexReady, loadSchemeIndex, searchIndex, type SchemeEntry } from '../lib/searchIndex';
 import { tidySchemeName } from '../lib/format';
@@ -27,6 +29,15 @@ export function FundSearchBox({
   const [indexReady, setIndexReady] = useState(isIndexReady);
   const [remoteQuery, setRemoteQuery] = useState('');
   const wrapRef = useRef<HTMLDivElement>(null);
+  const queryClient = useQueryClient();
+
+  // hovering a suggestion warms its NAV history, so the fund page opens instantly
+  const prefetch = (code: number) =>
+    queryClient.prefetchQuery({
+      queryKey: ['fund', code],
+      queryFn: () => getFund(code),
+      staleTime: 30 * 60 * 1000,
+    });
 
   // warm the instant index as soon as any search box mounts
   useEffect(() => {
@@ -134,7 +145,10 @@ export function FundSearchBox({
             {shown.map((r, i) => (
               <li key={r.schemeCode}>
                 <button
-                  onMouseEnter={() => setHighlight(i)}
+                  onMouseEnter={() => {
+                    setHighlight(i);
+                    prefetch(r.schemeCode);
+                  }}
                   onClick={() => pick(r.schemeCode, r.schemeName)}
                   style={{
                     display: 'block',

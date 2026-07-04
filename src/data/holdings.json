@@ -12388,6 +12388,595 @@
     }
    ]
   },
+  "118825": {
+   "name": "Mirae Asset Large Cap Fund - Direct Plan - Growth",
+   "amc": "Mirae Asset Mutual Fund",
+   "category": "Large Cap",
+   "portfolioDate": "2026-05-30T18:30:00.000Z",
+   "holdings": [
+    {
+     "name": "HDFC Bank Ltd",
+     "weight": 8.95544448,
+     "sector": "Financial",
+     "id": "hdfc-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "weight": 8.19300503,
+     "sector": "Financial",
+     "id": "icici-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Reliance Industries Ltd",
+     "weight": 5.39979595,
+     "sector": "Energy & Utilities",
+     "id": "reliance-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "weight": 5.31590161,
+     "sector": "Technology",
+     "id": "bharti-airtel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Infosys Ltd",
+     "weight": 4.07639449,
+     "sector": "Technology",
+     "id": "infosys-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Larsen & Toubro Ltd",
+     "weight": 3.57216352,
+     "sector": "Industrials",
+     "id": "larsen-toubro-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "weight": 3.46414867,
+     "sector": "Financial",
+     "id": "axis-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "State Bank of India",
+     "weight": 2.92612098,
+     "sector": "Financial",
+     "id": "state-bank-of-india",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zomato Ltd",
+     "weight": 2.55038405,
+     "sector": "Technology",
+     "id": "zomato-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Maruti Suzuki India Ltd",
+     "weight": 2.43241096,
+     "sector": "Consumer Discretionary",
+     "id": "maruti-suzuki-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra & Mahindra Ltd",
+     "weight": 2.42936817,
+     "sector": "Consumer Discretionary",
+     "id": "mahindra-mahindra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ITC Ltd",
+     "weight": 2.41830839,
+     "sector": "Consumer Staples",
+     "id": "itc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Consultancy Services Ltd",
+     "weight": 2.09196655,
+     "sector": "Technology",
+     "id": "tata-consultancy-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Shriram Transport Finance Company Ltd",
+     "weight": 1.79455442,
+     "sector": "Financial",
+     "id": "shriram-transport-finance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Kotak Mahindra Bank Ltd",
+     "weight": 1.69905747,
+     "sector": "Financial",
+     "id": "kotak-mahindra-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Asian Paints Ltd",
+     "weight": 1.61165924,
+     "sector": "Materials",
+     "id": "asian-paints-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Britannia Industries Ltd",
+     "weight": 1.449317,
+     "sector": "Consumer Staples",
+     "id": "britannia-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Apollo Hospitals Enterprise Ltd",
+     "weight": 1.3940637,
+     "sector": "Healthcare",
+     "id": "apollo-hospitals-enterprise-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "One 97 Communications Ltd",
+     "weight": 1.35714088,
+     "sector": "Industrials",
+     "id": "one-communications-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Finance Ltd",
+     "weight": 1.34804515,
+     "sector": "Financial",
+     "id": "bajaj-finance-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sun Pharmaceutical Industries Ltd",
+     "weight": 1.32489752,
+     "sector": "Healthcare",
+     "id": "sun-pharmaceutical-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Eicher Motors Ltd",
+     "weight": 1.31180284,
+     "sector": "Consumer Discretionary",
+     "id": "eicher-motors-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Repo",
+     "weight": 1.29798998,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "HDFC Life Insurance Co Ltd",
+     "weight": 1.28643965,
+     "sector": "Financial",
+     "id": "hdfc-standard-life-insurance-co-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Varun Beverages Ltd",
+     "weight": 1.26653484,
+     "sector": "Consumer Staples",
+     "id": "varun-beverages-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "NTPC Ltd",
+     "weight": 1.25718468,
+     "sector": "Energy & Utilities",
+     "id": "ntpc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Godrej Consumer Products Ltd",
+     "weight": 1.24354639,
+     "sector": "Consumer Staples",
+     "id": "godrej-consumer-products-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharat Petroleum Corporation Ltd",
+     "weight": 1.13417424,
+     "sector": "Energy & Utilities",
+     "id": "bharat-petroleum-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Ambuja Cements Ltd",
+     "weight": 1.1155177,
+     "sector": "Materials",
+     "id": "ambuja-cements-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "JSW Energy Ltd",
+     "weight": 1.09750293,
+     "sector": "Energy & Utilities",
+     "id": "jsw-energy-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Titan Company Ltd",
+     "weight": 0.99628998,
+     "sector": "Consumer Discretionary",
+     "id": "titan-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Adani Ports and Special Economic Zone Ltd",
+     "weight": 0.98720433,
+     "sector": "Industrials",
+     "id": "adani-ports-and-special-economic-zone-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Siemens Energy India Ltd",
+     "weight": 0.97096286,
+     "sector": "Energy & Utilities",
+     "id": "siemens-energy-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Pidilite Industries Ltd",
+     "weight": 0.97003032,
+     "sector": "Materials",
+     "id": "pidilite-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SBI Life Insurance Company Ltd",
+     "weight": 0.96816787,
+     "sector": "Financial",
+     "id": "sbi-life-insurance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Trent Ltd",
+     "weight": 0.89555166,
+     "sector": "Consumer Discretionary",
+     "id": "trent-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "The Indian Hotels Company Ltd",
+     "weight": 0.88970115,
+     "sector": "Consumer Discretionary",
+     "id": "the-indian-hotels-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dr. Reddy's Laboratories Ltd",
+     "weight": 0.86585284,
+     "sector": "Healthcare",
+     "id": "dr-reddys-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Macrotech Developers Ltd",
+     "weight": 0.8199245,
+     "sector": "Real Estate",
+     "id": "lodha-developers-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sona BLW Precision Forgings Ltd",
+     "weight": 0.81772007,
+     "sector": "Consumer Discretionary",
+     "id": "sona-blw-precision-forgings-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Siemens Ltd",
+     "weight": 0.72039942,
+     "sector": "Diversified",
+     "id": "siemens-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Gland Pharma Ltd",
+     "weight": 0.68737208,
+     "sector": "Healthcare",
+     "id": "gland-pharma-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Power Finance Corporation Ltd",
+     "weight": 0.68224611,
+     "sector": "Financial",
+     "id": "power-finance-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indusind Bank Ltd",
+     "weight": 0.6561658,
+     "sector": "Financial",
+     "id": "indusind-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Kalpataru Power Transmission Ltd",
+     "weight": 0.60204959,
+     "sector": "Industrials",
+     "id": "kalpataru-power-transmission-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "FSN E-Commerce Ventures Ltd",
+     "weight": 0.57752529,
+     "sector": "Consumer Discretionary",
+     "id": "fsn-ecommerce-ventures-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Jindal Steel & Power Ltd",
+     "weight": 0.54537903,
+     "sector": "Materials",
+     "id": "jindal-steel-power-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Swiggy Ltd.",
+     "weight": 0.53520829,
+     "sector": "Technology",
+     "id": "swiggy-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Hindustan Unilever Ltd",
+     "weight": 0.52556045,
+     "sector": "Consumer Staples",
+     "id": "hindustan-unilever-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Gujarat Fluorochemicals Ltd",
+     "weight": 0.52009702,
+     "sector": "Materials",
+     "id": "inox-fluorochemicals-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mphasis Ltd",
+     "weight": 0.48685186,
+     "sector": "Technology",
+     "id": "mphasis-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Interglobe Aviation Ltd",
+     "weight": 0.48294365,
+     "sector": "Industrials",
+     "id": "interglobe-aviation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Crompton Greaves Consumer Electricals Ltd",
+     "weight": 0.46423272,
+     "sector": "Consumer Discretionary",
+     "id": "crompton-greaves-consumer-electricals-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Avenue Supermarts Ltd",
+     "weight": 0.46312136,
+     "sector": "Consumer Staples",
+     "id": "avenue-supermarts-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Timken India Ltd",
+     "weight": 0.46031469,
+     "sector": "Industrials",
+     "id": "timken-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Billionbrains Garage Ventures Ltd.",
+     "weight": 0.44505777,
+     "sector": "Financial",
+     "id": "billionbrains-garage-ventures-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Solar Industries India Ltd",
+     "weight": 0.43399321,
+     "sector": "Materials",
+     "id": "solar-industries-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "DLF Ltd",
+     "weight": 0.37126175,
+     "sector": "Real Estate",
+     "id": "dlf-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "EPL Ltd",
+     "weight": 0.32346061,
+     "sector": "Materials",
+     "id": "essel-propack-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "KPIT Technologies Ltd",
+     "weight": 0.31799797,
+     "sector": "Technology",
+     "id": "kpit-engineering-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "GAIL (India) Ltd",
+     "weight": 0.31197156,
+     "sector": "Energy & Utilities",
+     "id": "gail-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Titagarh Wagons Ltd",
+     "weight": 0.28860691,
+     "sector": "Industrials",
+     "id": "titagarh-wagons-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Lenskart Solutions Ltd.",
+     "weight": 0.26886049,
+     "sector": "Consumer Discretionary",
+     "id": "lenskart-solutions-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indian Energy Exchange Ltd",
+     "weight": 0.26562669,
+     "sector": "Financial",
+     "id": "indian-energy-exchange-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Ultratech Cement Ltd",
+     "weight": 0.25131452,
+     "sector": "Materials",
+     "id": "ultratech-cement-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sobha Ltd",
+     "weight": 0.25113809,
+     "sector": "Real Estate",
+     "id": "sobha-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Power Ltd",
+     "weight": 0.25073616,
+     "sector": "Industrials",
+     "id": "talwandi-sabo-power-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Oil and Gas Ltd",
+     "weight": 0.25073616,
+     "sector": "Energy & Utilities",
+     "id": "malco-energy-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Aluminium Metal Ltd",
+     "weight": 0.25073616,
+     "sector": "Materials",
+     "id": "vedanta-aluminium-metal-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Iron And Steel Ltd",
+     "weight": 0.25073616,
+     "sector": "Materials",
+     "id": "vedanta-iron-and-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SKF India (Industrial) Ltd",
+     "weight": 0.2482919,
+     "sector": "Industrials",
+     "id": "skf-india-industrial-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Oil & Natural Gas Corporation Ltd",
+     "weight": 0.20566236,
+     "sector": "Energy & Utilities",
+     "id": "oil-natural-gas-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Steel Ltd",
+     "weight": 0.19770771,
+     "sector": "Materials",
+     "id": "tata-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Restaurant Brands Asia Ltd",
+     "weight": 0.19575134,
+     "sector": "Consumer Discretionary",
+     "id": "burger-king-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mirae Asset Liquid Fund Direct- Growth",
+     "weight": 0.16842674,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "MF"
+    },
+    {
+     "name": "Gujarat Gas Ltd",
+     "weight": 0.13713185,
+     "sector": "Energy & Utilities",
+     "id": "gujarat-gas-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Chemplast Sanmar Ltd",
+     "weight": 0.11734776,
+     "sector": "Materials",
+     "id": "chemplast-sanmar-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ABB India Ltd",
+     "weight": 0.05477787,
+     "sector": "Industrials",
+     "id": "abb-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Britannia Industries Ltd Futures",
+     "weight": 0.02479378,
+     "sector": "Consumer Staples",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cipla Ltd",
+     "weight": 0.00102301,
+     "sector": "Healthcare",
+     "id": "cipla-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharat Electronics Ltd",
+     "weight": 0.00009604,
+     "sector": "Industrials",
+     "id": "bharat-electronics-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "L&T Finance Holdings Ltd",
+     "weight": 0.00006473,
+     "sector": "Financial",
+     "id": "lt-finance-holdings-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Torrent Pharmaceuticals Ltd",
+     "weight": 0.00000106,
+     "sector": "Healthcare",
+     "id": "torrent-pharmaceuticals-ltd",
+     "nature": "EQUITY"
+    }
+   ]
+  },
   "118935": {
    "name": "HDFC Value Growth Direct Plan",
    "amc": "HDFC Mutual Fund",
@@ -15944,6 +16533,553 @@
      "weight": 0.00000442,
      "sector": "Industrials",
      "id": "ags-transact-technologies",
+     "nature": "EQUITY"
+    }
+   ]
+  },
+  "118989": {
+   "name": "HDFC Mid Cap Fund - Growth Option - Direct Plan",
+   "amc": "HDFC Mutual Fund",
+   "category": "Mid Cap",
+   "portfolioDate": "2026-05-30T18:30:00.000Z",
+   "holdings": [
+    {
+     "name": "Repo",
+     "weight": 7.68,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "Max Financial Services Ltd",
+     "weight": 4.49,
+     "sector": "Financial",
+     "id": "max-financial-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "AU Small Finance Bank Ltd",
+     "weight": 4.01,
+     "sector": "Financial",
+     "id": "au-small-finance-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "The Federal Bank Ltd",
+     "weight": 3.79,
+     "sector": "Financial",
+     "id": "the-federal-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Balkrishna Industries Ltd",
+     "weight": 3.25,
+     "sector": "Consumer Discretionary",
+     "id": "balkrishna-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indian Bank",
+     "weight": 3.15,
+     "sector": "Financial",
+     "id": "indian-bank",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Glenmark Pharmaceuticals Ltd",
+     "weight": 3.13,
+     "sector": "Healthcare",
+     "id": "glenmark-pharmaceuticals-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Fortis Healthcare Ltd",
+     "weight": 3.09,
+     "sector": "Healthcare",
+     "id": "fortis-healthcare-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vishal Mega Mart Ltd.",
+     "weight": 2.83,
+     "sector": "Consumer Staples",
+     "id": "vishal-mega-mart-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Ipca Laboratories Ltd",
+     "weight": 2.83,
+     "sector": "Healthcare",
+     "id": "ipca-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cummins India Ltd",
+     "weight": 2.72,
+     "sector": "Industrials",
+     "id": "cummins-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Marico Ltd",
+     "weight": 2.55,
+     "sector": "Consumer Staples",
+     "id": "marico-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Coforge Ltd",
+     "weight": 2.28,
+     "sector": "Technology",
+     "id": "niit-technologies-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Communications Ltd",
+     "weight": 2.25,
+     "sector": "Technology",
+     "id": "tata-communications-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Hindustan Petroleum Corporation Ltd",
+     "weight": 2.25,
+     "sector": "Energy & Utilities",
+     "id": "hindustan-petroleum-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra & Mahindra Financial Services Ltd",
+     "weight": 1.99,
+     "sector": "Financial",
+     "id": "mahindra-mahindra-financial-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Aurobindo Pharma Ltd",
+     "weight": 1.96,
+     "sector": "Healthcare",
+     "id": "aurobindo-pharma-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Jindal Steel & Power Ltd",
+     "weight": 1.82,
+     "sector": "Materials",
+     "id": "jindal-steel-power-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Persistent Systems Ltd",
+     "weight": 1.79,
+     "sector": "Technology",
+     "id": "persistent-systems-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Alkem Laboratories Ltd",
+     "weight": 1.79,
+     "sector": "Healthcare",
+     "id": "alkem-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Apollo Tyres Ltd",
+     "weight": 1.7,
+     "sector": "Consumer Discretionary",
+     "id": "apollo-tyres-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dabur India Ltd",
+     "weight": 1.68,
+     "sector": "Consumer Staples",
+     "id": "dabur-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "PB Fintech Ltd",
+     "weight": 1.59,
+     "sector": "Financial",
+     "id": "pb-fintech-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mphasis Ltd",
+     "weight": 1.57,
+     "sector": "Technology",
+     "id": "mphasis-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Union Bank of India",
+     "weight": 1.55,
+     "sector": "Financial",
+     "id": "union-bank-of-india",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "AIA Engineering Ltd",
+     "weight": 1.54,
+     "sector": "Industrials",
+     "id": "aia-engineering-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Delhivery Ltd",
+     "weight": 1.47,
+     "sector": "Industrials",
+     "id": "delhivery-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Gland Pharma Ltd",
+     "weight": 1.46,
+     "sector": "Healthcare",
+     "id": "gland-pharma-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "United Spirits Ltd",
+     "weight": 1.42,
+     "sector": "Consumer Staples",
+     "id": "united-spirits-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bosch Ltd",
+     "weight": 1.4,
+     "sector": "Consumer Discretionary",
+     "id": "bosch-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharat Forge Ltd",
+     "weight": 1.29,
+     "sector": "Consumer Discretionary",
+     "id": "bharat-forge-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Karur Vysya Bank Ltd",
+     "weight": 1.18,
+     "sector": "Financial",
+     "id": "karur-vysya-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Star Health & Allied Insurance Co. Ltd",
+     "weight": 1.12,
+     "sector": "Financial",
+     "id": "star-health-and-allied-insurance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Nippon Life India Asset Management Ltd",
+     "weight": 1.12,
+     "sector": "Financial",
+     "id": "reliance-nippon-life-asset-management-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zomato Ltd",
+     "weight": 1.03,
+     "sector": "Technology",
+     "id": "zomato-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indusind Bank Ltd",
+     "weight": 1.01,
+     "sector": "Financial",
+     "id": "indusind-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "The Indian Hotels Company Ltd",
+     "weight": 0.95,
+     "sector": "Consumer Discretionary",
+     "id": "the-indian-hotels-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Coromandel International Ltd",
+     "weight": 0.89,
+     "sector": "Materials",
+     "id": "coromandel-international-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indraprastha Gas Ltd",
+     "weight": 0.84,
+     "sector": "Energy & Utilities",
+     "id": "indraprastha-gas-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Godrej Consumer Products Ltd",
+     "weight": 0.84,
+     "sector": "Consumer Staples",
+     "id": "godrej-consumer-products-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Escorts Kubota Ltd",
+     "weight": 0.84,
+     "sector": "Industrials",
+     "id": "escorts-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Crompton Greaves Consumer Electricals Ltd",
+     "weight": 0.83,
+     "sector": "Consumer Discretionary",
+     "id": "crompton-greaves-consumer-electricals-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Timken India Ltd",
+     "weight": 0.82,
+     "sector": "Industrials",
+     "id": "timken-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "HEXAWARE TECHNOLOGIES LIMITED EQ NEW FV RS.2/-",
+     "weight": 0.78,
+     "sector": "Technology",
+     "id": "hexaware-technologies-limited",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ACC Ltd",
+     "weight": 0.68,
+     "sector": "Materials",
+     "id": "acc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "City Union Bank Ltd",
+     "weight": 0.66,
+     "sector": "Financial",
+     "id": "city-union-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Redington Ltd",
+     "weight": 0.65,
+     "sector": "Technology",
+     "id": "redington-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sundram Fasteners Ltd",
+     "weight": 0.64,
+     "sector": "Industrials",
+     "id": "sundram-fasteners-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sona BLW Precision Forgings Ltd",
+     "weight": 0.63,
+     "sector": "Consumer Discretionary",
+     "id": "sona-blw-precision-forgings-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dixon Technologies (India) Ltd",
+     "weight": 0.61,
+     "sector": "Consumer Discretionary",
+     "id": "dixon-technologies-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Supreme Industries Ltd",
+     "weight": 0.6,
+     "sector": "Materials",
+     "id": "supreme-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SKF India (Industrial) Ltd",
+     "weight": 0.52,
+     "sector": "Industrials",
+     "id": "skf-india-industrial-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Gujarat Fluorochemicals Ltd",
+     "weight": 0.52,
+     "sector": "Materials",
+     "id": "inox-fluorochemicals-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "KEC International Ltd",
+     "weight": 0.46,
+     "sector": "Diversified",
+     "id": "kec-international-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SKF India Ltd",
+     "weight": 0.4,
+     "sector": "Industrials",
+     "id": "skf-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Arvind Ltd",
+     "weight": 0.4,
+     "sector": "Consumer Discretionary",
+     "id": "arvind-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Aarti Industries Ltd",
+     "weight": 0.38,
+     "sector": "Materials",
+     "id": "aarti-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cholamandalam Financial Holdings Ltd",
+     "weight": 0.37,
+     "sector": "Financial",
+     "id": "ti-financial-holdings-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vardhman Textiles Ltd",
+     "weight": 0.37,
+     "sector": "Consumer Discretionary",
+     "id": "vardhman-textiles-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vesuvius India Ltd",
+     "weight": 0.35,
+     "sector": "Industrials",
+     "id": "vesuvius-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Oracle Financial Services Software Ltd",
+     "weight": 0.35,
+     "sector": "Technology",
+     "id": "oracle-financial-services-software-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Aster DM Healthcare Ltd",
+     "weight": 0.35,
+     "sector": "Healthcare",
+     "id": "aster-dm-healthcare-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Emami Ltd",
+     "weight": 0.3,
+     "sector": "Consumer Staples",
+     "id": "emami-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Symphony Ltd",
+     "weight": 0.27,
+     "sector": "Consumer Discretionary",
+     "id": "symphony-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Lombard General Insurance Company Ltd",
+     "weight": 0.24,
+     "sector": "Financial",
+     "id": "icici-lombard-general-insurance-co-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Navneet Education Ltd",
+     "weight": 0.23,
+     "sector": "Consumer Discretionary",
+     "id": "navneet-education-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharti Hexacom Ltd.",
+     "weight": 0.21,
+     "sector": "Technology",
+     "id": "bharti-hexacom-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Billionbrains Garage Ventures Ltd.",
+     "weight": 0.19,
+     "sector": "Financial",
+     "id": "billionbrains-garage-ventures-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Five-Star Business Finance Ltd",
+     "weight": 0.18,
+     "sector": "Financial",
+     "id": "fivestar-business-finance-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Greenlam Industries Ltd",
+     "weight": 0.17,
+     "sector": "Materials",
+     "id": "greenlam-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Colgate-Palmolive (India) Ltd",
+     "weight": 0.17,
+     "sector": "Consumer Staples",
+     "id": "colgatepalmolive-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "LG Electronics India Ltd.",
+     "weight": 0.16,
+     "sector": "Consumer Discretionary",
+     "id": "lg-electronics-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "KNR Constructions Ltd",
+     "weight": 0.14,
+     "sector": "Industrials",
+     "id": "knr-construction-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Greenply Industries Ltd",
+     "weight": 0.14,
+     "sector": "Materials",
+     "id": "greenply-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dhanuka Agritech Ltd",
+     "weight": 0.12,
+     "sector": "Materials",
+     "id": "dhanuka-agritech-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Greenpanel Industries Ltd",
+     "weight": 0.08,
+     "sector": "Materials",
+     "id": "greenpanel-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Jagran Prakashan Ltd",
+     "weight": 0.05,
+     "sector": "Industrials",
+     "id": "jagran-prakashan-ltd",
      "nature": "EQUITY"
     }
    ]
@@ -20763,6 +21899,406 @@
      "sector": "Unspecified",
      "id": null,
      "nature": "CASH"
+    }
+   ]
+  },
+  "119598": {
+   "name": "SBI Large Cap FUND-DIRECT PLAN -GROWTH",
+   "amc": "SBI Mutual Fund",
+   "category": "Large Cap",
+   "portfolioDate": "2026-05-30T18:30:00.000Z",
+   "holdings": [
+    {
+     "name": "HDFC Bank Ltd",
+     "weight": 8.42,
+     "sector": "Financial",
+     "id": "hdfc-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "weight": 7.71,
+     "sector": "Financial",
+     "id": "icici-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Reliance Industries Ltd",
+     "weight": 6.05,
+     "sector": "Energy & Utilities",
+     "id": "reliance-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Larsen & Toubro Ltd",
+     "weight": 5.64,
+     "sector": "Industrials",
+     "id": "larsen-toubro-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Asian Paints Ltd",
+     "weight": 4.14,
+     "sector": "Materials",
+     "id": "asian-paints-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Infosys Ltd",
+     "weight": 3.86,
+     "sector": "Technology",
+     "id": "infosys-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "State Bank of India",
+     "weight": 3.44,
+     "sector": "Financial",
+     "id": "state-bank-of-india",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Samvardhana Motherson International Ltd",
+     "weight": 3.31,
+     "sector": "Consumer Discretionary",
+     "id": "motherson-sumi-systems-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "weight": 3.3,
+     "sector": "Financial",
+     "id": "axis-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "HDFC Life Insurance Co Ltd",
+     "weight": 3.22,
+     "sector": "Financial",
+     "id": "hdfc-standard-life-insurance-co-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Kotak Mahindra Bank Ltd",
+     "weight": 2.8,
+     "sector": "Financial",
+     "id": "kotak-mahindra-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Thermax Ltd",
+     "weight": 2.7,
+     "sector": "Industrials",
+     "id": "thermax-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Motors Ltd",
+     "weight": 2.69,
+     "sector": "Industrials",
+     "id": "tata-motors-ltd-22",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Divi's Laboratories Ltd",
+     "weight": 2.53,
+     "sector": "Healthcare",
+     "id": "divis-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Varun Beverages Ltd",
+     "weight": 2.42,
+     "sector": "Consumer Staples",
+     "id": "varun-beverages-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Avenue Supermarts Ltd",
+     "weight": 2.33,
+     "sector": "Consumer Staples",
+     "id": "avenue-supermarts-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Page Industries Ltd",
+     "weight": 2.26,
+     "sector": "Consumer Discretionary",
+     "id": "page-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Shree Cement Ltd",
+     "weight": 2.24,
+     "sector": "Materials",
+     "id": "shree-cement-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "weight": 2.19,
+     "sector": "Technology",
+     "id": "bharti-airtel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Repo",
+     "weight": 2.14,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "Cholamandalam Investment & Finance Company Ltd",
+     "weight": 1.9,
+     "sector": "Financial",
+     "id": "cholamandalam-investment-finance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sun Pharmaceutical Industries Ltd",
+     "weight": 1.84,
+     "sector": "Healthcare",
+     "id": "sun-pharmaceutical-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mankind Pharma Ltd.",
+     "weight": 1.81,
+     "sector": "Healthcare",
+     "id": "mankind-pharma-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tech Mahindra Ltd",
+     "weight": 1.8,
+     "sector": "Technology",
+     "id": "tech-mahindra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zomato Ltd",
+     "weight": 1.36,
+     "sector": "Technology",
+     "id": "zomato-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Prudential Asset Management Company Ltd.",
+     "weight": 1.34,
+     "sector": "Financial",
+     "id": "icici-prudential-asset-management-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Steel Ltd",
+     "weight": 1.26,
+     "sector": "Materials",
+     "id": "tata-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sona BLW Precision Forgings Ltd",
+     "weight": 1.13,
+     "sector": "Consumer Discretionary",
+     "id": "sona-blw-precision-forgings-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Hindustan Unilever Ltd",
+     "weight": 1.1,
+     "sector": "Consumer Staples",
+     "id": "hindustan-unilever-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Schaeffler India Ltd",
+     "weight": 1.01,
+     "sector": "Industrials",
+     "id": "schaeffler-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Prudential Life Insurance Company Ltd",
+     "weight": 0.95,
+     "sector": "Financial",
+     "id": "icici-prudential-life-insurance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Interglobe Aviation Ltd",
+     "weight": 0.91,
+     "sector": "Industrials",
+     "id": "interglobe-aviation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "GAIL (India) Ltd",
+     "weight": 0.89,
+     "sector": "Energy & Utilities",
+     "id": "gail-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Lombard General Insurance Company Ltd",
+     "weight": 0.86,
+     "sector": "Financial",
+     "id": "icici-lombard-general-insurance-co-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Brainbees Solutions Ltd.",
+     "weight": 0.86,
+     "sector": "Consumer Discretionary",
+     "id": "brainbees-solutions-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Britannia Industries Ltd",
+     "weight": 0.85,
+     "sector": "Consumer Staples",
+     "id": "britannia-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Ultratech Cement Ltd",
+     "weight": 0.74,
+     "sector": "Materials",
+     "id": "ultratech-cement-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "JSW Steel Ltd",
+     "weight": 0.74,
+     "sector": "Materials",
+     "id": "jsw-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Adani Ports and Special Economic Zone Ltd",
+     "weight": 0.67,
+     "sector": "Industrials",
+     "id": "adani-ports-and-special-economic-zone-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 37175 091 DAYS TBILL 04JU26 FV RS 100",
+     "weight": 0.65,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PI Industries Ltd",
+     "weight": 0.59,
+     "sector": "Materials",
+     "id": "pi-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Motherson Sumi Wiring India Ltd",
+     "weight": 0.48,
+     "sector": "Industrials",
+     "id": "motherson-sumi-wiring-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SKF India (Industrial) Ltd",
+     "weight": 0.32,
+     "sector": "Industrials",
+     "id": "skf-india-industrial-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Consultancy Services Ltd",
+     "weight": 0.31,
+     "sector": "Technology",
+     "id": "tata-consultancy-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Torrent Power Ltd",
+     "weight": 0.3,
+     "sector": "Energy & Utilities",
+     "id": "torrent-power-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Ltd",
+     "weight": 0.25,
+     "sector": "Materials",
+     "id": "vedanta-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SKF India Ltd",
+     "weight": 0.24,
+     "sector": "Industrials",
+     "id": "skf-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Oil and Gas Ltd",
+     "weight": 0.24,
+     "sector": "Energy & Utilities",
+     "id": "malco-energy-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Aluminium Metal Ltd",
+     "weight": 0.24,
+     "sector": "Materials",
+     "id": "vedanta-aluminium-metal-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Iron And Steel Ltd",
+     "weight": 0.24,
+     "sector": "Materials",
+     "id": "vedanta-iron-and-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Vedanta Power Ltd",
+     "weight": 0.24,
+     "sector": "Industrials",
+     "id": "talwandi-sabo-power-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cipla Ltd",
+     "weight": 0.19,
+     "sector": "Healthcare",
+     "id": "cipla-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36714 364 DAYS TBILL 19NV26 FV RS 100",
+     "weight": 0.13,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Net Receivables",
+     "weight": 0.11,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "Cash Margin",
+     "weight": 0.04,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "Kwality Walls India Ltd",
+     "weight": 0.02,
+     "sector": "Consumer Staples",
+     "id": "kwality-walls-india-ltd",
+     "nature": "EQUITY"
     }
    ]
   },
@@ -46581,6 +48117,371 @@
     }
    ]
   },
+  "120716": {
+   "name": "UTI Nifty 50 Index Fund - Growth Option- Direct",
+   "amc": "UTI Mutual Fund",
+   "category": "Large Cap",
+   "portfolioDate": "2026-05-30T18:30:00.000Z",
+   "holdings": [
+    {
+     "name": "HDFC Bank Ltd",
+     "weight": 10.53441552,
+     "sector": "Financial",
+     "id": "hdfc-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "weight": 8.30392422,
+     "sector": "Financial",
+     "id": "icici-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Reliance Industries Ltd",
+     "weight": 8.24994226,
+     "sector": "Energy & Utilities",
+     "id": "reliance-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "weight": 5.18995012,
+     "sector": "Technology",
+     "id": "bharti-airtel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Larsen & Toubro Ltd",
+     "weight": 4.42484131,
+     "sector": "Industrials",
+     "id": "larsen-toubro-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Infosys Ltd",
+     "weight": 3.76286619,
+     "sector": "Technology",
+     "id": "infosys-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "State Bank of India",
+     "weight": 3.69978979,
+     "sector": "Financial",
+     "id": "state-bank-of-india",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "weight": 3.41277355,
+     "sector": "Financial",
+     "id": "axis-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Kotak Mahindra Bank Ltd",
+     "weight": 2.61489176,
+     "sector": "Financial",
+     "id": "kotak-mahindra-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ITC Ltd",
+     "weight": 2.55642062,
+     "sector": "Consumer Staples",
+     "id": "itc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra & Mahindra Ltd",
+     "weight": 2.51602229,
+     "sector": "Consumer Discretionary",
+     "id": "mahindra-mahindra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Finance Ltd",
+     "weight": 2.2462401,
+     "sector": "Financial",
+     "id": "bajaj-finance-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Consultancy Services Ltd",
+     "weight": 2.13254324,
+     "sector": "Technology",
+     "id": "tata-consultancy-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Hindustan Unilever Ltd",
+     "weight": 1.76672265,
+     "sector": "Consumer Staples",
+     "id": "hindustan-unilever-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Sun Pharmaceutical Industries Ltd",
+     "weight": 1.76114352,
+     "sector": "Healthcare",
+     "id": "sun-pharmaceutical-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "NTPC Ltd",
+     "weight": 1.69571688,
+     "sector": "Energy & Utilities",
+     "id": "ntpc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zomato Ltd",
+     "weight": 1.6687002,
+     "sector": "Technology",
+     "id": "zomato-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Maruti Suzuki India Ltd",
+     "weight": 1.59239847,
+     "sector": "Consumer Discretionary",
+     "id": "maruti-suzuki-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Steel Ltd",
+     "weight": 1.5895117,
+     "sector": "Materials",
+     "id": "tata-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Titan Company Ltd",
+     "weight": 1.55449988,
+     "sector": "Consumer Discretionary",
+     "id": "titan-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Hindalco Industries Ltd",
+     "weight": 1.50769192,
+     "sector": "Materials",
+     "id": "hindalco-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharat Electronics Ltd",
+     "weight": 1.36009082,
+     "sector": "Industrials",
+     "id": "bharat-electronics-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Ultratech Cement Ltd",
+     "weight": 1.25704194,
+     "sector": "Materials",
+     "id": "ultratech-cement-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Adani Ports and Special Economic Zone Ltd",
+     "weight": 1.23077167,
+     "sector": "Industrials",
+     "id": "adani-ports-and-special-economic-zone-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Shriram Transport Finance Company Ltd",
+     "weight": 1.22622642,
+     "sector": "Financial",
+     "id": "shriram-transport-finance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Power Grid Corporation of India Ltd",
+     "weight": 1.21654262,
+     "sector": "Energy & Utilities",
+     "id": "power-grid-corporation-of-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "HCL Technologies Ltd",
+     "weight": 1.15487242,
+     "sector": "Technology",
+     "id": "hcl-technologies-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Asian Paints Ltd",
+     "weight": 1.11673054,
+     "sector": "Materials",
+     "id": "asian-paints-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "JSW Steel Ltd",
+     "weight": 1.10774391,
+     "sector": "Materials",
+     "id": "jsw-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Grasim Industries Ltd",
+     "weight": 1.09894271,
+     "sector": "Materials",
+     "id": "grasim-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Auto Ltd",
+     "weight": 1.07144845,
+     "sector": "Consumer Discretionary",
+     "id": "bajaj-auto-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Coal India Ltd",
+     "weight": 0.96110734,
+     "sector": "Materials",
+     "id": "coal-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Oil & Natural Gas Corporation Ltd",
+     "weight": 0.9531086,
+     "sector": "Energy & Utilities",
+     "id": "oil-natural-gas-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Finserv Ltd",
+     "weight": 0.95170852,
+     "sector": "Financial",
+     "id": "bajaj-finserv-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Nestle India Ltd",
+     "weight": 0.94222812,
+     "sector": "Consumer Staples",
+     "id": "nestle-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Interglobe Aviation Ltd",
+     "weight": 0.92122434,
+     "sector": "Industrials",
+     "id": "interglobe-aviation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Eicher Motors Ltd",
+     "weight": 0.91309228,
+     "sector": "Consumer Discretionary",
+     "id": "eicher-motors-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tech Mahindra Ltd",
+     "weight": 0.87091509,
+     "sector": "Technology",
+     "id": "tech-mahindra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Trent Ltd",
+     "weight": 0.86644783,
+     "sector": "Consumer Discretionary",
+     "id": "trent-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Adani Enterprises Ltd",
+     "weight": 0.77820549,
+     "sector": "Materials",
+     "id": "adani-enterprises-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Apollo Hospitals Enterprise Ltd",
+     "weight": 0.77783858,
+     "sector": "Healthcare",
+     "id": "apollo-hospitals-enterprise-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Motors Ltd",
+     "weight": 0.76266225,
+     "sector": "Consumer Discretionary",
+     "id": "tata-motors-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SBI Life Insurance Company Ltd",
+     "weight": 0.75987682,
+     "sector": "Financial",
+     "id": "sbi-life-insurance-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dr. Reddy's Laboratories Ltd",
+     "weight": 0.73434791,
+     "sector": "Healthcare",
+     "id": "dr-reddys-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cipla Ltd",
+     "weight": 0.72867175,
+     "sector": "Healthcare",
+     "id": "cipla-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Jio Financial Services Limited",
+     "weight": 0.72447437,
+     "sector": "Financial",
+     "id": "jio-financial-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Consumer Products Ltd",
+     "weight": 0.70935123,
+     "sector": "Consumer Staples",
+     "id": "tata-global-beverages-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Max Healthcare Institute Ltd",
+     "weight": 0.66387831,
+     "sector": "Healthcare",
+     "id": "max-healthcare-institute-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "HDFC Life Insurance Co Ltd",
+     "weight": 0.59131613,
+     "sector": "Financial",
+     "id": "hdfc-standard-life-insurance-co-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Wipro Ltd",
+     "weight": 0.53961973,
+     "sector": "Technology",
+     "id": "wipro-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Net Current Assets",
+     "weight": 0.22850737,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    }
+   ]
+  },
   "120722": {
    "name": "ICICI Prudential Focused Equity Growth Direct Plan",
    "amc": "ICICI Prudential Mutual Fund",
@@ -51915,6 +53816,1632 @@
      "weight": 0.201545,
      "sector": "Consumer Discretionary",
      "id": "juniper-hotels-ltd",
+     "nature": "EQUITY"
+    }
+   ]
+  },
+  "122639": {
+   "name": "Parag Parikh Flexi Cap Fund - Direct Plan - Growth",
+   "amc": "PPFAS Mutual Fund",
+   "category": "Flexi Cap",
+   "portfolioDate": "2026-05-30T18:30:00.000Z",
+   "holdings": [
+    {
+     "name": "HDFC Bank Ltd",
+     "weight": 7.8813701,
+     "sector": "Financial",
+     "id": "hdfc-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Power Grid Corporation of India Ltd",
+     "weight": 6.40935405,
+     "sector": "Energy & Utilities",
+     "id": "power-grid-corporation-of-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ITC Ltd",
+     "weight": 5.83882811,
+     "sector": "Consumer Staples",
+     "id": "itc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Coal India Ltd",
+     "weight": 5.65926377,
+     "sector": "Materials",
+     "id": "coal-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "weight": 5.10896997,
+     "sector": "Financial",
+     "id": "icici-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Alphabet Inc Forgn. Eq (GOOGL)",
+     "weight": 4.82776517,
+     "sector": "Technology",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Holdings & Investment Ltd",
+     "weight": 4.47985264,
+     "sector": "Financial",
+     "id": "bajaj-holdings-investment-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Kotak Mahindra Bank Ltd",
+     "weight": 4.12428536,
+     "sector": "Financial",
+     "id": "kotak-mahindra-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Reverse Repo",
+     "weight": 4.07602204,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "HCL Technologies Ltd",
+     "weight": 3.59643005,
+     "sector": "Technology",
+     "id": "hcl-technologies-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra & Mahindra Ltd",
+     "weight": 3.45356842,
+     "sector": "Consumer Discretionary",
+     "id": "mahindra-mahindra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Infosys Ltd",
+     "weight": 3.06458192,
+     "sector": "Technology",
+     "id": "infosys-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "weight": 3.02395503,
+     "sector": "Financial",
+     "id": "axis-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Maruti Suzuki India Ltd",
+     "weight": 2.82122868,
+     "sector": "Consumer Discretionary",
+     "id": "maruti-suzuki-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "weight": 2.73703777,
+     "sector": "Technology",
+     "id": "bharti-airtel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Consultancy Services Ltd",
+     "weight": 2.53516,
+     "sector": "Technology",
+     "id": "tata-consultancy-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Embassy Office Parks REIT",
+     "weight": 2.51603499,
+     "sector": "Real Estate",
+     "id": "embassy-office-parks-reit",
+     "nature": "REALEST"
+    },
+    {
+     "name": "Amazon. com Inc. (USA) Forgn. Eq (AMZN)",
+     "weight": 2.51274994,
+     "sector": "Consumer Discretionary",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Facebook Co Forgn. Eq (FB)",
+     "weight": 2.51110105,
+     "sector": "Technology",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Microsoft Corportion (US) Forgn. Eq (MSFT)",
+     "weight": 2.21680489,
+     "sector": "Technology",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Brookfield India Real Estate Trust REIT",
+     "weight": 1.55378385,
+     "sector": "Real Estate",
+     "id": "brookfield-india-real-estate-trust-reit",
+     "nature": "REALEST"
+    },
+    {
+     "name": "Zydus Lifesciences Ltd",
+     "weight": 1.46743587,
+     "sector": "Healthcare",
+     "id": "cadila-healthcare-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cipla Ltd",
+     "weight": 1.38866883,
+     "sector": "Healthcare",
+     "id": "cipla-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dr. Reddy's Laboratories Ltd",
+     "weight": 1.31771788,
+     "sector": "Healthcare",
+     "id": "dr-reddys-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indraprastha Gas Ltd",
+     "weight": 0.9967314,
+     "sector": "Energy & Utilities",
+     "id": "indraprastha-gas-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zydus Wellness Ltd",
+     "weight": 0.79427674,
+     "sector": "Consumer Staples",
+     "id": "zydus-wellness-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indian Energy Exchange Ltd",
+     "weight": 0.75147101,
+     "sector": "Financial",
+     "id": "indian-energy-exchange-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cash Margin",
+     "weight": 0.73709746,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "KOTAK MAHINDRA BANK LIMITED CD 24SEP26",
+     "weight": 0.46617358,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PPFAS Liquid Fund Direct - Growth",
+     "weight": 0.4643922,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "MF"
+    },
+    {
+     "name": "EID-Parry (India) Ltd",
+     "weight": 0.44092499,
+     "sector": "Materials",
+     "id": "eid-parry-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 11AUG26",
+     "weight": 0.43569228,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 12JUN26",
+     "weight": 0.42342229,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 10SEP26",
+     "weight": 0.34618897,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 18SEP26",
+     "weight": 0.34570575,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "KOTAK MAHINDRA BANK LIMITED CD 18DEC26",
+     "weight": 0.33917927,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "UNION BANK OF INDIA CD 25JUN26",
+     "weight": 0.33449574,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT 325D CP 25JUN26",
+     "weight": 0.3168503,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 18DEC26",
+     "weight": 0.30526134,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 24JUN26",
+     "weight": 0.28171283,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "EXPORT IMPORT BANK OF INDIA 91D CP 21AUG26",
+     "weight": 0.27833545,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 11NOV26",
+     "weight": 0.27339111,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Narayana Hrudayalaya Ltd",
+     "weight": 0.26725686,
+     "sector": "Healthcare",
+     "id": "narayana-hrudayalaya-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "UNION BANK OF INDIA CD 12JUN26",
+     "weight": 0.24699637,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36628 364 DAYS TBILL 15OT26 FV RS 100",
+     "weight": 0.24226646,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 23JUL26",
+     "weight": 0.22744526,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "The Great Eastern Shipping Company Ltd",
+     "weight": 0.22122087,
+     "sector": "Energy & Utilities",
+     "id": "the-great-eastern-shipping-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "INDIAN BANK CD 28JUL26",
+     "weight": 0.20971958,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 24SEP26",
+     "weight": 0.20712461,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 13OCT26",
+     "weight": 0.20612331,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "INDIAN BANK CD 30OCT26",
+     "weight": 0.20558756,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "INDIAN BANK CD 22JAN27",
+     "weight": 0.20195842,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Central Depository Services (India) Ltd",
+     "weight": 0.19926405,
+     "sector": "Financial",
+     "id": "central-depository-services-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "INDIAN BANK CD 12JUN26",
+     "weight": 0.19406853,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Reliance Industries Ltd",
+     "weight": 0.19349093,
+     "sector": "Energy & Utilities",
+     "id": "reliance-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "BANK OF BARODA CD 16OCT26",
+     "weight": 0.17178784,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 19JAN27",
+     "weight": 0.16834521,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PUNJAB NATIONAL BANK CD 05FEB27",
+     "weight": 0.16781851,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CMS Info Systems Ltd",
+     "weight": 0.16417134,
+     "sector": "Industrials",
+     "id": "cms-info-systems-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 14JAN27",
+     "weight": 0.15166606,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 12JUN26",
+     "weight": 0.14113779,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36940 364 DAYS TBILL 15JN27 FV RS 100",
+     "weight": 0.13980407,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PUNJAB NATIONAL BANK CD 15DEC26",
+     "weight": 0.13575781,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 15DEC26",
+     "weight": 0.13575767,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "KOTAK MAHINDRA BANK LIMITED CD 08JAN27",
+     "weight": 0.135035,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "ICICI BANK LIMITED CD 27JAN27",
+     "weight": 0.13452314,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 25JUN26",
+     "weight": 0.12323169,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 25NOV26",
+     "weight": 0.11927521,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 16DEC26",
+     "weight": 0.11864346,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "ICRA Ltd",
+     "weight": 0.1092098,
+     "sector": "Industrials",
+     "id": "icra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "INDIAN BANK CD 03JUN26",
+     "weight": 0.10601234,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "INDIAN BANK CD 05JUN26",
+     "weight": 0.10597763,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 09JUL26",
+     "weight": 0.10525693,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Bajaj Finance Ltd",
+     "weight": 0.10281856,
+     "sector": "Financial",
+     "id": "bajaj-finance-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 22JAN27",
+     "weight": 0.10094506,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 28JAN27",
+     "weight": 0.10082134,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Sun Pharmaceutical Industries Ltd",
+     "weight": 0.08837206,
+     "sector": "Healthcare",
+     "id": "sun-pharmaceutical-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 11JUN26",
+     "weight": 0.08822706,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "ICICI SECURITIES LIMITED 213D CP 15JUN26",
+     "weight": 0.08812575,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 16SEP26",
+     "weight": 0.08647502,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Net Receivables",
+     "weight": 0.0801758,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "Titan Company Ltd",
+     "weight": 0.07874865,
+     "sector": "Consumer Discretionary",
+     "id": "titan-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36254 364 DAYS TBILL 30JL26 FV RS 100",
+     "weight": 0.07709262,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Maharashtra Scooters Ltd",
+     "weight": 0.07609076,
+     "sector": "Consumer Discretionary",
+     "id": "maharashtra-scooters-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA 91D CP 05JUN26",
+     "weight": 0.07065076,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 15JUN26",
+     "weight": 0.07053566,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 10AUG26",
+     "weight": 0.06972653,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Mahanagar Gas Ltd",
+     "weight": 0.0695729,
+     "sector": "Energy & Utilities",
+     "id": "mahanagar-gas-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 21SEP26",
+     "weight": 0.06907646,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 13NOV26",
+     "weight": 0.06831992,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 10NOV26",
+     "weight": 0.06830599,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 22JAN27",
+     "weight": 0.06728646,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Hindalco Industries Ltd",
+     "weight": 0.0465028,
+     "sector": "Materials",
+     "id": "hindalco-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zomato Ltd",
+     "weight": 0.04115577,
+     "sector": "Technology",
+     "id": "zomato-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Grasim Industries Ltd",
+     "weight": 0.0363681,
+     "sector": "Materials",
+     "id": "grasim-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "BANK OF BARODA CD 04JUN26",
+     "weight": 0.03533146,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "KOTAK SECURITIES LTD 91D CP 04JUN26",
+     "weight": 0.03532792,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BAJAJ FINANCE LIMITED 365D CP 18JUN26",
+     "weight": 0.035231,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 27NOV26",
+     "weight": 0.03406158,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Oil & Natural Gas Corporation Ltd",
+     "weight": 0.02955211,
+     "sector": "Energy & Utilities",
+     "id": "oil-natural-gas-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mindspace Business Parks Ltd.",
+     "weight": 0.02846887,
+     "sector": "Real Estate",
+     "id": "mindspace-business-parks-ltd",
+     "nature": "REALEST"
+    },
+    {
+     "name": "Hindustan Aeronautics Ltd",
+     "weight": 0.02706481,
+     "sector": "Industrials",
+     "id": "hindustan-aeronautics-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indus Towers Ltd",
+     "weight": 0.02705873,
+     "sector": "Technology",
+     "id": "bharti-infratel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Steel Ltd",
+     "weight": 0.01670303,
+     "sector": "Materials",
+     "id": "tata-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharat Electronics Ltd",
+     "weight": 0.01502127,
+     "sector": "Industrials",
+     "id": "bharat-electronics-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra CIE Automotive Ltd",
+     "weight": 0.01464728,
+     "sector": "Consumer Discretionary",
+     "id": "mahindra-cie-automotive-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indusind Bank Ltd",
+     "weight": 0.01289623,
+     "sector": "Financial",
+     "id": "indusind-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Swaraj Engines Ltd",
+     "weight": 0.0127923,
+     "sector": "Industrials",
+     "id": "swaraj-engines-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Nesco Ltd",
+     "weight": 0.01258565,
+     "sector": "Real Estate",
+     "id": "nesco-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Eicher Motors Ltd",
+     "weight": 0.01197461,
+     "sector": "Consumer Discretionary",
+     "id": "eicher-motors-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "JSW Steel Ltd",
+     "weight": 0.01085581,
+     "sector": "Materials",
+     "id": "jsw-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "DLF Ltd",
+     "weight": 0.00971411,
+     "sector": "Real Estate",
+     "id": "dlf-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Finserv Ltd",
+     "weight": 0.00885831,
+     "sector": "Financial",
+     "id": "bajaj-finserv-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI SECURITIES LIMITED 91D CP 04JUN26",
+     "weight": 0.00353277,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "State Bank of India",
+     "weight": 0.00081818,
+     "sector": "Financial",
+     "id": "state-bank-of-india",
+     "nature": "EQUITY"
+    }
+   ]
+  },
+  "122640": {
+   "name": "Parag Parikh Flexi Cap Fund - Regular Plan - Growth",
+   "amc": "PPFAS Mutual Fund",
+   "category": "Flexi Cap",
+   "portfolioDate": "2026-05-30T18:30:00.000Z",
+   "holdings": [
+    {
+     "name": "HDFC Bank Ltd",
+     "weight": 7.8813701,
+     "sector": "Financial",
+     "id": "hdfc-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Power Grid Corporation of India Ltd",
+     "weight": 6.40935405,
+     "sector": "Energy & Utilities",
+     "id": "power-grid-corporation-of-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ITC Ltd",
+     "weight": 5.83882811,
+     "sector": "Consumer Staples",
+     "id": "itc-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Coal India Ltd",
+     "weight": 5.65926377,
+     "sector": "Materials",
+     "id": "coal-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "weight": 5.10896997,
+     "sector": "Financial",
+     "id": "icici-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Alphabet Inc Forgn. Eq (GOOGL)",
+     "weight": 4.82776517,
+     "sector": "Technology",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Holdings & Investment Ltd",
+     "weight": 4.47985264,
+     "sector": "Financial",
+     "id": "bajaj-holdings-investment-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Kotak Mahindra Bank Ltd",
+     "weight": 4.12428536,
+     "sector": "Financial",
+     "id": "kotak-mahindra-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Reverse Repo",
+     "weight": 4.07602204,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "HCL Technologies Ltd",
+     "weight": 3.59643005,
+     "sector": "Technology",
+     "id": "hcl-technologies-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra & Mahindra Ltd",
+     "weight": 3.45356842,
+     "sector": "Consumer Discretionary",
+     "id": "mahindra-mahindra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Infosys Ltd",
+     "weight": 3.06458192,
+     "sector": "Technology",
+     "id": "infosys-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "weight": 3.02395503,
+     "sector": "Financial",
+     "id": "axis-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Maruti Suzuki India Ltd",
+     "weight": 2.82122868,
+     "sector": "Consumer Discretionary",
+     "id": "maruti-suzuki-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "weight": 2.73703777,
+     "sector": "Technology",
+     "id": "bharti-airtel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Consultancy Services Ltd",
+     "weight": 2.53516,
+     "sector": "Technology",
+     "id": "tata-consultancy-services-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Embassy Office Parks REIT",
+     "weight": 2.51603499,
+     "sector": "Real Estate",
+     "id": "embassy-office-parks-reit",
+     "nature": "REALEST"
+    },
+    {
+     "name": "Amazon. com Inc. (USA) Forgn. Eq (AMZN)",
+     "weight": 2.51274994,
+     "sector": "Consumer Discretionary",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Facebook Co Forgn. Eq (FB)",
+     "weight": 2.51110105,
+     "sector": "Technology",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Microsoft Corportion (US) Forgn. Eq (MSFT)",
+     "weight": 2.21680489,
+     "sector": "Technology",
+     "id": null,
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Brookfield India Real Estate Trust REIT",
+     "weight": 1.55378385,
+     "sector": "Real Estate",
+     "id": "brookfield-india-real-estate-trust-reit",
+     "nature": "REALEST"
+    },
+    {
+     "name": "Zydus Lifesciences Ltd",
+     "weight": 1.46743587,
+     "sector": "Healthcare",
+     "id": "cadila-healthcare-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cipla Ltd",
+     "weight": 1.38866883,
+     "sector": "Healthcare",
+     "id": "cipla-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Dr. Reddy's Laboratories Ltd",
+     "weight": 1.31771788,
+     "sector": "Healthcare",
+     "id": "dr-reddys-laboratories-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indraprastha Gas Ltd",
+     "weight": 0.9967314,
+     "sector": "Energy & Utilities",
+     "id": "indraprastha-gas-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zydus Wellness Ltd",
+     "weight": 0.79427674,
+     "sector": "Consumer Staples",
+     "id": "zydus-wellness-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indian Energy Exchange Ltd",
+     "weight": 0.75147101,
+     "sector": "Financial",
+     "id": "indian-energy-exchange-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Cash Margin",
+     "weight": 0.73709746,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "KOTAK MAHINDRA BANK LIMITED CD 24SEP26",
+     "weight": 0.46617358,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PPFAS Liquid Fund Direct - Growth",
+     "weight": 0.4643922,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "MF"
+    },
+    {
+     "name": "EID-Parry (India) Ltd",
+     "weight": 0.44092499,
+     "sector": "Materials",
+     "id": "eid-parry-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 11AUG26",
+     "weight": 0.43569228,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 12JUN26",
+     "weight": 0.42342229,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 10SEP26",
+     "weight": 0.34618897,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 18SEP26",
+     "weight": 0.34570575,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "KOTAK MAHINDRA BANK LIMITED CD 18DEC26",
+     "weight": 0.33917927,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "UNION BANK OF INDIA CD 25JUN26",
+     "weight": 0.33449574,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT 325D CP 25JUN26",
+     "weight": 0.3168503,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 18DEC26",
+     "weight": 0.30526134,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 24JUN26",
+     "weight": 0.28171283,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "EXPORT IMPORT BANK OF INDIA 91D CP 21AUG26",
+     "weight": 0.27833545,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 11NOV26",
+     "weight": 0.27339111,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Narayana Hrudayalaya Ltd",
+     "weight": 0.26725686,
+     "sector": "Healthcare",
+     "id": "narayana-hrudayalaya-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "UNION BANK OF INDIA CD 12JUN26",
+     "weight": 0.24699637,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36628 364 DAYS TBILL 15OT26 FV RS 100",
+     "weight": 0.24226646,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 23JUL26",
+     "weight": 0.22744526,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "The Great Eastern Shipping Company Ltd",
+     "weight": 0.22122087,
+     "sector": "Energy & Utilities",
+     "id": "the-great-eastern-shipping-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "INDIAN BANK CD 28JUL26",
+     "weight": 0.20971958,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 24SEP26",
+     "weight": 0.20712461,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 13OCT26",
+     "weight": 0.20612331,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "INDIAN BANK CD 30OCT26",
+     "weight": 0.20558756,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "INDIAN BANK CD 22JAN27",
+     "weight": 0.20195842,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Central Depository Services (India) Ltd",
+     "weight": 0.19926405,
+     "sector": "Financial",
+     "id": "central-depository-services-india-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "INDIAN BANK CD 12JUN26",
+     "weight": 0.19406853,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Reliance Industries Ltd",
+     "weight": 0.19349093,
+     "sector": "Energy & Utilities",
+     "id": "reliance-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "BANK OF BARODA CD 16OCT26",
+     "weight": 0.17178784,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 19JAN27",
+     "weight": 0.16834521,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PUNJAB NATIONAL BANK CD 05FEB27",
+     "weight": 0.16781851,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CMS Info Systems Ltd",
+     "weight": 0.16417134,
+     "sector": "Industrials",
+     "id": "cms-info-systems-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 14JAN27",
+     "weight": 0.15166606,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 12JUN26",
+     "weight": 0.14113779,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36940 364 DAYS TBILL 15JN27 FV RS 100",
+     "weight": 0.13980407,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "PUNJAB NATIONAL BANK CD 15DEC26",
+     "weight": 0.13575781,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 15DEC26",
+     "weight": 0.13575767,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "KOTAK MAHINDRA BANK LIMITED CD 08JAN27",
+     "weight": 0.135035,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "ICICI BANK LIMITED CD 27JAN27",
+     "weight": 0.13452314,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 25JUN26",
+     "weight": 0.12323169,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 25NOV26",
+     "weight": 0.11927521,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 16DEC26",
+     "weight": 0.11864346,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "ICRA Ltd",
+     "weight": 0.1092098,
+     "sector": "Industrials",
+     "id": "icra-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "INDIAN BANK CD 03JUN26",
+     "weight": 0.10601234,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "INDIAN BANK CD 05JUN26",
+     "weight": 0.10597763,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 09JUL26",
+     "weight": 0.10525693,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Bajaj Finance Ltd",
+     "weight": 0.10281856,
+     "sector": "Financial",
+     "id": "bajaj-finance-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 22JAN27",
+     "weight": 0.10094506,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "NATIONAL BANK FOR AGRICULTURE AND RURAL DEVELOPMENT CD 28JAN27",
+     "weight": 0.10082134,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Sun Pharmaceutical Industries Ltd",
+     "weight": 0.08837206,
+     "sector": "Healthcare",
+     "id": "sun-pharmaceutical-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 11JUN26",
+     "weight": 0.08822706,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "ICICI SECURITIES LIMITED 213D CP 15JUN26",
+     "weight": 0.08812575,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BANK OF BARODA CD 16SEP26",
+     "weight": 0.08647502,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Net Receivables",
+     "weight": 0.0801758,
+     "sector": "Unspecified",
+     "id": null,
+     "nature": "CASH"
+    },
+    {
+     "name": "Titan Company Ltd",
+     "weight": 0.07874865,
+     "sector": "Consumer Discretionary",
+     "id": "titan-company-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "GOVERNMENT OF INDIA 36254 364 DAYS TBILL 30JL26 FV RS 100",
+     "weight": 0.07709262,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Maharashtra Scooters Ltd",
+     "weight": 0.07609076,
+     "sector": "Consumer Discretionary",
+     "id": "maharashtra-scooters-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA 91D CP 05JUN26",
+     "weight": 0.07065076,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "CANARA BANK CD 15JUN26",
+     "weight": 0.07053566,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 10AUG26",
+     "weight": 0.06972653,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Mahanagar Gas Ltd",
+     "weight": 0.0695729,
+     "sector": "Energy & Utilities",
+     "id": "mahanagar-gas-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 21SEP26",
+     "weight": 0.06907646,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 13NOV26",
+     "weight": 0.06831992,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "SMALL INDUSTRIES DEVELOPMENT BANK OF INDIA CD 10NOV26",
+     "weight": 0.06830599,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "HDFC BANK LIMITED CD 22JAN27",
+     "weight": 0.06728646,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Hindalco Industries Ltd",
+     "weight": 0.0465028,
+     "sector": "Materials",
+     "id": "hindalco-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Zomato Ltd",
+     "weight": 0.04115577,
+     "sector": "Technology",
+     "id": "zomato-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Grasim Industries Ltd",
+     "weight": 0.0363681,
+     "sector": "Materials",
+     "id": "grasim-industries-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "BANK OF BARODA CD 04JUN26",
+     "weight": 0.03533146,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "KOTAK SECURITIES LTD 91D CP 04JUN26",
+     "weight": 0.03532792,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "BAJAJ FINANCE LIMITED 365D CP 18JUN26",
+     "weight": 0.035231,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "AXIS BANK LIMITED CD 27NOV26",
+     "weight": 0.03406158,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "Oil & Natural Gas Corporation Ltd",
+     "weight": 0.02955211,
+     "sector": "Energy & Utilities",
+     "id": "oil-natural-gas-corporation-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mindspace Business Parks Ltd.",
+     "weight": 0.02846887,
+     "sector": "Real Estate",
+     "id": "mindspace-business-parks-ltd",
+     "nature": "REALEST"
+    },
+    {
+     "name": "Hindustan Aeronautics Ltd",
+     "weight": 0.02706481,
+     "sector": "Industrials",
+     "id": "hindustan-aeronautics-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indus Towers Ltd",
+     "weight": 0.02705873,
+     "sector": "Technology",
+     "id": "bharti-infratel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Tata Steel Ltd",
+     "weight": 0.01670303,
+     "sector": "Materials",
+     "id": "tata-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bharat Electronics Ltd",
+     "weight": 0.01502127,
+     "sector": "Industrials",
+     "id": "bharat-electronics-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Mahindra CIE Automotive Ltd",
+     "weight": 0.01464728,
+     "sector": "Consumer Discretionary",
+     "id": "mahindra-cie-automotive-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Indusind Bank Ltd",
+     "weight": 0.01289623,
+     "sector": "Financial",
+     "id": "indusind-bank-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Swaraj Engines Ltd",
+     "weight": 0.0127923,
+     "sector": "Industrials",
+     "id": "swaraj-engines-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Nesco Ltd",
+     "weight": 0.01258565,
+     "sector": "Real Estate",
+     "id": "nesco-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Eicher Motors Ltd",
+     "weight": 0.01197461,
+     "sector": "Consumer Discretionary",
+     "id": "eicher-motors-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "JSW Steel Ltd",
+     "weight": 0.01085581,
+     "sector": "Materials",
+     "id": "jsw-steel-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "DLF Ltd",
+     "weight": 0.00971411,
+     "sector": "Real Estate",
+     "id": "dlf-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "Bajaj Finserv Ltd",
+     "weight": 0.00885831,
+     "sector": "Financial",
+     "id": "bajaj-finserv-ltd",
+     "nature": "EQUITY"
+    },
+    {
+     "name": "ICICI SECURITIES LIMITED 91D CP 04JUN26",
+     "weight": 0.00353277,
+     "sector": "Financial",
+     "id": null,
+     "nature": "DEBT"
+    },
+    {
+     "name": "State Bank of India",
+     "weight": 0.00081818,
+     "sector": "Financial",
+     "id": "state-bank-of-india",
      "nature": "EQUITY"
     }
    ]

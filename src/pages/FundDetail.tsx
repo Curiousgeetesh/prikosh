@@ -22,8 +22,8 @@ import {
   tidySchemeName,
 } from '../lib/format';
 import { storage } from '../lib/storage';
-import { BENCHMARKS, defaultBenchmark } from '../lib/benchmarks';
-import { useFund, useHoldings, useKuveraMeta } from '../hooks/useFundData';
+import { BENCHMARKS, benchmarkForFund } from '../lib/benchmarks';
+import { useFactsheet, useFund, useHoldings, useKuveraMeta } from '../hooks/useFundData';
 import { useAppState } from '../hooks/useAppState';
 import {
   DrawdownChart,
@@ -32,7 +32,7 @@ import {
   ValueBarChart,
   WeightBars,
 } from '../components/charts';
-import { ErrorState, MetricTile, Section, Signed, Skeleton } from '../components/ui';
+import { ErrorState, Explain, MetricTile, Section, Signed, Skeleton } from '../components/ui';
 
 const RANGES = [
   { label: '6M', months: 6 },
@@ -47,6 +47,7 @@ export default function FundDetail() {
   const code = Number(schemeCode);
   const { data: fund, isLoading, error, refetch } = useFund(Number.isFinite(code) ? code : null);
   const { data: kuvera } = useKuveraMeta(fund?.meta.schemeName);
+  const { data: factsheet } = useFactsheet(Number.isFinite(code) ? code : null);
   const { data: holdingsData } = useHoldings(Number.isFinite(code) ? code : null);
   const { isWatched, toggleWatch } = useAppState();
 
@@ -60,10 +61,14 @@ export default function FundDetail() {
   useEffect(() => {
     if (fund) {
       storage.pushRecent({ schemeCode: fund.meta.schemeCode, schemeName: fund.meta.schemeName });
-      setBenchmark(defaultBenchmark(fund.meta.schemeCategory));
       window.scrollTo({ top: 0 });
     }
   }, [fund?.meta.schemeCode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // pick the beta/alpha proxy from the fund's own declared benchmark
+  useEffect(() => {
+    if (fund) setBenchmark(benchmarkForFund(factsheet?.benchmark, fund.meta.schemeCategory));
+  }, [fund?.meta.schemeCode, factsheet?.benchmark]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const series = useMemo(() => fund?.series ?? [], [fund]);
 
@@ -509,6 +514,71 @@ export default function FundDetail() {
         </Section>
       )}
 
+      {/* ---------- fund facts ---------- */}
+      {(factsheet || kuvera) && (
+        <Section
+          title="Fund facts"
+          sub="From the AMC’s own disclosures — the fine print that changes outcomes."
+        >
+          <div className="facts-grid">
+            <Fact label="Declared benchmark" value={factsheet?.benchmark} explainKey="benchmark" />
+            <Fact label="Exit load" value={factsheet?.exitLoad} explainKey="exitLoad" />
+            <Fact
+              label="Expense ratio"
+              value={
+                kuvera?.expenseRatio != null
+                  ? `${formatNumber(kuvera.expenseRatio)}%${kuvera.expenseRatioDate ? ` (as of ${formatDate(kuvera.expenseRatioDate)})` : ''}`
+                  : null
+              }
+              explainKey="expenseRatio"
+            />
+            <Fact
+              label="Minimum SIP / lumpsum"
+              value={
+                factsheet?.minSip != null || kuvera?.sipMin != null
+                  ? `₹${formatNumber(factsheet?.minSip ?? kuvera?.sipMin ?? 0, 0)} / ₹${formatNumber(factsheet?.minInvestment ?? kuvera?.lumpMin ?? 0, 0)}`
+                  : null
+              }
+            />
+            <Fact
+              label="Launched"
+              value={factsheet?.launchDate ?? formatDate(fund.launched)}
+            />
+            <Fact label="Structure" value={kuvera?.maturityType ? `${kuvera.maturityType}` : null} />
+            <Fact
+              label="Portfolio turnover"
+              value={
+                kuvera?.portfolioTurnover != null
+                  ? `${formatNumber(kuvera.portfolioTurnover * 100, 0)}% a year`
+                  : null
+              }
+            />
+            <Fact label="Registrar" value={factsheet?.registrar} />
+          </div>
+          {factsheet?.categoryAvg?.y3 != null && threeY && (
+            <p style={{ fontSize: 13.5, marginTop: 14, color: 'var(--ink-secondary)' }}>
+              Category average over 3 years: <strong className="num">{formatPercent(factsheet.categoryAvg.y3, 1)}</strong>{' '}
+              — this fund:{' '}
+              <Signed value={threeY.value - factsheet.categoryAvg.y3}>
+                <strong className="num">{formatPercent(threeY.value, 1)}</strong> (
+                {formatPercent(threeY.value - factsheet.categoryAvg.y3, 1, true)} vs peers)
+              </Signed>
+            </p>
+          )}
+          {(kuvera?.schemeDocsUrl || factsheet?.schemeDocUrl) && (
+            <p style={{ fontSize: 13, marginTop: 10 }}>
+              <a
+                href={kuvera?.schemeDocsUrl ?? factsheet?.schemeDocUrl ?? '#'}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Official scheme documents (SID/KIM) at the AMC ↗
+              </a>
+            </p>
+          )}
+        </Section>
+      )}
+
       {/* ---------- next steps ---------- */}
       <div className="grid-3">
         <Link to={`/calculators?fund=${fund.meta.schemeCode}`} className="btn btn-ghost" style={{ justifyContent: 'center' }}>
@@ -521,6 +591,36 @@ export default function FundDetail() {
           <Layers size={15} /> Check portfolio overlap
         </Link>
       </div>
+    </div>
+  );
+}
+
+function Fact({
+  label,
+  value,
+  explainKey,
+}: {
+  label: string;
+  value: string | null | undefined;
+  explainKey?: string;
+}) {
+  if (!value) return null;
+  return (
+    <div>
+      <div
+        style={{
+          fontSize: 10.5,
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: '0.07em',
+          color: 'var(--ink-muted)',
+          marginBottom: 3,
+        }}
+      >
+        {label}
+      </div>
+      <div style={{ fontSize: 13.5, lineHeight: 1.45 }}>{value}</div>
+      {explainKey && <Explain k={explainKey} />}
     </div>
   );
 }

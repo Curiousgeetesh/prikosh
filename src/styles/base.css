@@ -268,22 +268,33 @@ table.data {
   font-size: 14px;
 }
 
+/* headers and cells share the exact same horizontal box so columns line up */
+table.data th,
+table.data td {
+  padding: 11px 12px;
+}
+
 table.data th {
   text-align: left;
+  vertical-align: bottom;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  padding: 10px 12px;
   border-bottom: 1px solid var(--hairline-strong);
   white-space: nowrap;
 }
 
 table.data td {
-  padding: 12px;
   border-bottom: 1px solid var(--hairline);
   font-variant-numeric: tabular-nums;
+}
+
+/* numeric columns: header and data right-aligned together, always */
+table.data th.r,
+table.data td.r {
+  text-align: right;
 }
 
 table.data tr:last-child td {
@@ -301,6 +312,14 @@ table.data tbody tr:hover {
 th.r,
 td.r {
   text-align: right;
+}
+
+/* ---------- fund facts ---------- */
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px 24px;
 }
 
 /* ---------- tabs ---------- */

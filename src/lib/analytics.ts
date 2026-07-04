@@ -768,8 +768,16 @@ export interface OverlapResult {
   tier: 'none' | 'low' | 'moderate' | 'significant' | 'extreme';
 }
 
-function holdingKey(h: Holding): string {
-  return h.isin && h.isin.length > 5 ? h.isin : h.name.toUpperCase().replace(/[^A-Z0-9]/g, '');
+/** Cross-source stock-name key: "HDFC Bank Ltd" ≡ "HDFC Bank Limited". */
+function nameKey(name: string): string {
+  return name
+    .toUpperCase()
+    .replace(/\b(LTD|LIMITED|CO|CORP|CORPORATION|INC)\b\.?/g, '')
+    .replace(/[^A-Z0-9]/g, '');
+}
+
+function idKey(h: Holding): string | null {
+  return h.isin && h.isin.length > 5 ? h.isin : null;
 }
 
 function sectorBreakdown(holdings: Holding[]): { sector: string; weight: number }[] {
@@ -784,16 +792,27 @@ function sectorBreakdown(holdings: Holding[]): { sector: string; weight: number 
 }
 
 export function portfolioOverlap(a: Holding[], b: Holding[]): OverlapResult {
-  const mapB = new Map(b.map((h) => [holdingKey(h), h]));
+  // Two-pass matching: stable ids first, then normalised names — so a fund
+  // from the bundled snapshot still matches one fetched live with ISINs.
+  const byId = new Map<string, Holding>();
+  const byName = new Map<string, Holding>();
+  for (const h of b) {
+    const id = idKey(h);
+    if (id && !byId.has(id)) byId.set(id, h);
+    const nk = nameKey(h.name);
+    if (nk && !byName.has(nk)) byName.set(nk, h);
+  }
+
   const common: OverlapResult['common'] = [];
   const onlyA: Holding[] = [];
-  const seen = new Set<string>();
+  const matchedB = new Set<Holding>();
 
   for (const h of a) {
-    const k = holdingKey(h);
-    const match = mapB.get(k);
-    if (match) {
-      seen.add(k);
+    const id = idKey(h);
+    const match =
+      (id !== null ? byId.get(id) : undefined) ?? byName.get(nameKey(h.name));
+    if (match && !matchedB.has(match)) {
+      matchedB.add(match);
       common.push({
         name: h.name,
         sector: h.sector ?? match.sector,
@@ -803,7 +822,7 @@ export function portfolioOverlap(a: Holding[], b: Holding[]): OverlapResult {
       });
     } else onlyA.push(h);
   }
-  const onlyB = b.filter((h) => !seen.has(holdingKey(h)));
+  const onlyB = b.filter((h) => !matchedB.has(h));
   const overlapPct = common.reduce((s, c) => s + c.min, 0);
   common.sort((x, y) => y.min - x.min);
 

@@ -40,3 +40,19 @@ export function defaultBenchmark(schemeCategory: string): Benchmark {
   if (/flexi|multi cap|large & mid|elss|value|contra|focused/.test(c)) return BENCHMARKS[3];
   return BENCHMARKS[0];
 }
+
+/**
+ * Best proxy for the fund's OWN declared benchmark (from its factsheet),
+ * falling back to the category guess when we track no similar index.
+ */
+export function benchmarkForFund(
+  declaredBenchmark: string | null | undefined,
+  schemeCategory: string,
+): Benchmark {
+  const b = declaredBenchmark?.toLowerCase() ?? '';
+  if (/midcap|mid cap|smallcap|small cap|250|150/.test(b)) return BENCHMARKS[2];
+  if (/next 50/.test(b)) return BENCHMARKS[1];
+  if (/500|total market/.test(b)) return BENCHMARKS[3];
+  if (/nifty 50|sensex|100/.test(b)) return BENCHMARKS[0];
+  return defaultBenchmark(schemeCategory);
+}
