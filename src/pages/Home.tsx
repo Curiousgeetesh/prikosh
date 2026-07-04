@@ -50,7 +50,7 @@ export default function Home() {
       >
         <div className="page-eyebrow">कोश · Kosh — your fund desk</div>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 46px)', fontWeight: 800, maxWidth: 640, margin: '0 auto' }}>
-          Pick funds with your <span style={{ color: 'var(--indigo)' }}>eyes open</span>.
+          Pick funds with your <span style={{ color: 'var(--indigo)', whiteSpace: 'nowrap' }}>eyes open</span>.
         </h1>
         <p className="page-sub" style={{ margin: '14px auto 26px', textAlign: 'center' }}>
           Real NAV history for 37,000+ Indian schemes — returns, risk, backtests and portfolio

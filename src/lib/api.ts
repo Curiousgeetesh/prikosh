@@ -74,17 +74,6 @@ const CORS_PROXIES = [
   (u: string) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
 ];
 
-async function getJSONViaProxies<T>(url: string, timeoutMs = 15_000): Promise<T | null> {
-  for (const wrap of CORS_PROXIES) {
-    try {
-      return await getJSON<T>(wrap(url), timeoutMs);
-    } catch {
-      // try the next proxy
-    }
-  }
-  return null;
-}
-
 /* ---------------- MFAPI ---------------- */
 
 export async function searchFunds(query: string): Promise<SearchResult[]> {

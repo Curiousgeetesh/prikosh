@@ -65,7 +65,7 @@ export default function FundDetail() {
     }
   }, [fund?.meta.schemeCode]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const series = fund?.series ?? [];
+  const series = useMemo(() => fund?.series ?? [], [fund]);
 
   const visibleSeries = useMemo(() => {
     const months = RANGES.find((r) => r.label === range)?.months ?? 0;
