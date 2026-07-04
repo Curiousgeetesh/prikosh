@@ -561,3 +561,88 @@ td.r {
 .desk-row:hover {
   background: var(--surface-sunken);
 }
+
+/* ---------- live status chip ---------- */
+
+.live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.live-chip:hover {
+  border-color: var(--gain);
+  color: var(--ink);
+}
+
+.live-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gain);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.live-chip-spin {
+  animation: live-spin 0.9s linear infinite;
+}
+
+@keyframes live-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .live-chip-text {
+    display: none;
+  }
+}
+
+/* ---------- finishing touches ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--indigo) 35%, transparent);
+}
+
+@media (max-width: 640px) {
+  .wl-spark {
+    display: none;
+  }
+}

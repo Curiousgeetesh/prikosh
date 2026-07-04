@@ -11,6 +11,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { FundSearchBox } from './components/FundSearchBox';
+import { LiveStatus } from './components/LiveStatus';
 import { useAppState } from './hooks/useAppState';
 
 const NAV = [
@@ -66,10 +67,6 @@ export default function App() {
           </NavLink>
         ))}
 
-        <div className="sidebar-foot">
-          NAVs from AMFI via MFAPI.in. Portfolios from monthly AMC disclosures. Not investment
-          advice — the numbers inform, you decide.
-        </div>
       </aside>
 
       <div>
@@ -81,6 +78,7 @@ export default function App() {
               placeholder="Search any of 37,000+ schemes…"
             />
           </div>
+          <LiveStatus />
           <button
             className={`explain-pill${explainMode ? ' on' : ''}`}
             onClick={toggleExplainMode}

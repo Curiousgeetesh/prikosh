@@ -1,11 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CalendarRange, Layers, Star, Trophy, X } from 'lucide-react';
+import { ArrowRight, CalendarRange, Layers, Trophy } from 'lucide-react';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { HeroBackdrop } from '../components/HeroBackdrop';
-import { DeskBestWorst, MarketPulse } from '../components/DeskWidgets';
-import { Explain } from '../components/ui';
-import { useAppState } from '../hooks/useAppState';
+import { DeskBestWorst, MarketPulse, WatchlistPulse } from '../components/DeskWidgets';
 import { storage } from '../lib/storage';
 import { tidySchemeName } from '../lib/format';
 
@@ -39,7 +37,6 @@ const DOORS = [
 
 export default function Home() {
   const navigate = useNavigate();
-  const { watchlist, toggleWatch } = useAppState();
   const recent = storage.getRecent();
 
   return (
@@ -83,6 +80,7 @@ export default function Home() {
       </motion.section>
 
       <MarketPulse />
+      <WatchlistPulse />
       <DeskBestWorst />
 
       <section className="grid-3" style={{ marginBottom: 28 }}>
@@ -118,33 +116,6 @@ export default function Home() {
           </motion.div>
         ))}
       </section>
-
-      {watchlist.length > 0 && (
-        <section className="card card-pad" style={{ marginBottom: 20 }}>
-          <h2 style={{ fontSize: 17, marginBottom: 4 }}>
-            <Star size={15} style={{ color: 'var(--marigold)', marginRight: 6 }} />
-            Your watchlist
-          </h2>
-          <Explain text="Funds you starred — they stay on this device, nothing leaves your browser." />
-          <div style={{ display: 'grid', gap: 4, marginTop: 10 }}>
-            {watchlist.map((w) => (
-              <div key={w.schemeCode} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Link to={`/fund/${w.schemeCode}`} style={{ fontSize: 14, flex: 1, padding: '6px 0' }}>
-                  {tidySchemeName(w.schemeName)}
-                </Link>
-                <button
-                  className="icon-btn"
-                  style={{ width: 28, height: 28 }}
-                  aria-label={`Remove ${w.schemeName} from watchlist`}
-                  onClick={() => toggleWatch(w.schemeCode, w.schemeName)}
-                >
-                  <X size={13} />
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       {recent.length > 0 && (
         <section style={{ marginBottom: 20 }}>

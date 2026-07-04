@@ -8,12 +8,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useQueries } from '@tanstack/react-query';
-import { TrendingDown, TrendingUp } from 'lucide-react';
+import { Star, TrendingDown, TrendingUp, X } from 'lucide-react';
 import { getFund } from '../lib/api';
 import { BENCHMARKS } from '../lib/benchmarks';
 import { trailingReturns } from '../lib/analytics';
 import { formatDate, formatPercent } from '../lib/format';
-import { Explain, Signed, Skeleton } from './ui';
+import { useAppState } from '../hooks/useAppState';
+import { Signed, Skeleton } from './ui';
 import { Sparkline } from './Sparkline';
 
 /* ---------------- market pulse ---------------- */
@@ -23,7 +24,8 @@ export function MarketPulse() {
     queries: BENCHMARKS.map((b) => ({
       queryKey: ['fund', b.schemeCode],
       queryFn: () => getFund(b.schemeCode),
-      staleTime: 30 * 60 * 1000,
+      staleTime: 15 * 60 * 1000,
+      refetchInterval: 15 * 60 * 1000, // keep the desk current while it's open
     })),
   });
 
@@ -79,9 +81,6 @@ export function MarketPulse() {
           );
         })}
       </div>
-      <p className="muted" style={{ fontSize: 11.5, marginTop: 8 }}>
-        Live NAVs of broad index funds standing in for their indices — updated daily by AMFI.
-      </p>
     </section>
   );
 }
@@ -180,9 +179,7 @@ export function DeskBestWorst() {
     <section style={{ marginBottom: 24 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <DeskHeading>Across the market</DeskHeading>
-        <span className="muted" style={{ fontSize: 11.5 }}>
-          from the ranked category leaders · refreshed {formatDate(data.generatedAt)}
-        </span>
+        <span className="muted" style={{ fontSize: 11.5 }}>as of {formatDate(data.generatedAt)}</span>
       </div>
       <div className="grid-3">
         <DeskCard
@@ -251,9 +248,6 @@ export function DeskBestWorst() {
             Average 3-year return of each category’s top five.
           </p>
         </motion.div>
-      </div>
-      <div style={{ marginTop: 8 }}>
-        <Explain text="These lists rank the leaders we track, not every scheme in India — a fund missing here may simply be outside its category’s top ten." />
       </div>
     </section>
   );
@@ -333,5 +327,97 @@ function DeskCard({
         ))}
       </div>
     </motion.div>
+  );
+}
+
+/* ---------------- watchlist pulse ---------------- */
+
+const LIVE_REFETCH = 15 * 60 * 1000; // re-check for fresh NAVs every 15 min
+
+export function WatchlistPulse() {
+  const { watchlist, toggleWatch } = useAppState();
+  const tracked = watchlist.slice(0, 8);
+  const queries = useQueries({
+    queries: tracked.map((w) => ({
+      queryKey: ['fund', w.schemeCode],
+      queryFn: () => getFund(w.schemeCode),
+      staleTime: LIVE_REFETCH,
+      refetchInterval: LIVE_REFETCH,
+    })),
+  });
+
+  if (tracked.length === 0) return null;
+
+  return (
+    <section style={{ marginBottom: 24 }}>
+      <DeskHeading>
+        <Star size={12} style={{ color: 'var(--marigold)', marginRight: 6, verticalAlign: '-1px' }} />
+        Your watchlist today
+      </DeskHeading>
+      <div className="card" style={{ padding: '6px 10px' }}>
+        {tracked.map((w, i) => {
+          const fund = queries[i].data;
+          if (!fund) {
+            return (
+              <div key={w.schemeCode} style={{ padding: '10px 8px' }}>
+                <Skeleton h={20} />
+              </div>
+            );
+          }
+          const dayChange =
+            fund.previous !== null
+              ? ((fund.latest.nav - fund.previous.nav) / fund.previous.nav) * 100
+              : null;
+          const oneY = trailingReturns(fund.series).find((t) => t.label === '1Y');
+          return (
+            <motion.div
+              key={w.schemeCode}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                padding: '9px 8px',
+                borderBottom: i < tracked.length - 1 ? '1px solid var(--hairline)' : 'none',
+              }}
+            >
+              <Link
+                to={`/fund/${w.schemeCode}`}
+                style={{ flex: '1 1 220px', fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+              >
+                {shortName(fund.meta.schemeName)}
+              </Link>
+              <span className="wl-spark">
+                <Sparkline values={fund.series.slice(-30).map((p) => p.nav)} width={90} height={24}
+                  color={dayChange !== null && dayChange < 0 ? 'var(--loss)' : 'var(--series-1)'} />
+              </span>
+              <span className="num muted" style={{ fontSize: 12, width: 84, textAlign: 'right' }}>
+                ₹{fund.latest.nav.toFixed(2)}
+              </span>
+              <span className="num" style={{ width: 74, textAlign: 'right', fontWeight: 700, fontSize: 13 }}>
+                {dayChange !== null ? (
+                  <Signed value={dayChange}>{formatPercent(dayChange, 2, true)}</Signed>
+                ) : (
+                  '—'
+                )}
+              </span>
+              <span className="num muted" style={{ width: 86, textAlign: 'right', fontSize: 12 }}>
+                {oneY ? <>1y <Signed value={oneY.value}>{formatPercent(oneY.value, 1, true)}</Signed></> : ''}
+              </span>
+              <button
+                className="icon-btn"
+                style={{ width: 26, height: 26, border: 'none' }}
+                aria-label={`Remove ${w.schemeName} from watchlist`}
+                onClick={() => toggleWatch(w.schemeCode, w.schemeName)}
+              >
+                <X size={12} />
+              </button>
+            </motion.div>
+          );
+        })}
+      </div>
+    </section>
   );
 }

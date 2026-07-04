@@ -71,12 +71,11 @@ export default function Overlap() {
         <FundSlot title="Fund A" picked={a.code} onPick={a.set} accent="var(--series-1)" />
         <FundSlot title="Fund B" picked={b.code} onPick={b.set} accent="var(--series-3)" />
       </div>
-      <p className="muted" style={{ fontSize: 12.5, marginBottom: 20 }}>
-        Stock-level portfolios come from AMC monthly disclosures
-        {bundleInfo
-          ? ` (snapshot ${formatDate(bundleInfo.generatedAt)}, ${bundleInfo.count} popular funds bundled — category leaders load instantly; other funds are fetched live when possible).`
-          : '.'}
-      </p>
+      {bundleInfo && (
+        <p className="muted" style={{ fontSize: 12, marginBottom: 20 }}>
+          Portfolios as of {formatDate(bundleInfo.generatedAt)}
+        </p>
+      )}
       {a.code && b.code ? (
         <OverlapResult codeA={a.code} codeB={b.code} />
       ) : (

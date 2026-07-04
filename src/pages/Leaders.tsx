@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Scale } from 'lucide-react';
+import { Scale } from 'lucide-react';
 import leadersData from '../data/leaders.json';
 import { formatDate, formatINRCompact, formatNumber, formatPercent } from '../lib/format';
 import { Explain, PageHeader, Signed } from '../components/ui';
@@ -233,11 +233,6 @@ export default function Leaders() {
         </details>
       )}
 
-      <p className="muted" style={{ fontSize: 12.5, marginTop: 22, display: 'flex', alignItems: 'center', gap: 6 }}>
-        <ArrowRight size={13} />
-        Rankings use Kuvera’s published returns for direct-growth plans and refresh when the data
-        pipeline runs (npm run build:data).
-      </p>
     </div>
   );
 }

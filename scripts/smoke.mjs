@@ -52,6 +52,14 @@ async function main() {
   await page.waitForTimeout(2500); // let charts animate in
   await shot('02-fund-detail');
 
+  // 2b. star the fund, then confirm the desk shows the watchlist pulse
+  await page.click('button:has-text("Watch")');
+  await page.waitForSelector('text=On watchlist');
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('text=Your watchlist today', { timeout: 30000 });
+  await page.waitForSelector('text=NAV ', { timeout: 30000 }); // live status chip
+  await shot('01c-desk-watchlist');
+
   // 3. leaders — switch category to Multi Asset
   await page.goto(`${BASE}/leaders`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=Top 5 of');
