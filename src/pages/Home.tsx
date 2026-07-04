@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CalendarRange, Layers, Star, Trophy, X } from 'lucide-react';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { HeroBackdrop } from '../components/HeroBackdrop';
+import { DeskBestWorst, MarketPulse } from '../components/DeskWidgets';
 import { Explain } from '../components/ui';
 import { useAppState } from '../hooks/useAppState';
 import { storage } from '../lib/storage';
@@ -80,6 +81,9 @@ export default function Home() {
         </div>
         </div>
       </motion.section>
+
+      <MarketPulse />
+      <DeskBestWorst />
 
       <section className="grid-3" style={{ marginBottom: 28 }}>
         {DOORS.map(({ to, icon: Icon, title, body }, i) => (

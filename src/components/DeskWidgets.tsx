@@ -1,0 +1,337 @@
+/**
+ * The exchange-style widgets on "My desk": a live market pulse from broad
+ * index funds, and best/worst reads from the ranked category leaders.
+ * Everything shown is real — live NAVs for the pulse, the dated pipeline
+ * snapshot for rankings — and each block says where its numbers come from.
+ */
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useQueries } from '@tanstack/react-query';
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import { getFund } from '../lib/api';
+import { BENCHMARKS } from '../lib/benchmarks';
+import { trailingReturns } from '../lib/analytics';
+import { formatDate, formatPercent } from '../lib/format';
+import { Explain, Signed, Skeleton } from './ui';
+import { Sparkline } from './Sparkline';
+
+/* ---------------- market pulse ---------------- */
+
+export function MarketPulse() {
+  const queries = useQueries({
+    queries: BENCHMARKS.map((b) => ({
+      queryKey: ['fund', b.schemeCode],
+      queryFn: () => getFund(b.schemeCode),
+      staleTime: 30 * 60 * 1000,
+    })),
+  });
+
+  return (
+    <section style={{ marginBottom: 24 }}>
+      <DeskHeading>Market pulse</DeskHeading>
+      <div className="grid-4">
+        {BENCHMARKS.map((b, i) => {
+          const fund = queries[i].data;
+          if (!fund) return <Skeleton key={b.label} h={104} />;
+          const dayChange =
+            fund.previous !== null
+              ? ((fund.latest.nav - fund.previous.nav) / fund.previous.nav) * 100
+              : null;
+          const oneY = trailingReturns(fund.series).find((t) => t.label === '1Y');
+          const spark = fund.series.slice(-90).map((p) => p.nav);
+          return (
+            <motion.div
+              key={b.label}
+              className="card"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              style={{ padding: '14px 16px' }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <Link to={`/fund/${b.schemeCode}`} style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>
+                  {b.label}
+                </Link>
+                {dayChange !== null && (
+                  <span className={`num ${dayChange >= 0 ? 'gain' : 'loss'}`} style={{ fontWeight: 700, fontSize: 14 }}>
+                    {formatPercent(dayChange, 2, true)}
+                  </span>
+                )}
+              </div>
+              <div style={{ margin: '8px 0 6px' }}>
+                <Sparkline
+                  values={spark}
+                  width={200}
+                  height={36}
+                  color={dayChange !== null && dayChange < 0 ? 'var(--loss)' : 'var(--series-1)'}
+                />
+              </div>
+              <div className="muted" style={{ fontSize: 11.5, display: 'flex', justifyContent: 'space-between' }}>
+                <span>last 90 sessions</span>
+                {oneY && (
+                  <span className="num">
+                    1y <Signed value={oneY.value}>{formatPercent(oneY.value, 1, true)}</Signed>
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+      <p className="muted" style={{ fontSize: 11.5, marginTop: 8 }}>
+        Live NAVs of broad index funds standing in for their indices — updated daily by AMFI.
+      </p>
+    </section>
+  );
+}
+
+/* ---------------- best & worst desk ---------------- */
+
+interface LeaderRow {
+  name: string;
+  schemeCode: number | null;
+  cat: string;
+  y1: number | null;
+  y3: number | null;
+}
+
+interface DeskData {
+  generatedAt: string;
+  frontRunners: LeaderRow[];
+  roughYear: LeaderRow[];
+  categories: { display: string; avg3y: number }[];
+}
+
+function shortName(name: string): string {
+  return name.replace(/growth|direct|plan|fund/gi, '').replace(/\s+/g, ' ').trim();
+}
+
+export function DeskBestWorst() {
+  const [data, setData] = useState<DeskData | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    import('../data/leaders.json').then((mod) => {
+      if (!alive) return;
+      const raw = mod.default as unknown as {
+        generatedAt: string;
+        categories: { display: string; group: string; funds: Record<string, unknown>[] }[];
+      };
+      const growthCats = raw.categories.filter((c) => c.group !== 'Debt');
+      const all: LeaderRow[] = growthCats.flatMap((c) =>
+        c.funds.map((f) => {
+          const returns = f.returns as { y1: number | null; y3: number | null };
+          return {
+            name: f.name as string,
+            schemeCode: f.schemeCode as number | null,
+            cat: c.display,
+            y1: returns.y1 || null,
+            y3: returns.y3 || null,
+          };
+        }),
+      );
+      const seen = new Set<number>();
+      const dedup = all.filter((f) => {
+        if (!f.schemeCode || seen.has(f.schemeCode)) return false;
+        seen.add(f.schemeCode);
+        return true;
+      });
+      const frontRunners = dedup
+        .filter((f) => f.y3 !== null)
+        .sort((a, b) => b.y3! - a.y3!)
+        .slice(0, 6);
+      const roughYear = dedup
+        .filter((f) => f.y1 !== null)
+        .sort((a, b) => a.y1! - b.y1!)
+        .slice(0, 6);
+      const categories = growthCats
+        .map((c) => {
+          const top5 = c.funds
+            .slice(0, 5)
+            .map((f) => (f.returns as { y3: number | null }).y3)
+            .filter((v): v is number => v !== null && v !== 0);
+          return {
+            display: c.display,
+            avg3y: top5.length ? top5.reduce((s, v) => s + v, 0) / top5.length : NaN,
+          };
+        })
+        .filter((c) => Number.isFinite(c.avg3y))
+        .sort((a, b) => b.avg3y - a.avg3y);
+
+      setData({ generatedAt: raw.generatedAt, frontRunners, roughYear, categories });
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (!data) {
+    return (
+      <div className="grid-3" style={{ marginBottom: 24 }}>
+        <Skeleton h={280} />
+        <Skeleton h={280} />
+        <Skeleton h={280} />
+      </div>
+    );
+  }
+
+  return (
+    <section style={{ marginBottom: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+        <DeskHeading>Across the market</DeskHeading>
+        <span className="muted" style={{ fontSize: 11.5 }}>
+          from the ranked category leaders · refreshed {formatDate(data.generatedAt)}
+        </span>
+      </div>
+      <div className="grid-3">
+        <DeskCard
+          icon={<TrendingUp size={15} style={{ color: 'var(--gain)' }} />}
+          title="Front-runners, 3 years"
+          rows={data.frontRunners.map((f) => ({
+            key: f.schemeCode!,
+            label: shortName(f.name),
+            sub: f.cat,
+            value: f.y3!,
+            to: `/fund/${f.schemeCode}`,
+          }))}
+          suffix=" p.a."
+          delay={0}
+        />
+        <DeskCard
+          icon={<TrendingDown size={15} style={{ color: 'var(--loss)' }} />}
+          title="Leaders in a rough year"
+          rows={data.roughYear.map((f) => ({
+            key: f.schemeCode!,
+            label: shortName(f.name),
+            sub: f.cat,
+            value: f.y1!,
+            to: `/fund/${f.schemeCode}`,
+          }))}
+          suffix=" · 1y"
+          delay={0.08}
+        />
+        <motion.div
+          className="card card-pad"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.16, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h3 style={{ fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 7, marginBottom: 12 }}>
+            Categories, ranked
+          </h3>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {data.categories.slice(0, 6).map((c) => {
+              const max = data.categories[0].avg3y;
+              return (
+                <Link key={c.display} to="/leaders" style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, marginBottom: 3 }}>
+                    <span style={{ color: 'var(--ink-secondary)' }}>{c.display}</span>
+                    <span className="num gain" style={{ fontWeight: 600 }}>
+                      {formatPercent(c.avg3y, 1)}
+                    </span>
+                  </div>
+                  <div style={{ background: 'var(--surface-sunken)', borderRadius: 3, height: 6 }}>
+                    <div
+                      style={{
+                        width: `${Math.max((c.avg3y / max) * 100, 4)}%`,
+                        background: 'var(--indigo)',
+                        opacity: 0.75,
+                        height: '100%',
+                        borderRadius: 3,
+                        transition: 'width 600ms var(--ease-out)',
+                      }}
+                    />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+          <p className="muted" style={{ fontSize: 11, marginTop: 10 }}>
+            Average 3-year return of each category’s top five.
+          </p>
+        </motion.div>
+      </div>
+      <div style={{ marginTop: 8 }}>
+        <Explain text="These lists rank the leaders we track, not every scheme in India — a fund missing here may simply be outside its category’s top ten." />
+      </div>
+    </section>
+  );
+}
+
+function DeskHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2
+      style={{
+        fontSize: 13,
+        fontWeight: 700,
+        letterSpacing: '0.08em',
+        textTransform: 'uppercase',
+        color: 'var(--ink-muted)',
+        margin: '0 0 10px',
+      }}
+    >
+      {children}
+    </h2>
+  );
+}
+
+function DeskCard({
+  icon,
+  title,
+  rows,
+  suffix,
+  delay,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  rows: { key: number; label: string; sub: string; value: number; to: string }[];
+  suffix: string;
+  delay: number;
+}) {
+  return (
+    <motion.div
+      className="card card-pad"
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <h3 style={{ fontSize: 14.5, display: 'flex', alignItems: 'center', gap: 7, marginBottom: 12 }}>
+        {icon} {title}
+      </h3>
+      <div style={{ display: 'grid', gap: 2 }}>
+        {rows.map((r, i) => (
+          <Link
+            key={r.key}
+            to={r.to}
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: 8,
+              padding: '6px 8px',
+              margin: '0 -8px',
+              borderRadius: 8,
+              textDecoration: 'none',
+              color: 'inherit',
+            }}
+            className="desk-row"
+          >
+            <span className="mono muted" style={{ fontSize: 10.5, width: 14 }}>
+              {i + 1}
+            </span>
+            <span style={{ flex: 1, fontSize: 13, fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {r.label}
+              <span className="muted" style={{ fontSize: 11, display: 'block', fontWeight: 400 }}>
+                {r.sub}
+              </span>
+            </span>
+            <span className="num" style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: 'nowrap' }}>
+              <Signed value={r.value}>{formatPercent(r.value, 1, true)}</Signed>
+              <span className="muted" style={{ fontWeight: 400, fontSize: 10.5 }}>{suffix}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </motion.div>
+  );
+}

@@ -553,3 +553,11 @@ td.r {
     animation: none;
   }
 }
+
+.desk-row {
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.desk-row:hover {
+  background: var(--surface-sunken);
+}
