@@ -65,7 +65,7 @@ export default function Overlap() {
       <PageHeader
         eyebrow="Portfolio overlap"
         title="Are you buying the same stocks twice?"
-        sub="Two funds can look different on the label and still own the same companies underneath. Pick two — Kosh compares their disclosed portfolios stock by stock and sector by sector."
+        sub="Two funds can look different on the label and still own the same companies underneath. Pick two — PriKosh compares their disclosed portfolios stock by stock and sector by sector."
       />
       <div className="grid-2" style={{ marginBottom: 8 }}>
         <FundSlot title="Fund A" picked={a.code} onPick={a.set} accent="var(--series-1)" />

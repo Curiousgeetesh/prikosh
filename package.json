@@ -1,5 +1,5 @@
 {
-  "name": "kosh",
+  "name": "prikosh",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,6 +13,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.101.2",
     "framer-motion": "^12.42.2",
+    "idb-keyval": "^6.2.6",
     "lucide-react": "^1.23.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

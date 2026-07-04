@@ -1,4 +1,4 @@
-# Kosh · कोश — your fund desk
+# PriKosh · प्रियकोश — your fund desk
 
 A mutual fund analysis dashboard for Indian investors. Real NAV history for
 37,000+ AMFI schemes — returns, risk ratios, rolling-return consistency,

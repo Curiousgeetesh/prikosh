@@ -121,7 +121,7 @@ export default function Leaders() {
           {top5.map((f, i) => (
             <motion.div
               key={f.name}
-              className="card"
+              className="card card-lift"
               initial={{ opacity: 0, x: -14 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}

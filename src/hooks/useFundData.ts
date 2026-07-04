@@ -9,9 +9,7 @@ export function useFund(schemeCode: number | null) {
     queryKey: ['fund', schemeCode],
     queryFn: () => getFund(schemeCode!),
     enabled: schemeCode !== null,
-    staleTime: HOUR,
-    gcTime: 4 * HOUR,
-    retry: 2,
+    gcTime: 4 * HOUR, // staleTime comes from the client default (30 min)
   });
 }
 

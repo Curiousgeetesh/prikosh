@@ -18,7 +18,13 @@ const Guide = lazy(() => import('./pages/Guide'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: { refetchOnWindowFocus: false },
+    queries: {
+      // NAVs update once a day; half an hour keeps a long-open tab honest
+      // without hammering the APIs, and returning to the tab re-checks.
+      staleTime: 30 * 60 * 1000,
+      refetchOnWindowFocus: true,
+      retry: 2,
+    },
   },
 });
 

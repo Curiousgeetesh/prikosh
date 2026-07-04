@@ -34,10 +34,10 @@ export default function App() {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <img src="/kosh.svg" alt="" />
+          <img src="/prikosh.svg" alt="" />
           <div>
-            <span className="brand-name">Kosh</span>
-            <span className="brand-hindi">कोश · your fund desk</span>
+            <span className="brand-name">PriKosh</span>
+            <span className="brand-hindi">प्रियकोश · see clearly, invest calmly</span>
           </div>
         </div>
 

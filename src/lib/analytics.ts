@@ -1,5 +1,5 @@
 /**
- * Kosh analytics engine — every number on the dashboard is computed here,
+ * PriKosh analytics engine — every number on the dashboard is computed here,
  * from raw daily NAV history. Pure functions, no I/O.
  *
  * Conventions (documented in docs/METRICS.md):
@@ -14,7 +14,7 @@ export interface NavPoint {
   nav: number;
 }
 
-export const TRADING_DAYS = 252;
+const TRADING_DAYS = 252;
 export const DEFAULT_RISK_FREE = 6; // % p.a.
 
 const DAY_MS = 86_400_000;
@@ -38,7 +38,7 @@ export function navOnOrBefore(series: NavPoint[], date: Date): NavPoint | null {
 }
 
 /** Earliest point on or after `date` (how a SIP instalment actually buys). */
-export function navOnOrAfter(series: NavPoint[], date: Date): NavPoint | null {
+function navOnOrAfter(series: NavPoint[], date: Date): NavPoint | null {
   let lo = 0;
   let hi = series.length - 1;
   let ans = -1;
@@ -53,7 +53,7 @@ export function navOnOrAfter(series: NavPoint[], date: Date): NavPoint | null {
   return ans >= 0 ? series[ans] : null;
 }
 
-export function yearsBetween(a: Date, b: Date): number {
+function yearsBetween(a: Date, b: Date): number {
   return (b.getTime() - a.getTime()) / (365.25 * DAY_MS);
 }
 
@@ -772,7 +772,7 @@ function holdingKey(h: Holding): string {
   return h.isin && h.isin.length > 5 ? h.isin : h.name.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
-export function sectorBreakdown(holdings: Holding[]): { sector: string; weight: number }[] {
+function sectorBreakdown(holdings: Holding[]): { sector: string; weight: number }[] {
   const map = new Map<string, number>();
   for (const h of holdings) {
     const s = h.sector?.trim() || 'Other';

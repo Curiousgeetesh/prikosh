@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Kosh data pipeline
+ * PriKosh data pipeline
  * ==================
  * Generates the static datasets the dashboard ships with:
  *

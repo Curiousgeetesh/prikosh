@@ -53,22 +53,6 @@ export function formatDate(d: Date | string): string {
   });
 }
 
-export function formatMonthYear(d: Date): string {
-  return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
-}
-
-/** "2y 4m" duration between two dates. */
-export function formatDuration(from: Date, to: Date): string {
-  let months =
-    (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
-  if (months < 1) return '<1m';
-  const y = Math.floor(months / 12);
-  const m = months % 12;
-  if (y === 0) return `${m}m`;
-  if (m === 0) return `${y}y`;
-  return `${y}y ${m}m`;
-}
-
 /** ISO yyyy-mm-dd for <input type="date"> values. */
 export function toISODate(d: Date): string {
   const y = d.getFullYear();

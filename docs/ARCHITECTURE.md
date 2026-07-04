@@ -1,6 +1,6 @@
 # Architecture
 
-Kosh is a client-side React SPA plus a build-time data pipeline. There is no
+PriKosh is a client-side React SPA plus a build-time data pipeline. There is no
 backend of our own: the browser talks to two public, CORS-open APIs, and
 everything that can't be fetched from a browser is pre-baked to static JSON.
 

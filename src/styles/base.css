@@ -90,6 +90,20 @@ select {
   box-shadow: var(--shadow-card);
 }
 
+/* interactive cards (links, leader rows) lift gently on hover */
+.card-lift {
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-pop);
+  border-color: var(--hairline-strong);
+}
+
 .card-pad {
   padding: 20px;
 }
@@ -241,17 +255,6 @@ select {
   border-color: transparent;
 }
 
-.badge-gain {
-  background: var(--gain-wash);
-  color: var(--gain);
-  border-color: transparent;
-}
-
-.badge-loss {
-  background: var(--loss-wash);
-  color: var(--loss);
-  border-color: transparent;
-}
 
 /* ---------- data table ---------- */
 
@@ -335,7 +338,7 @@ td.r {
   box-shadow: var(--shadow-card);
 }
 
-/* ---------- explain layer (the Kosh signature) ---------- */
+/* ---------- explain layer (the PriKosh signature) ---------- */
 
 .explain {
   display: block;

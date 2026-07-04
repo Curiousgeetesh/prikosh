@@ -48,7 +48,7 @@ export default function Home() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         style={{ padding: '40px 0 36px', textAlign: 'center' }}
       >
-        <div className="page-eyebrow">कोश · Kosh — your fund desk</div>
+        <div className="page-eyebrow">प्रियकोश · PriKosh — see clearly, invest calmly</div>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 46px)', fontWeight: 800, maxWidth: 640, margin: '0 auto' }}>
           Pick funds with your <span style={{ color: 'var(--indigo)', whiteSpace: 'nowrap' }}>eyes open</span>.
         </h1>
@@ -87,7 +87,7 @@ export default function Home() {
           >
             <Link
               to={to}
-              className="card card-pad"
+              className="card card-pad card-lift"
               style={{ display: 'block', height: '100%', textDecoration: 'none', color: 'inherit' }}
             >
               <Icon size={20} style={{ color: 'var(--indigo)' }} />

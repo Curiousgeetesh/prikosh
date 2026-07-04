@@ -31,9 +31,20 @@ async function main() {
   };
 
   // 1. home
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=eyes open');
   await shot('01-home');
+
+  // 1b. the search regression: typing "para" must surface Parag Parikh
+  // (the instant index may still be warming on first load — allow for it)
+  const searchBox = page.locator('input[aria-label="Search mutual funds"]').last();
+  await searchBox.click();
+  await searchBox.pressSequentially('para', { delay: 60 });
+  // must appear as a dropdown suggestion (row shows the scheme code),
+  // not just the sample chip that happens to share the name
+  await page.waitForSelector('li button:has-text("Parag Parikh")', { timeout: 90000 });
+  await page.screenshot({ path: `${OUT}/01b-search-para.png` });
+  await page.keyboard.press('Escape');
 
   // 2. fund detail (Parag Parikh Flexi Cap) — wait for real data
   await page.goto(`${BASE}/fund/122639`, { waitUntil: 'domcontentloaded' });
@@ -92,7 +103,7 @@ async function main() {
 
   // mobile viewport
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await shot('11-home-mobile');
 
   await browser.close();

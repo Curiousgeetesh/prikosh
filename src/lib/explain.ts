@@ -1,5 +1,5 @@
 /**
- * The Explain layer — Kosh's signature.
+ * The Explain layer — PriKosh's signature.
  *
  * Every metric on the dashboard has a one-line, plain-language explanation.
  * With Explain mode on, these appear under the numbers everywhere.
@@ -41,5 +41,3 @@ export const EXPLAIN: Record<string, string> = {
   riskLevel: 'SEBI’s riskometer label for the scheme — where it sits between low and very high risk.',
   goalSip: 'Works backwards from your target: how much you must invest monthly to reach that amount in time.',
 };
-
-export type ExplainKey = keyof typeof EXPLAIN;

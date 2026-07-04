@@ -1,6 +1,6 @@
 /** Small shared UI pieces: explain captions, metric tiles, states, page headers. */
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { EXPLAIN } from '../lib/explain';
 import { useAppState } from '../hooks/useAppState';
 
@@ -31,12 +31,19 @@ export function MetricTile({
   return (
     <div className="metric-tile">
       <div className="metric-label">{label}</div>
-      <div
-        className={`metric-value num ${tone ?? ''}`}
-        style={{ fontSize: big ? 30 : 22 }}
-      >
-        {value}
-      </div>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={typeof value === 'string' || typeof value === 'number' ? String(value) : 'node'}
+          className={`metric-value num ${tone ?? ''}`}
+          style={{ fontSize: big ? 30 : 22 }}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {value}
+        </motion.div>
+      </AnimatePresence>
       {sub && <div className="metric-sub">{sub}</div>}
       {explainKey && <Explain k={explainKey} />}
     </div>

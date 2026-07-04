@@ -1,5 +1,5 @@
 /**
- * Kosh chart kit — thin Recharts wrappers with one shared visual grammar:
+ * PriKosh chart kit — thin Recharts wrappers with one shared visual grammar:
  * hairline grid, quiet axes, crosshair tooltips, series colors from the
  * validated categorical palette (CSS vars --series-1…8).
  */

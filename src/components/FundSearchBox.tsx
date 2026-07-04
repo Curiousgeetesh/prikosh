@@ -1,7 +1,13 @@
-/** Typeahead over the full AMFI scheme universe (via mfapi search). */
-import { useEffect, useRef, useState } from 'react';
+/**
+ * Typeahead over all 37k+ AMFI schemes. Uses the local instant index
+ * (lib/searchIndex) the moment it's warm — millisecond, prefix-aware,
+ * typo-tolerant about word breaks — and falls back to MFAPI's remote
+ * search only during the very first cold load.
+ */
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useFundSearch } from '../hooks/useFundData';
+import { isIndexReady, loadSchemeIndex, searchIndex, type SchemeEntry } from '../lib/searchIndex';
 import { tidySchemeName } from '../lib/format';
 
 export function FundSearchBox({
@@ -18,16 +24,33 @@ export function FundSearchBox({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
-  const [debounced, setDebounced] = useState('');
+  const [indexReady, setIndexReady] = useState(isIndexReady);
+  const [remoteQuery, setRemoteQuery] = useState('');
   const wrapRef = useRef<HTMLDivElement>(null);
 
+  // warm the instant index as soon as any search box mounts
   useEffect(() => {
-    const t = setTimeout(() => setDebounced(query), 220);
-    return () => clearTimeout(t);
-  }, [query]);
+    let alive = true;
+    loadSchemeIndex().then(() => alive && setIndexReady(true)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-  const { data: results = [], isFetching } = useFundSearch(debounced);
-  const shown = results.slice(0, 12);
+  // remote fallback only while the index is cold
+  useEffect(() => {
+    if (indexReady) return;
+    const t = setTimeout(() => setRemoteQuery(query), 250);
+    return () => clearTimeout(t);
+  }, [query, indexReady]);
+  const { data: remote = [], isFetching } = useFundSearch(indexReady ? '' : remoteQuery);
+
+  const local = useMemo<SchemeEntry[]>(
+    () => (indexReady ? searchIndex(query) : []),
+    [query, indexReady],
+  );
+  const shown = indexReady ? local : remote.slice(0, 12);
+  const active = query.trim().length >= 2;
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -37,7 +60,7 @@ export function FundSearchBox({
     return () => document.removeEventListener('mousedown', onDoc);
   }, []);
 
-  useEffect(() => setHighlight(0), [debounced]);
+  useEffect(() => setHighlight(0), [query]);
 
   const pick = (code: number, name: string) => {
     onSelect(code, name);
@@ -76,12 +99,12 @@ export function FundSearchBox({
         }}
       />
       <AnimatePresence>
-        {open && debounced.trim().length >= 2 && (
+        {open && active && (
           <motion.ul
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, y: -6, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.99 }}
+            transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
             style={{
               position: 'absolute',
               zIndex: 40,
@@ -101,7 +124,11 @@ export function FundSearchBox({
           >
             {shown.length === 0 && (
               <li style={{ padding: '12px 14px', color: 'var(--ink-muted)', fontSize: 13.5 }}>
-                {isFetching ? 'Searching…' : 'No funds match that. Try fewer words.'}
+                {!indexReady && isFetching
+                  ? 'Searching…'
+                  : !indexReady
+                    ? 'Warming up instant search — one moment…'
+                    : 'No scheme matches that. Try fewer or shorter words.'}
               </li>
             )}
             {shown.map((r, i) => (
@@ -127,6 +154,19 @@ export function FundSearchBox({
                 </button>
               </li>
             ))}
+            {indexReady && shown.length > 0 && (
+              <li
+                style={{
+                  padding: '6px 12px 3px',
+                  fontSize: 10.5,
+                  color: 'var(--ink-muted)',
+                  borderTop: '1px solid var(--hairline)',
+                  marginTop: 4,
+                }}
+              >
+                Instant search across 37,000+ schemes, on your device
+              </li>
+            )}
           </motion.ul>
         )}
       </AnimatePresence>
