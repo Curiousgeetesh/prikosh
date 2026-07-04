@@ -8,6 +8,8 @@ import { useFund, useHoldings } from '../hooks/useFundData';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { WeightBars } from '../components/charts';
 import { EmptyState, Explain, PageHeader, Section, Skeleton } from '../components/ui';
+import { useTitle } from '../hooks/useTitle';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 
 const TIER_COPY: Record<string, { label: string; tone: string; body: string }> = {
   none: {
@@ -52,6 +54,7 @@ function usePickedFund(param: string) {
 }
 
 export default function Overlap() {
+  useTitle('Portfolio overlap');
   const a = usePickedFund('a');
   const b = usePickedFund('b');
   const [bundleInfo, setBundleInfo] = useState<{ generatedAt: string; count: number } | null>(null);
@@ -327,7 +330,7 @@ function VennBadge({ pct }: { pct: number }) {
         textAnchor="middle"
         style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, fill: 'var(--ink)' }}
       >
-        {formatNumber(pct, 1)}%
+        <AnimatedNumber value={pct} format={(n) => `${formatNumber(n, 1)}%`} />
       </text>
     </svg>
   );

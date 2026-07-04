@@ -5,6 +5,7 @@ import { Scale } from 'lucide-react';
 import leadersData from '../data/leaders.json';
 import { formatDate, formatINRCompact, formatNumber, formatPercent } from '../lib/format';
 import { Explain, PageHeader, Signed } from '../components/ui';
+import { useTitle } from '../hooks/useTitle';
 
 interface LeaderFund {
   name: string;
@@ -37,6 +38,7 @@ const GROUPS = ['Equity', 'Hybrid', 'Debt'];
 const MEDALS = ['①', '②', '③', '④', '⑤'];
 
 export default function Leaders() {
+  useTitle('Category leaders');
   const [selected, setSelected] = useState('Small Cap');
   const category = useMemo(
     () => DATA.categories.find((c) => c.display === selected) ?? DATA.categories[0],

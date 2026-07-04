@@ -20,6 +20,8 @@ import { useFund } from '../hooks/useFundData';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { GrowthChart } from '../components/charts';
 import { EmptyState, Explain, MetricTile, PageHeader, Section, Signed, Skeleton } from '../components/ui';
+import { useTitle } from '../hooks/useTitle';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 
 type Mode = 'sip' | 'stepup' | 'swp' | 'lumpsum' | 'goal';
 
@@ -32,6 +34,7 @@ const MODES: { key: Mode; label: string }[] = [
 ];
 
 export default function Calculators() {
+  useTitle('SIP & SWP lab');
   const [params, setParams] = useSearchParams();
   const fundCode = params.get('fund') ? Number(params.get('fund')) : null;
   const { data: fund, isLoading } = useFund(fundCode);
@@ -183,10 +186,10 @@ function SipLab({ fund, stepUp }: { fund: FundData; stepUp: boolean }) {
       {result ? (
         <>
           <div className="grid-4" style={{ marginBottom: 20 }}>
-            <MetricTile label="You invested" value={formatINRCompact(result.invested)} sub={`${result.instalments} instalments`} big />
+            <MetricTile label="You invested" value={<AnimatedNumber value={result.invested} format={(n) => formatINRCompact(n)} />} sub={`${result.instalments} instalments`} big />
             <MetricTile
               label="It became"
-              value={formatINRCompact(result.finalValue)}
+              value={<AnimatedNumber value={result.finalValue} format={(n) => formatINRCompact(n)} />}
               tone={result.finalValue >= result.invested ? 'gain' : 'loss'}
               sub={
                 <Signed value={result.finalValue - result.invested}>
@@ -197,12 +200,12 @@ function SipLab({ fund, stepUp }: { fund: FundData; stepUp: boolean }) {
             />
             <MetricTile
               label="XIRR"
-              value={formatPercent(result.xirr, 1)}
+              value={<AnimatedNumber value={result.xirr} format={(n) => formatPercent(n, 1)} />}
               tone={result.xirr >= 0 ? 'gain' : 'loss'}
               explainKey="xirr"
               big
             />
-            <MetricTile label="Absolute growth" value={formatPercent(result.absoluteReturn, 1)} explainKey="absoluteReturn" big />
+            <MetricTile label="Absolute growth" value={<AnimatedNumber value={result.absoluteReturn} format={(n) => formatPercent(n, 1)} />} explainKey="absoluteReturn" big />
           </div>
           <Section title="How the money grew">
             <GrowthChart
@@ -302,20 +305,20 @@ function SwpLab({ fund }: { fund: FundData }) {
             </div>
           )}
           <div className="grid-4" style={{ marginBottom: 20 }}>
-            <MetricTile label="You withdrew in total" value={formatINRCompact(result.totalWithdrawn)} sub={`${result.monthsSustained} monthly payouts`} big />
+            <MetricTile label="You withdrew in total" value={<AnimatedNumber value={result.totalWithdrawn} format={(n) => formatINRCompact(n)} />} sub={`${result.monthsSustained} monthly payouts`} big />
             <MetricTile
               label="Still invested at end"
-              value={formatINRCompact(result.finalValue)}
+              value={<AnimatedNumber value={result.finalValue} format={(n) => formatINRCompact(n)} />}
               tone={result.finalValue > 0 ? 'gain' : 'loss'}
               big
             />
             <MetricTile
               label="Withdrawn + remaining"
-              value={formatINRCompact(result.totalWithdrawn + result.finalValue)}
+              value={<AnimatedNumber value={result.totalWithdrawn + result.finalValue} format={(n) => formatINRCompact(n)} />}
               sub={`vs ${formatINRCompact(result.initialInvestment)} put in`}
               big
             />
-            <MetricTile label="XIRR" value={formatPercent(result.xirr, 1)} tone={result.xirr >= 0 ? 'gain' : 'loss'} explainKey="xirr" big />
+            <MetricTile label="XIRR" value={<AnimatedNumber value={result.xirr} format={(n) => formatPercent(n, 1)} />} tone={result.xirr >= 0 ? 'gain' : 'loss'} explainKey="xirr" big />
           </div>
           <Section title="Corpus over time, while paying you monthly">
             <GrowthChart
@@ -362,14 +365,14 @@ function LumpsumLab({ fund }: { fund: FundData }) {
       </Section>
       {result ? (
         <div className="grid-4">
-          <MetricTile label="You invested" value={formatINRCompact(result.invested)} big />
+          <MetricTile label="You invested" value={<AnimatedNumber value={result.invested} format={(n) => formatINRCompact(n)} />} big />
           <MetricTile
             label="It became"
-            value={formatINRCompact(result.finalValue)}
+            value={<AnimatedNumber value={result.finalValue} format={(n) => formatINRCompact(n)} />}
             tone={result.finalValue >= result.invested ? 'gain' : 'loss'}
             big
           />
-          <MetricTile label="CAGR" value={formatPercent(result.cagr, 1)} tone={result.cagr >= 0 ? 'gain' : 'loss'} explainKey="cagr" big />
+          <MetricTile label="CAGR" value={<AnimatedNumber value={result.cagr} format={(n) => formatPercent(n, 1)} />} tone={result.cagr >= 0 ? 'gain' : 'loss'} explainKey="cagr" big />
           <MetricTile label="Held for" value={`${result.years.toFixed(1)} yrs`} sub={formatPercent(result.absoluteReturn, 1) + ' absolute'} big />
         </div>
       ) : (
@@ -460,7 +463,7 @@ function GoalLab({ fund }: { fund: FundData }) {
             >
               <div className="metric-label">{s.label}</div>
               <div className="metric-value num" style={{ fontSize: 26 }}>
-                {formatINR(Math.ceil(sip / 100) * 100)}
+                <AnimatedNumber value={sip} format={(n) => formatINR(Math.ceil(n / 100) * 100)} />
                 <span style={{ fontSize: 13, color: 'var(--ink-muted)', fontWeight: 500 }}> /month</span>
               </div>
               <div className="metric-sub">

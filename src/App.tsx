@@ -33,6 +33,9 @@ export default function App() {
 
   return (
     <div className="shell">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <aside className="sidebar">
         <div className="brand">
           <img src="/prikosh.svg" alt="" />
@@ -93,7 +96,7 @@ export default function App() {
           </button>
         </header>
 
-        <main>
+        <main id="main">
           <Outlet />
         </main>
       </div>

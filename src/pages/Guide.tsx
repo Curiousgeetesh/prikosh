@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { EXPLAIN } from '../lib/explain';
 import { PageHeader } from '../components/ui';
+import { useTitle } from '../hooks/useTitle';
 
 interface Entry {
   term: string;
@@ -62,6 +63,7 @@ const SECTIONS: { title: string; intro: string; entries: Entry[] }[] = [
 ];
 
 export default function Guide() {
+  useTitle('Plain-words guide');
   return (
     <div className="page" style={{ maxWidth: 860 }}>
       <PageHeader

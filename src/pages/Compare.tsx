@@ -15,6 +15,7 @@ import { formatNumber, formatPercent, tidySchemeName } from '../lib/format';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { SERIES_VARS, LegendChip, TimeLineChart } from '../components/charts';
 import { EmptyState, Explain, PageHeader, Section, Signed } from '../components/ui';
+import { useTitle } from '../hooks/useTitle';
 
 const MAX_FUNDS = 4;
 const REBASE_RANGES = [
@@ -25,6 +26,7 @@ const REBASE_RANGES = [
 ] as const;
 
 export default function Compare() {
+  useTitle('Compare funds');
   const [params, setParams] = useSearchParams();
   const codes = useMemo(
     () =>

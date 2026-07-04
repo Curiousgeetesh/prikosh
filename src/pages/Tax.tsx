@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Explain, PageHeader, Section } from '../components/ui';
+import { useTitle } from '../hooks/useTitle';
 
 /**
  * Rates reflect the regime in force since the Finance (No. 2) Act 2024
@@ -61,6 +62,7 @@ function TaxTable({ rows }: { rows: string[][] }) {
 }
 
 export default function Tax() {
+  useTitle('Tax reckoner');
   return (
     <div className="page" style={{ maxWidth: 900 }}>
       <PageHeader

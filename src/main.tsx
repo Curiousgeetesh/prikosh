@@ -10,6 +10,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import Home from './pages/Home';
 
 const FundDetail = lazy(() => import('./pages/FundDetail'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const Compare = lazy(() => import('./pages/Compare'));
 const Leaders = lazy(() => import('./pages/Leaders'));
 const Calculators = lazy(() => import('./pages/Calculators'));
@@ -57,6 +58,7 @@ const router = createBrowserRouter([
       { path: 'overlap', element: page(<Overlap />) },
       { path: 'tax', element: page(<Tax />) },
       { path: 'guide', element: page(<Guide />) },
+      { path: '*', element: page(<NotFound />) },
     ],
   },
 ]);

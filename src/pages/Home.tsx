@@ -1,4 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { getFund } from '../lib/api';
 import { motion } from 'framer-motion';
 import { ArrowRight, CalendarRange, Layers, Trophy } from 'lucide-react';
 import { FundSearchBox } from '../components/FundSearchBox';
@@ -37,7 +39,14 @@ const DOORS = [
 
 export default function Home() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const recent = storage.getRecent();
+  const prefetch = (code: number) =>
+    queryClient.prefetchQuery({
+      queryKey: ['fund', code],
+      queryFn: () => getFund(code),
+      staleTime: 30 * 60 * 1000,
+    });
 
   return (
     <div className="page" style={{ maxWidth: 980 }}>
@@ -71,7 +80,13 @@ export default function Home() {
           }}
         >
           {SAMPLE_FUNDS.map((f) => (
-            <Link key={f.code} to={`/fund/${f.code}`} className="badge" style={{ textDecoration: 'none' }}>
+            <Link
+              key={f.code}
+              to={`/fund/${f.code}`}
+              className="badge"
+              style={{ textDecoration: 'none' }}
+              onMouseEnter={() => prefetch(f.code)}
+            >
               {f.name}
             </Link>
           ))}

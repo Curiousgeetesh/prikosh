@@ -11,6 +11,7 @@ import {
   relativeMetrics,
   riskMetrics,
   rollingReturns,
+  simulateSIP,
   trailingReturns,
   type NavPoint,
 } from '../lib/analytics';
@@ -24,6 +25,7 @@ import {
 import { storage } from '../lib/storage';
 import { BENCHMARKS, benchmarkForFund } from '../lib/benchmarks';
 import { useFactsheet, useFund, useHoldings, useKuveraMeta } from '../hooks/useFundData';
+import { useTitle } from '../hooks/useTitle';
 import { useAppState } from '../hooks/useAppState';
 import {
   DrawdownChart,
@@ -50,6 +52,7 @@ export default function FundDetail() {
   const { data: factsheet } = useFactsheet(Number.isFinite(code) ? code : null);
   const { data: holdingsData } = useHoldings(Number.isFinite(code) ? code : null);
   const { isWatched, toggleWatch } = useAppState();
+  useTitle(fund ? tidySchemeName(fund.meta.schemeName) : null);
 
   const [range, setRange] = useState<(typeof RANGES)[number]['label']>('Max');
   const [logScale, setLogScale] = useState(false);
@@ -92,6 +95,17 @@ export default function FundDetail() {
     () => drawdownSeries(series).map((p) => ({ t: p.date.getTime(), v: p.value })),
     [series],
   );
+
+  // the hook every visitor understands: what a ₹10k monthly SIP actually did
+  const sipTeaser = useMemo(() => {
+    if (series.length < 300) return null;
+    const end = series[series.length - 1].date;
+    const tenYearsAgo = addMonthsClamped(end, -120);
+    const start = tenYearsAgo < series[0].date ? series[0].date : tenYearsAgo;
+    const r = simulateSIP(series, 10_000, start, end);
+    if (!r || r.instalments < 24) return null;
+    return { ...r, start };
+  }, [series]);
 
   // best & worst holding periods across window lengths, from every start date
   const bestWorst = useMemo(
@@ -224,6 +238,42 @@ export default function FundDetail() {
           big
         />
       </div>
+
+      {/* ---------- the ₹10k story ---------- */}
+      {sipTeaser && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="card"
+          style={{
+            marginBottom: 20,
+            padding: '14px 18px',
+            borderLeft: '3px solid var(--marigold)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 14,
+            flexWrap: 'wrap',
+          }}
+        >
+          <p style={{ fontSize: 14.5, flex: '1 1 380px' }}>
+            ₹10,000 invested every month since <strong>{formatDate(sipTeaser.start)}</strong>{' '}
+            (₹{formatINRCompact(sipTeaser.invested).slice(1)} in) would be{' '}
+            <strong className={sipTeaser.finalValue >= sipTeaser.invested ? 'gain' : 'loss'}>
+              {formatINRCompact(sipTeaser.finalValue)}
+            </strong>{' '}
+            today — an XIRR of{' '}
+            <strong className="num">{formatPercent(sipTeaser.xirr, 1)}</strong>.
+          </p>
+          <Link
+            to={`/calculators?fund=${fund.meta.schemeCode}`}
+            className="btn btn-ghost"
+            style={{ whiteSpace: 'nowrap' }}
+          >
+            Try your own dates
+          </Link>
+        </motion.div>
+      )}
 
       {/* ---------- NAV chart ---------- */}
       <Section
