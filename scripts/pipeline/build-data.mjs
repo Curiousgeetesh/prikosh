@@ -57,7 +57,7 @@ const CATEGORIES = [
   ['Debt', 'Gilt Fund', 'Gilt', 'Debt'],
 ];
 
-const HOLDINGS_PER_CATEGORY = 6; // leaders whose portfolios we bundle
+const HOLDINGS_PER_CATEGORY = 10; // leaders whose portfolios we bundle
 const LEADERS_KEPT = 10; // funds kept per category in leaders.json
 
 /* ---------------- small utils ---------------- */

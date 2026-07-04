@@ -1,0 +1,526 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { CalendarRange, Layers, Scale, Star } from 'lucide-react';
+import {
+  DEFAULT_RISK_FREE,
+  addMonthsClamped,
+  calendarYearReturns,
+  drawdownSeries,
+  monthlyReturns,
+  relativeMetrics,
+  riskMetrics,
+  rollingReturns,
+  trailingReturns,
+  type NavPoint,
+} from '../lib/analytics';
+import {
+  formatDate,
+  formatINRCompact,
+  formatNumber,
+  formatPercent,
+  tidySchemeName,
+} from '../lib/format';
+import { storage } from '../lib/storage';
+import { BENCHMARKS, defaultBenchmark } from '../lib/benchmarks';
+import { useFund, useHoldings, useKuveraMeta } from '../hooks/useFundData';
+import { useAppState } from '../hooks/useAppState';
+import {
+  DrawdownChart,
+  MonthHeatmap,
+  TimeLineChart,
+  ValueBarChart,
+  WeightBars,
+} from '../components/charts';
+import { ErrorState, MetricTile, Section, Signed, Skeleton } from '../components/ui';
+
+const RANGES = [
+  { label: '6M', months: 6 },
+  { label: '1Y', months: 12 },
+  { label: '3Y', months: 36 },
+  { label: '5Y', months: 60 },
+  { label: 'Max', months: 0 },
+] as const;
+
+export default function FundDetail() {
+  const { schemeCode } = useParams();
+  const code = Number(schemeCode);
+  const { data: fund, isLoading, error, refetch } = useFund(Number.isFinite(code) ? code : null);
+  const { data: kuvera } = useKuveraMeta(fund?.meta.schemeName);
+  const { data: holdingsData } = useHoldings(Number.isFinite(code) ? code : null);
+  const { isWatched, toggleWatch } = useAppState();
+
+  const [range, setRange] = useState<(typeof RANGES)[number]['label']>('Max');
+  const [logScale, setLogScale] = useState(false);
+  const [rollWindow, setRollWindow] = useState(3);
+  const [riskFree, setRiskFree] = useState(DEFAULT_RISK_FREE);
+  const [benchmark, setBenchmark] = useState(BENCHMARKS[0]);
+  const { data: benchFund } = useFund(benchmark.schemeCode);
+
+  useEffect(() => {
+    if (fund) {
+      storage.pushRecent({ schemeCode: fund.meta.schemeCode, schemeName: fund.meta.schemeName });
+      setBenchmark(defaultBenchmark(fund.meta.schemeCategory));
+      window.scrollTo({ top: 0 });
+    }
+  }, [fund?.meta.schemeCode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const series = fund?.series ?? [];
+
+  const visibleSeries = useMemo(() => {
+    const months = RANGES.find((r) => r.label === range)?.months ?? 0;
+    if (!months || series.length === 0) return series;
+    const from = addMonthsClamped(series[series.length - 1].date, -months);
+    return series.filter((p) => p.date >= from);
+  }, [series, range]);
+
+  const trailing = useMemo(() => trailingReturns(series), [series]);
+  const years = useMemo(() => calendarYearReturns(series), [series]);
+  const months = useMemo(() => monthlyReturns(series), [series]);
+  const rolling = useMemo(() => rollingReturns(series, rollWindow), [series, rollWindow]);
+  const risk = useMemo(() => riskMetrics(series, 3, riskFree), [series, riskFree]);
+  const rel = useMemo(
+    () => (benchFund ? relativeMetrics(series, benchFund.series, 3, riskFree) : null),
+    [series, benchFund, riskFree],
+  );
+  const drawdown = useMemo(
+    () => drawdownSeries(series).map((p) => ({ t: p.date.getTime(), v: p.value })),
+    [series],
+  );
+
+  if (error) {
+    return (
+      <div className="page">
+        <ErrorState
+          message={error instanceof Error ? error.message : 'The NAV service did not respond.'}
+          retry={() => refetch()}
+        />
+      </div>
+    );
+  }
+
+  if (isLoading || !fund) {
+    return (
+      <div className="page">
+        <Skeleton h={34} w={420} style={{ marginBottom: 10 }} />
+        <Skeleton h={16} w={280} style={{ marginBottom: 26 }} />
+        <div className="grid-4" style={{ marginBottom: 20 }}>
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} h={92} />
+          ))}
+        </div>
+        <Skeleton h={320} />
+      </div>
+    );
+  }
+
+  const dayChange =
+    fund.previous !== null
+      ? ((fund.latest.nav - fund.previous.nav) / fund.previous.nav) * 100
+      : null;
+  const watched = isWatched(fund.meta.schemeCode);
+  const oneY = trailing.find((t) => t.label === '1Y');
+  const threeY = trailing.find((t) => t.label === '3Y');
+  const equityHoldings = (holdingsData?.holdings ?? []).filter(
+    (h) => !h.nature || h.nature === 'EQUITY',
+  );
+
+  return (
+    <div className="page">
+      {/* ---------- header ---------- */}
+      <motion.header
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        style={{ marginBottom: 22 }}
+      >
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+          <span className="badge badge-indigo">{fund.meta.fundHouse}</span>
+          <span className="badge">{fund.meta.schemeCategory}</span>
+          {kuvera?.riskLevel && <span className="badge">{kuvera.riskLevel}</span>}
+          {kuvera?.fundRating != null && <span className="badge">★ {kuvera.fundRating}/5</span>}
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+          <h1 className="page-title" style={{ flex: '1 1 420px' }}>
+            {tidySchemeName(fund.meta.schemeName)}
+          </h1>
+          <button
+            className="btn btn-ghost"
+            onClick={() => toggleWatch(fund.meta.schemeCode, fund.meta.schemeName)}
+          >
+            <Star
+              size={15}
+              fill={watched ? 'var(--marigold)' : 'none'}
+              style={{ color: watched ? 'var(--marigold)' : 'currentColor' }}
+            />
+            {watched ? 'On watchlist' : 'Watch'}
+          </button>
+        </div>
+        <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>
+          Tracking since {formatDate(fund.launched)} · {series.length.toLocaleString('en-IN')} NAV
+          points
+          {kuvera?.fundManagers.length ? ` · Managed by ${kuvera.fundManagers.join(', ')}` : ''}
+        </p>
+      </motion.header>
+
+      {/* ---------- KPI tiles ---------- */}
+      <div className="grid-4" style={{ marginBottom: 20 }}>
+        <MetricTile
+          label={`NAV · ${formatDate(fund.latest.date)}`}
+          value={`₹${formatNumber(fund.latest.nav)}`}
+          sub={
+            dayChange !== null ? (
+              <Signed value={dayChange}>{formatPercent(dayChange, 2, true)} today</Signed>
+            ) : undefined
+          }
+          explainKey="nav"
+          big
+        />
+        <MetricTile
+          label="3y returns"
+          value={threeY ? formatPercent(threeY.value, 1) : '—'}
+          tone={threeY && threeY.value >= 0 ? 'gain' : 'loss'}
+          sub={oneY ? <>1y: {formatPercent(oneY.value, 1)}</> : undefined}
+          explainKey="cagr"
+          big
+        />
+        <MetricTile
+          label="Expense ratio"
+          value={kuvera?.expenseRatio != null ? `${formatNumber(kuvera.expenseRatio)}%` : '—'}
+          sub={kuvera?.aumCr != null ? `AUM ${formatINRCompact(kuvera.aumCr * 1e7)}` : undefined}
+          explainKey="expenseRatio"
+          big
+        />
+        <MetricTile
+          label="Worst fall (3y)"
+          value={risk ? formatPercent(risk.maxDrawdown, 1) : '—'}
+          tone={risk && risk.maxDrawdown < -1 ? 'loss' : null}
+          sub={
+            risk
+              ? `${formatDate(risk.maxDrawdownPeak)} → ${formatDate(risk.maxDrawdownTrough)}`
+              : undefined
+          }
+          explainKey="maxDrawdown"
+          big
+        />
+      </div>
+
+      {/* ---------- NAV chart ---------- */}
+      <Section
+        title="NAV journey"
+        right={
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <label style={{ fontSize: 12.5, color: 'var(--ink-secondary)', display: 'flex', gap: 5, alignItems: 'center' }}>
+              <input
+                type="checkbox"
+                checked={logScale}
+                onChange={(e) => setLogScale(e.target.checked)}
+              />
+              Log scale
+            </label>
+            <div className="tabs">
+              {RANGES.map((r) => (
+                <button
+                  key={r.label}
+                  className={`tab${range === r.label ? ' active' : ''}`}
+                  onClick={() => setRange(r.label)}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        }
+      >
+        <TimeLineChart
+          series={[
+            {
+              name: 'NAV',
+              color: 'var(--series-1)',
+              points: visibleSeries.map((p: NavPoint) => ({ t: p.date.getTime(), v: p.nav })),
+            },
+          ]}
+          valueKind="number"
+          logScale={logScale}
+          height={320}
+        />
+      </Section>
+
+      {/* ---------- trailing returns ---------- */}
+      <Section
+        title="Returns so far"
+        sub="Up to 1 year these are absolute; beyond 1 year they are annualised (CAGR)."
+        explainKey="trailingReturn"
+      >
+        <div className="table-wrap">
+          <table className="data">
+            <thead>
+              <tr>
+                {trailing.map((t) => (
+                  <th key={t.label} className="r" style={{ textAlign: 'center' }}>
+                    {t.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {trailing.map((t) => (
+                  <td key={t.label} style={{ textAlign: 'center' }}>
+                    <Signed value={t.value}>
+                      <strong>{formatPercent(t.value, 1)}</strong>
+                    </Signed>
+                    {t.annualised && (
+                      <span className="muted" style={{ fontSize: 10, display: 'block' }}>
+                        p.a.
+                      </span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      {/* ---------- calendar years ---------- */}
+      <Section
+        title="Year by year"
+        sub={years.some((y) => y.partial) ? 'The current year is till date, not complete.' : undefined}
+        explainKey="calendarReturn"
+      >
+        <ValueBarChart
+          data={years.map((y) => ({ label: y.partial ? `${y.year}*` : String(y.year), value: y.value }))}
+        />
+      </Section>
+
+      {/* ---------- rolling returns ---------- */}
+      <Section
+        title="Rolling returns — the consistency test"
+        explainKey="rollingReturn"
+        right={
+          <div className="tabs">
+            {[1, 3, 5].map((w) => (
+              <button
+                key={w}
+                className={`tab${rollWindow === w ? ' active' : ''}`}
+                onClick={() => setRollWindow(w)}
+              >
+                {w}y window
+              </button>
+            ))}
+          </div>
+        }
+      >
+        {rolling ? (
+          <>
+            <div className="grid-4" style={{ marginBottom: 16 }}>
+              <MetricTile label="Average" value={formatPercent(rolling.mean, 1)} />
+              <MetricTile
+                label="Best window"
+                value={formatPercent(rolling.max, 1)}
+                tone="gain"
+              />
+              <MetricTile
+                label="Worst window"
+                value={formatPercent(rolling.min, 1)}
+                tone={rolling.min < 0 ? 'loss' : null}
+              />
+              <MetricTile
+                label="Ended in profit"
+                value={formatPercent(rolling.positivePct, 0)}
+                sub={`${rolling.count.toLocaleString('en-IN')} windows tested`}
+                explainKey="rollingPositive"
+              />
+            </div>
+            <TimeLineChart
+              series={[
+                {
+                  name: `${rollWindow}y rolling CAGR`,
+                  color: 'var(--series-5)',
+                  points: rolling.points.map((p) => ({ t: p.date.getTime(), v: p.value })),
+                },
+              ]}
+              valueKind="percent"
+              height={240}
+            />
+            <div style={{ marginTop: 18 }}>
+              <h3 style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 10 }}>
+                Where the {rollWindow}-year windows landed
+              </h3>
+              <WeightBars
+                rows={rolling.bands.map((b) => ({ label: b.label, value: b.share }))}
+                color="var(--series-5)"
+                max={100}
+                labelWidth={90}
+              />
+            </div>
+          </>
+        ) : (
+          <p className="muted" style={{ fontSize: 13.5 }}>
+            This fund doesn’t have enough history for {rollWindow}-year rolling windows yet — try a
+            shorter window.
+          </p>
+        )}
+      </Section>
+
+      {/* ---------- risk ---------- */}
+      <Section
+        title="Risk, measured"
+        sub="Computed on the last 3 years of daily NAVs."
+        right={
+          <label style={{ fontSize: 12.5, color: 'var(--ink-secondary)', display: 'flex', gap: 6, alignItems: 'center' }}>
+            Risk-free rate
+            <input
+              className="input"
+              style={{ width: 72, padding: '5px 8px', fontSize: 13 }}
+              type="number"
+              step={0.25}
+              min={0}
+              max={15}
+              value={riskFree}
+              onChange={(e) => setRiskFree(Number(e.target.value) || 0)}
+            />
+            %
+          </label>
+        }
+      >
+        {risk ? (
+          <>
+            <div className="grid-4" style={{ marginBottom: 6 }}>
+              <MetricTile
+                label="Volatility"
+                value={formatPercent(risk.volatility, 1)}
+                explainKey="volatility"
+              />
+              <MetricTile
+                label="Sharpe ratio"
+                value={formatNumber(risk.sharpe)}
+                tone={risk.sharpe >= 1 ? 'gain' : null}
+                explainKey="sharpe"
+              />
+              <MetricTile
+                label="Sortino ratio"
+                value={formatNumber(risk.sortino)}
+                explainKey="sortino"
+              />
+              <MetricTile
+                label="Below peak now"
+                value={formatPercent(risk.currentDrawdown, 1)}
+                tone={risk.currentDrawdown < -5 ? 'loss' : null}
+                explainKey="currentDrawdown"
+              />
+            </div>
+            {rel && (
+              <div className="grid-4" style={{ marginBottom: 16 }}>
+                <MetricTile label={`Beta vs ${benchmark.label}`} value={formatNumber(rel.beta)} explainKey="beta" />
+                <MetricTile
+                  label="Alpha (p.a.)"
+                  value={formatPercent(rel.alpha, 1, true)}
+                  tone={rel.alpha >= 0 ? 'gain' : 'loss'}
+                  explainKey="alpha"
+                />
+                <MetricTile
+                  label="Upside caught"
+                  value={formatPercent(rel.upCapture, 0)}
+                  explainKey="upCapture"
+                />
+                <MetricTile
+                  label="Downside taken"
+                  value={formatPercent(rel.downCapture, 0)}
+                  explainKey="downCapture"
+                />
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 14, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 12.5, color: 'var(--ink-secondary)' }}>Benchmark:</span>
+              <div className="tabs">
+                {BENCHMARKS.map((b) => (
+                  <button
+                    key={b.schemeCode}
+                    className={`tab${benchmark.schemeCode === b.schemeCode ? ' active' : ''}`}
+                    onClick={() => setBenchmark(b)}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+              <span className="muted" style={{ fontSize: 11.5 }}>
+                {benchmark.note}
+              </span>
+            </div>
+            <h3 style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 8 }}>
+              Every dip below the peak, since launch
+            </h3>
+            <DrawdownChart points={drawdown} />
+          </>
+        ) : (
+          <p className="muted" style={{ fontSize: 13.5 }}>
+            Not enough history yet to measure risk meaningfully (we want at least a few months of
+            daily NAVs).
+          </p>
+        )}
+      </Section>
+
+      {/* ---------- monthly heatmap ---------- */}
+      <Section title="Month by month" sub="Each cell is that month’s return. The last column compounds the whole year.">
+        <MonthHeatmap cells={months} />
+      </Section>
+
+      {/* ---------- holdings ---------- */}
+      {equityHoldings.length > 0 && (
+        <Section
+          title="What this fund actually owns"
+          sub={
+            holdingsData?.asOf
+              ? `From the AMC’s monthly disclosure, ${formatDate(holdingsData.asOf)}.`
+              : 'From the AMC’s latest monthly disclosure.'
+          }
+          explainKey="sectorAllocation"
+        >
+          <div className="grid-2" style={{ alignItems: 'start' }}>
+            <div>
+              <h3 style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 10 }}>
+                Top 10 stocks
+              </h3>
+              <WeightBars
+                rows={equityHoldings.slice(0, 10).map((h) => ({ label: h.name, value: h.weight }))}
+              />
+            </div>
+            <div>
+              <h3 style={{ fontSize: 13.5, color: 'var(--ink-secondary)', marginBottom: 10 }}>
+                Sector spread
+              </h3>
+              <WeightBars
+                color="var(--series-2)"
+                rows={Object.entries(
+                  equityHoldings.reduce<Record<string, number>>((acc, h) => {
+                    const s = h.sector ?? 'Other';
+                    acc[s] = (acc[s] ?? 0) + h.weight;
+                    return acc;
+                  }, {}),
+                )
+                  .map(([label, value]) => ({ label, value }))
+                  .sort((a, b) => b.value - a.value)
+                  .slice(0, 10)}
+              />
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {/* ---------- next steps ---------- */}
+      <div className="grid-3">
+        <Link to={`/calculators?fund=${fund.meta.schemeCode}`} className="btn btn-ghost" style={{ justifyContent: 'center' }}>
+          <CalendarRange size={15} /> Backtest a SIP in this fund
+        </Link>
+        <Link to={`/compare?funds=${fund.meta.schemeCode}`} className="btn btn-ghost" style={{ justifyContent: 'center' }}>
+          <Scale size={15} /> Compare with another fund
+        </Link>
+        <Link to={`/overlap?a=${fund.meta.schemeCode}`} className="btn btn-ghost" style={{ justifyContent: 'center' }}>
+          <Layers size={15} /> Check portfolio overlap
+        </Link>
+      </div>
+    </div>
+  );
+}

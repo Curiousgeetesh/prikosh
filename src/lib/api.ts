@@ -13,7 +13,7 @@
 import type { Holding, NavPoint } from './analytics';
 
 const MFAPI = 'https://api.mfapi.in';
-const KUVERA_PROXY = 'https://mf.captnemo.in/kuvera';
+const KUVERA = 'https://api.kuvera.in/mf/api';
 
 /* ---------------- types ---------------- */
 
@@ -62,6 +62,27 @@ async function getJSON<T>(url: string, timeoutMs = 20_000): Promise<T> {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Fetch through public CORS proxies, for the couple of sources that lack
+ * CORS headers (same resilience pattern the ecosystem uses). Order:
+ * cheapest first, and callers treat total failure as "data unavailable".
+ */
+const CORS_PROXIES = [
+  (u: string) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+  (u: string) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+];
+
+async function getJSONViaProxies<T>(url: string, timeoutMs = 15_000): Promise<T | null> {
+  for (const wrap of CORS_PROXIES) {
+    try {
+      return await getJSON<T>(wrap(url), timeoutMs);
+    } catch {
+      // try the next proxy
+    }
+  }
+  return null;
 }
 
 /* ---------------- MFAPI ---------------- */
@@ -120,11 +141,64 @@ export async function getFund(schemeCode: number | string): Promise<FundNavData>
   };
 }
 
-/* ---------------- Kuvera metadata (via captnemo proxy, by ISIN) ---------------- */
+/* ---------------- Kuvera metadata (direct, CORS-open) ----------------
+ *
+ * Kuvera has no lookup by AMFI code or ISIN, but its full fund list is one
+ * CORS-open request. We match the AMFI scheme name to a Kuvera code by
+ * normalised name tokens (validated across the universe: 1,700+ growth
+ * plans, ~4 collisions), then fetch the fund's detail directly.
+ */
 
-export async function getKuveraMeta(isin: string): Promise<KuveraMeta | null> {
+const NAME_STOPWORDS = new Set(['fund', 'plan', 'option', 'scheme', 'the', 'of']);
+
+function normalizeSchemeName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t && !NAME_STOPWORDS.has(t))
+    .sort()
+    .join(' ');
+}
+
+type KuveraListLeaf = { c: string; n: string };
+let kuveraIndexPromise: Promise<Map<string, string>> | null = null;
+
+function getKuveraNameIndex(): Promise<Map<string, string>> {
+  kuveraIndexPromise ??= getJSON<Record<string, Record<string, Record<string, KuveraListLeaf[]>>>>(
+    `${KUVERA}/v4/fund_schemes/list.json`,
+    30_000,
+  ).then((list) => {
+    const map = new Map<string, string>();
+    for (const group of Object.values(list)) {
+      for (const sub of Object.values(group)) {
+        for (const funds of Object.values(sub)) {
+          for (const f of funds) {
+            if (typeof f.c === 'string' && f.c.endsWith('-GR')) {
+              map.set(normalizeSchemeName(f.n), f.c);
+            }
+          }
+        }
+      }
+    }
+    return map;
+  });
+  // let a failed fetch retry next time instead of caching the rejection
+  kuveraIndexPromise.catch(() => {
+    kuveraIndexPromise = null;
+  });
+  return kuveraIndexPromise;
+}
+
+export async function getKuveraMeta(schemeName: string): Promise<KuveraMeta | null> {
   try {
-    const arr = await getJSON<Record<string, unknown>[]>(`${KUVERA_PROXY}/${isin}.json`, 12_000);
+    const index = await getKuveraNameIndex();
+    const code = index.get(normalizeSchemeName(schemeName));
+    if (!code) return null;
+    const arr = await getJSON<Record<string, unknown>[]>(
+      `${KUVERA}/v5/fund_schemes/${code}.json`,
+      15_000,
+    );
     const k = Array.isArray(arr) ? arr[0] : (arr as unknown as Record<string, unknown>);
     if (!k) return null;
     const num = (v: unknown): number | null => {
@@ -221,11 +295,7 @@ async function getLiveHoldings(
   schemeCode: number,
 ): Promise<{ holdings: Holding[]; asOf: string | null; source: 'live' } | null> {
   const target = `https://mfdata.in/api/v1/schemes/${schemeCode}/holdings`;
-  const proxies = [
-    (u: string) => u,
-    (u: string) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
-    (u: string) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
-  ];
+  const proxies = [(u: string) => u, ...CORS_PROXIES];
   for (const wrap of proxies) {
     try {
       const raw = await getJSON<unknown>(wrap(target), 15_000);

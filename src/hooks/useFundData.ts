@@ -15,11 +15,11 @@ export function useFund(schemeCode: number | null) {
   });
 }
 
-export function useKuveraMeta(isin: string | null | undefined) {
+export function useKuveraMeta(schemeName: string | null | undefined) {
   return useQuery({
-    queryKey: ['kuvera', isin],
-    queryFn: () => getKuveraMeta(isin!),
-    enabled: !!isin,
+    queryKey: ['kuvera', schemeName],
+    queryFn: () => getKuveraMeta(schemeName!),
+    enabled: !!schemeName,
     staleTime: 12 * HOUR,
     retry: 1,
   });
