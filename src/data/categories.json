@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-07-04T10:11:58.744Z",
+  "categories": [
+    {
+      "display": "Small Cap",
+      "group": "Equity",
+      "universe": 36
+    },
+    {
+      "display": "Mid Cap",
+      "group": "Equity",
+      "universe": 34
+    },
+    {
+      "display": "Large Cap",
+      "group": "Equity",
+      "universe": 36
+    },
+    {
+      "display": "Large & Mid Cap",
+      "group": "Equity",
+      "universe": 36
+    },
+    {
+      "display": "Flexi Cap",
+      "group": "Equity",
+      "universe": 46
+    },
+    {
+      "display": "Multi Cap",
+      "group": "Equity",
+      "universe": 33
+    },
+    {
+      "display": "Focused",
+      "group": "Equity",
+      "universe": 27
+    },
+    {
+      "display": "Value",
+      "group": "Equity",
+      "universe": 21
+    },
+    {
+      "display": "Contra",
+      "group": "Equity",
+      "universe": 3
+    },
+    {
+      "display": "Dividend Yield",
+      "group": "Equity",
+      "universe": 11
+    },
+    {
+      "display": "ELSS (Tax Saver)",
+      "group": "Equity",
+      "universe": 43
+    },
+    {
+      "display": "Aggressive Hybrid",
+      "group": "Hybrid",
+      "universe": 34
+    },
+    {
+      "display": "Balanced Advantage",
+      "group": "Hybrid",
+      "universe": 38
+    },
+    {
+      "display": "Multi Asset",
+      "group": "Hybrid",
+      "universe": 32
+    },
+    {
+      "display": "Equity Savings",
+      "group": "Hybrid",
+      "universe": 25
+    },
+    {
+      "display": "Arbitrage",
+      "group": "Hybrid",
+      "universe": 39
+    },
+    {
+      "display": "Conservative Hybrid",
+      "group": "Hybrid",
+      "universe": 18
+    },
+    {
+      "display": "Liquid",
+      "group": "Debt",
+      "universe": 43
+    },
+    {
+      "display": "Corporate Bond",
+      "group": "Debt",
+      "universe": 23
+    },
+    {
+      "display": "Short Duration",
+      "group": "Debt",
+      "universe": 26
+    },
+    {
+      "display": "Gilt",
+      "group": "Debt",
+      "universe": 25
+    }
+  ]
+}

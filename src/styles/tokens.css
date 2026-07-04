@@ -1,0 +1,108 @@
+/* ============================================================
+   Kosh design tokens
+   Indigo ink on warm paper; marigold reserved for guidance and
+   the Explain layer. Chart series colors are the validated
+   8-slot categorical palette (see docs/DESIGN.md).
+   ============================================================ */
+
+:root {
+  /* surfaces & ink — light (warm paper) */
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --surface-sunken: #f3f1ea;
+  --ink: #1b1c2e;
+  --ink-secondary: #565a73;
+  --ink-muted: #8b8e9f;
+  --hairline: #e7e5dc;
+  --hairline-strong: #d8d5c9;
+
+  /* brand */
+  --indigo: #3b3f8c;
+  --indigo-deep: #2e3273;
+  --indigo-wash: #eceafa;
+  --marigold: #e8a320;
+  --marigold-ink: #9a6206; /* marigold legible as text on light */
+  --marigold-wash: #fdf3dd;
+
+  /* market semantics */
+  --gain: #0b7a3e;
+  --gain-wash: #e7f4ec;
+  --loss: #c23b3b;
+  --loss-wash: #fbecec;
+
+  /* chart chrome */
+  --chart-grid: #ecebe3;
+  --chart-axis: #c9c7ba;
+
+  /* chart series — validated categorical order, light */
+  --series-1: #2a78d6;
+  --series-2: #1baf7a;
+  --series-3: #eda100;
+  --series-4: #008300;
+  --series-5: #4a3aa7;
+  --series-6: #e34948;
+  --series-7: #e87ba4;
+  --series-8: #eb6834;
+
+  /* type */
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* geometry */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --shadow-card: 0 1px 2px rgba(27, 28, 46, 0.05), 0 4px 16px rgba(27, 28, 46, 0.05);
+  --shadow-pop: 0 4px 12px rgba(27, 28, 46, 0.1), 0 12px 32px rgba(27, 28, 46, 0.12);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 480ms;
+
+  color-scheme: light;
+}
+
+/* indigo night */
+:root[data-theme='dark'] {
+  --bg: #0e0f1a;
+  --surface: #141522;
+  --surface-sunken: #10111c;
+  --ink: #f2f1ec;
+  --ink-secondary: #b9bacb;
+  --ink-muted: #7d7f92;
+  --hairline: #262840;
+  --hairline-strong: #343652;
+
+  --indigo: #8b8fe8;
+  --indigo-deep: #a5a8f0;
+  --indigo-wash: #1e2038;
+  --marigold: #f0b23e;
+  --marigold-ink: #f0b23e;
+  --marigold-wash: #2a2314;
+
+  --gain: #3dbb72;
+  --gain-wash: #12291c;
+  --loss: #e36a6a;
+  --loss-wash: #2e1717;
+
+  --chart-grid: #1e2033;
+  --chart-axis: #3a3c55;
+
+  /* chart series — same hues stepped for the dark surface */
+  --series-1: #3987e5;
+  --series-2: #199e70;
+  --series-3: #c98500;
+  --series-4: #008300;
+  --series-5: #9085e9;
+  --series-6: #e66767;
+  --series-7: #d55181;
+  --series-8: #d95926;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}

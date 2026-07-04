@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "build:data": "node scripts/pipeline/build-data.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
