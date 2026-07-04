@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CalendarRange, Layers, Star, Trophy, X } from 'lucide-react';
 import { FundSearchBox } from '../components/FundSearchBox';
+import { HeroBackdrop } from '../components/HeroBackdrop';
 import { Explain } from '../components/ui';
 import { useAppState } from '../hooks/useAppState';
 import { storage } from '../lib/storage';
@@ -46,8 +47,10 @@ export default function Home() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        style={{ padding: '40px 0 36px', textAlign: 'center' }}
+        style={{ padding: '48px 0 44px', textAlign: 'center', position: 'relative' }}
       >
+        <HeroBackdrop />
+        <div style={{ position: 'relative', zIndex: 1 }}>
         <div className="page-eyebrow">प्रियकोश · PriKosh — see clearly, invest calmly</div>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 46px)', fontWeight: 800, maxWidth: 640, margin: '0 auto' }}>
           Pick funds with your <span style={{ color: 'var(--indigo)', whiteSpace: 'nowrap' }}>eyes open</span>.
@@ -74,6 +77,7 @@ export default function Home() {
               {f.name}
             </Link>
           ))}
+        </div>
         </div>
       </motion.section>
 

@@ -4,7 +4,7 @@
  * typo-tolerant about word breaks — and falls back to MFAPI's remote
  * search only during the very first cold load.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 import { getFund } from '../lib/api';
@@ -56,12 +56,15 @@ export function FundSearchBox({
   }, [query, indexReady]);
   const { data: remote = [], isFetching } = useFundSearch(indexReady ? '' : remoteQuery);
 
+  // deferred so the input never stutters even while ranking 37k schemes
+  const deferredQuery = useDeferredValue(query);
   const local = useMemo<SchemeEntry[]>(
-    () => (indexReady ? searchIndex(query) : []),
-    [query, indexReady],
+    () => (indexReady ? searchIndex(deferredQuery) : []),
+    [deferredQuery, indexReady],
   );
   const shown = indexReady ? local : remote.slice(0, 12);
-  const active = query.trim().length >= 2;
+  // local index answers from the first letter; remote fallback needs two
+  const active = query.trim().length >= (indexReady ? 1 : 2);
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {

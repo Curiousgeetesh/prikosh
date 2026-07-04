@@ -440,3 +440,116 @@ td.r {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- hero backdrop (Home) ---------- */
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
+}
+
+.hero-backdrop svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bg-grid {
+  stroke: var(--hairline);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.bg-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 2600;
+  stroke-dashoffset: 2600;
+  animation: bg-draw 2.4s var(--ease-out) forwards;
+}
+
+.bg-line-indigo {
+  stroke: var(--indigo);
+  opacity: 0.34;
+}
+
+.bg-line-marigold {
+  stroke: var(--marigold);
+  opacity: 0.3;
+  animation-delay: 0.45s;
+}
+
+.bg-area {
+  opacity: 0;
+  animation: bg-fade 1.4s ease-out 1.6s forwards;
+}
+
+.bg-dot {
+  opacity: 0;
+  animation: bg-fade 0.8s ease-out 2.3s forwards, bg-pulse 3.2s ease-in-out 3s infinite;
+}
+
+.bg-dot-indigo {
+  fill: var(--indigo);
+}
+
+.bg-dot-marigold {
+  fill: var(--marigold);
+}
+
+.bg-drift {
+  animation: bg-drift 14s ease-in-out 3s infinite;
+}
+
+@keyframes bg-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bg-fade {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes bg-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes bg-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .bg-area,
+  .bg-dot {
+    opacity: 0.55;
+    animation: none;
+  }
+  .bg-drift {
+    animation: none;
+  }
+}

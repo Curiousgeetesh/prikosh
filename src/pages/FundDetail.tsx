@@ -93,6 +93,21 @@ export default function FundDetail() {
     [series],
   );
 
+  // best & worst holding periods across window lengths, from every start date
+  const bestWorst = useMemo(
+    () =>
+      [1, 3, 5]
+        .map((w) => {
+          const r = rollingReturns(series, w, 10);
+          if (!r) return null;
+          const best = r.points.reduce((m, p) => (p.value > m.value ? p : m), r.points[0]);
+          const worst = r.points.reduce((m, p) => (p.value < m.value ? p : m), r.points[0]);
+          return { window: w, best, worst };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null),
+    [series],
+  );
+
   if (error) {
     return (
       <div className="page">
@@ -368,6 +383,76 @@ export default function FundDetail() {
           </p>
         )}
       </Section>
+
+      {/* ---------- best & worst ---------- */}
+      {(bestWorst.length > 0 || years.length > 1) && (
+        <Section
+          title="The best and worst of it"
+          sub="What actually happened to investors who entered at the luckiest and unluckiest moments."
+        >
+          {years.length > 1 && (
+            <div className="grid-2" style={{ marginBottom: bestWorst.length ? 16 : 0 }}>
+              {(() => {
+                const complete = years.filter((y) => !y.partial);
+                if (complete.length === 0) return null;
+                const best = complete.reduce((m, y) => (y.value > m.value ? y : m));
+                const worst = complete.reduce((m, y) => (y.value < m.value ? y : m));
+                return (
+                  <>
+                    <MetricTile
+                      label={`Best year · ${best.year}`}
+                      value={formatPercent(best.value, 1, true)}
+                      tone="gain"
+                    />
+                    <MetricTile
+                      label={`Worst year · ${worst.year}`}
+                      value={formatPercent(worst.value, 1, true)}
+                      tone={worst.value < 0 ? 'loss' : null}
+                    />
+                  </>
+                );
+              })()}
+            </div>
+          )}
+          {bestWorst.length > 0 && (
+            <div className="table-wrap">
+              <table className="data">
+                <thead>
+                  <tr>
+                    <th>Holding period</th>
+                    <th className="r">Best run</th>
+                    <th>Started</th>
+                    <th className="r">Worst run</th>
+                    <th>Started</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bestWorst.map(({ window, best, worst }) => (
+                    <tr key={window}>
+                      <td style={{ fontWeight: 600 }}>{window} year{window > 1 ? 's' : ''}</td>
+                      <td className="r">
+                        <span className="gain" style={{ fontWeight: 700 }}>
+                          {formatPercent(best.value, 1, true)} p.a.
+                        </span>
+                      </td>
+                      <td className="muted">{formatDate(best.date)}</td>
+                      <td className="r">
+                        <span className={worst.value < 0 ? 'loss' : undefined} style={{ fontWeight: 700 }}>
+                          {formatPercent(worst.value, 1, true)} p.a.
+                        </span>
+                      </td>
+                      <td className="muted">{formatDate(worst.date)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <div style={{ marginTop: 8 }}>
+            <Explain text="Longer holding periods squeeze the gap between best and worst — that narrowing is what “time in the market” actually means." />
+          </div>
+        </Section>
+      )}
 
       {/* ---------- risk ---------- */}
       <Section

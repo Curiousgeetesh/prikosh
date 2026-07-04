@@ -88,7 +88,8 @@ function score(s: IndexedScheme, qTokens: string[], q: string): number {
       }
     }
     if (best === 0) {
-      if (s.l.includes(qt)) best = 4; // substring anywhere (e.g. mid-token)
+      // substring anywhere (e.g. mid-token) — too noisy for 1-letter queries
+      if (qt.length >= 2 && s.l.includes(qt)) best = 4;
       else return 0; // a query token found nowhere → not a match
     }
     sc += best;
@@ -101,11 +102,11 @@ function score(s: IndexedScheme, qTokens: string[], q: string): number {
   return sc;
 }
 
-/** Search the local index. Call only when `isIndexReady()`. */
+/** Search the local index — works from the very first letter. */
 export function searchIndex(query: string, limit = 12): SchemeEntry[] {
   if (!index) return [];
   const q = query.trim().toLowerCase();
-  if (q.length < 2) return [];
+  if (q.length < 1) return [];
   const qTokens = q.split(/[^a-z0-9]+/).filter(Boolean);
   if (qTokens.length === 0) return [];
 
