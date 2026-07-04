@@ -46,9 +46,12 @@ npm run build:data              # rankings + portfolios → src/data/{leaders,ho
 npm run build:data:factsheets   # benchmarks, exit loads, minimums → src/data/factsheets.json
 ```
 
-Portfolios change once a month (SEBI disclosure cycle) — running this around
-the 10th of each month keeps the Leaders and Overlap pages current. NAV
-history, search and fund metadata are always fetched live and need no refresh.
+Portfolios change once a month (SEBI disclosure cycle). **This is automated**:
+`.github/workflows/refresh-data.yml` re-runs both pipeline stages on the 10th
+of every month, sanity-checks the output, runs the test suite, and commits —
+which triggers the Netlify redeploy. It can also be fired manually from the
+GitHub Actions tab. NAV history, search and fund metadata are always fetched
+live and need no refresh at all.
 
 ## Deploy (Netlify or any static host)
 

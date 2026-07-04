@@ -1,0 +1,65 @@
+name: Monthly data refresh
+
+# AMCs publish monthly portfolio disclosures by ~the 10th. This workflow
+# re-runs the data pipeline then, commits the refreshed JSON, and the push
+# triggers Netlify to redeploy — no human in the loop.
+#
+# It can also be run any time from the Actions tab (workflow_dispatch).
+
+on:
+  schedule:
+    - cron: '30 3 10 * *' # 09:00 IST on the 10th of every month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild rankings and portfolios
+        run: npm run build:data
+
+      - name: Rebuild factsheets
+        run: npm run build:data:factsheets
+
+      - name: Guard — verify the refreshed data is sane
+        run: |
+          node -e "
+          const L = require('./src/data/leaders.json');
+          const H = require('./src/data/holdings.json');
+          const F = require('./src/data/factsheets.json');
+          const cats = L.categories.length;
+          const funds = Object.keys(H.funds).length;
+          const facts = Object.keys(F.funds).length;
+          console.log(cats, 'categories,', funds, 'portfolios,', facts, 'factsheets');
+          if (cats < 15 || funds < 100 || facts < 100) {
+            console.error('Refresh looks incomplete — refusing to commit.');
+            process.exit(1);
+          }"
+
+      - name: Run the test suite
+        run: npm test
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "prikosh-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/data
+          if git diff --cached --quiet; then
+            echo "Data unchanged — nothing to commit."
+          else
+            git commit -m "data: monthly refresh ($(date -u +%Y-%m-%d))"
+            git push
+          fi
