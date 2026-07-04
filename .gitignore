@@ -3,3 +3,6 @@ dist
 scripts/.smoke
 .DS_Store
 *.log
+
+# Local Netlify folder
+.netlify
