@@ -34,6 +34,9 @@ jobs:
       - name: Rebuild factsheets
         run: npm run build:data:factsheets
 
+      - name: Rebuild search & metadata indices
+        run: npm run build:data:search
+
       - name: Guard — verify the refreshed data is sane
         run: |
           node -e "

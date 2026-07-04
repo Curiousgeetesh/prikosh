@@ -42,6 +42,22 @@ function buildIndex(items: SchemeEntry[]): IndexedScheme[] {
 export function loadSchemeIndex(): Promise<IndexedScheme[]> {
   if (index) return Promise.resolve(index);
   loadPromise ??= (async () => {
+    // 1. The baked list ships with the site — one compressed CDN fetch,
+    //    cached by the browser. Search is ready in well under a second.
+    try {
+      const mod = await import('../data/schemes.json');
+      const baked = mod.default as unknown as { items: [number, string][] };
+      if (baked.items?.length > 1000) {
+        index = buildIndex(
+          baked.items.map(([schemeCode, schemeName]) => ({ schemeCode, schemeName })),
+        );
+        return index;
+      }
+    } catch {
+      /* fall through to the network path */
+    }
+
+    // 2. Fallback (bundle missing/corrupt): cached copy, then the live API.
     try {
       const cached = await idbGet<{ ts: number; items: SchemeEntry[] }>(CACHE_KEY);
       if (cached && Date.now() - cached.ts < CACHE_TTL && cached.items.length > 1000) {

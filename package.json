@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run --exclude \"**/validate-live.test.ts\"",
     "validate": "vitest run src/lib/validate-live.test.ts",
-    "build:data:factsheets": "node scripts/pipeline/enrich-factsheets.mjs"
+    "build:data:factsheets": "node scripts/pipeline/enrich-factsheets.mjs",
+    "build:data:search": "node scripts/pipeline/build-search-index.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.101.2",

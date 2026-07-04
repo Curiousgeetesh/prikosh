@@ -183,10 +183,21 @@ type KuveraListLeaf = { c: string; n: string };
 let kuveraIndexPromise: Promise<Map<string, string>> | null = null;
 
 function getKuveraNameIndex(): Promise<Map<string, string>> {
-  kuveraIndexPromise ??= getJSON<Record<string, Record<string, Record<string, KuveraListLeaf[]>>>>(
-    `${KUVERA}/v4/fund_schemes/list.json`,
-    30_000,
-  ).then((list) => {
+  kuveraIndexPromise ??= (async () => {
+    // baked at build time — a 96KB CDN fetch instead of Kuvera's 700KB list
+    try {
+      const mod = await import('../data/kuvera-map.json');
+      const baked = mod.default as unknown as { map: Record<string, string> };
+      if (baked.map && Object.keys(baked.map).length > 500) {
+        return new Map(Object.entries(baked.map));
+      }
+    } catch {
+      /* fall through to the live list */
+    }
+    const list = await getJSON<Record<string, Record<string, Record<string, KuveraListLeaf[]>>>>(
+      `${KUVERA}/v4/fund_schemes/list.json`,
+      30_000,
+    );
     const map = new Map<string, string>();
     for (const group of Object.values(list)) {
       for (const sub of Object.values(group)) {
@@ -200,7 +211,7 @@ function getKuveraNameIndex(): Promise<Map<string, string>> {
       }
     }
     return map;
-  });
+  })();
   // let a failed fetch retry next time instead of caching the rejection
   kuveraIndexPromise.catch(() => {
     kuveraIndexPromise = null;
