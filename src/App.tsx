@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   BookOpenText,
   CalendarRange,
@@ -29,7 +30,13 @@ const MOBILE_LABELS = ['Desk', 'Leaders', 'Overlap', 'SIP lab', 'Guide'];
 
 export default function App() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { theme, toggleTheme, explainMode, toggleExplainMode } = useAppState();
+  const refreshHome = () => {
+    navigate('/');
+    queryClient.invalidateQueries({ queryKey: ['market-indices'] });
+    queryClient.invalidateQueries({ queryKey: ['fund'] });
+  };
 
   return (
     <div className="shell">
@@ -37,13 +44,13 @@ export default function App() {
         Skip to content
       </a>
       <aside className="sidebar">
-        <div className="brand">
+        <button className="brand" onClick={refreshHome} aria-label="Go to PriKosh home and refresh dashboard">
           <img src="/prikosh.svg" alt="" />
           <div>
             <span className="brand-name">PriKosh</span>
             <span className="brand-hindi">प्रियकोश · see clearly, invest calmly</span>
           </div>
-        </div>
+        </button>
 
         <div className="nav-section">Analyse</div>
         {NAV.slice(0, 4).map(({ to, label, icon: Icon, end }) => (

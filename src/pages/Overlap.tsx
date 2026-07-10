@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useQueries } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { portfolioOverlap, type Holding } from '../lib/analytics';
-import { getBundledHoldingsMeta, getFundSnapshot, getHoldings } from '../lib/api';
+import { getBundledHoldingsMeta, getHoldings } from '../lib/api';
 import { formatDate, formatINRCompact, formatNumber, formatPercent, tidySchemeName } from '../lib/format';
+import { getMarketIndices, rangeChange, rangeLabel, SECTOR_MARKET_INDICES, type MarketRange } from '../lib/market';
 import { useFund, useHoldings } from '../hooks/useFundData';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { WeightBars } from '../components/charts';
@@ -42,18 +43,6 @@ const TIER_COPY: Record<string, { label: string; tone: string; body: string }> =
 };
 
 const STORAGE_KEY = 'prikosh.overlap.portfolio.v1';
-
-const SECTOR_PULSE = [
-  { label: 'Banking', sector: 'Financial', schemeCode: 149858, note: 'ICICI Pru Nifty Bank Index' },
-  { label: 'Financial services', sector: 'Financial', schemeCode: 152577, note: 'Tata Nifty Financial Services Index' },
-  { label: 'Auto', sector: 'Consumer Discretionary', schemeCode: 150643, note: 'ICICI Pru Nifty Auto Index' },
-  { label: 'Pharma', sector: 'Healthcare', schemeCode: 150930, note: 'ICICI Pru Nifty Pharma Index' },
-  { label: 'Healthcare', sector: 'Healthcare', schemeCode: 153594, note: 'DSP Nifty Healthcare Index' },
-  { label: 'Consumption', sector: 'Consumer Staples', schemeCode: 153015, note: 'SBI Nifty India Consumption Index' },
-  { label: 'Realty', sector: 'Real Estate', schemeCode: 152570, note: 'Tata Nifty Realty Index' },
-  { label: 'Commodities', sector: 'Materials', schemeCode: 153353, note: 'Kotak Nifty Commodities Index' },
-  { label: 'Digital', sector: 'Technology', schemeCode: 153097, note: 'HDFC Nifty India Digital Index' },
-] as const;
 
 interface PortfolioFund {
   id: string;
@@ -442,6 +431,7 @@ function PortfolioExposureBuilder({ bundleInfo }: { bundleInfo: { generatedAt: s
 
 function SectorPulse() {
   const [enabled, setEnabled] = useState(false);
+  const [range, setRange] = useState<MarketRange>('1D');
   useEffect(() => {
     const idleWindow = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
@@ -455,46 +445,77 @@ function SectorPulse() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const queries = useQueries({
-    queries: SECTOR_PULSE.map((s) => ({
-      queryKey: ['fund-snapshot', s.schemeCode],
-      queryFn: () => getFundSnapshot(s.schemeCode),
-      enabled,
-      staleTime: 60 * 60 * 1000,
-      refetchInterval: 60 * 60 * 1000,
-      retry: 1,
-    })),
+  const { data, isError, isLoading, refetch } = useQuery({
+    queryKey: ['market-indices'],
+    queryFn: getMarketIndices,
+    enabled,
+    staleTime: 60 * 1000,
+    refetchInterval: 60 * 1000,
+    retry: 1,
   });
-
-  const rows = SECTOR_PULSE.map((s, i) => {
-    const fund = queries[i].data;
-    const change =
-      fund?.previous !== null && fund?.previous
-        ? ((fund.latest.nav - fund.previous.nav) / fund.previous.nav) * 100
-        : null;
-    return { ...s, change, latestDate: fund?.latest.date ?? null };
-  }).sort((a, b) => (b.change ?? -Infinity) - (a.change ?? -Infinity));
+  const byName = new Map(data?.indices.map((idx) => [idx.index, idx]) ?? []);
+  const rows = SECTOR_MARKET_INDICES.map((s) => {
+    const idx = byName.get(s.index);
+    const change = idx ? rangeChange(idx, range) : { points: null, pct: null };
+    return { ...s, idx, change };
+  }).sort((a, b) => (b.change.pct ?? -Infinity) - (a.change.pct ?? -Infinity));
 
   return (
     <Section
       title="Sector pulse"
-      sub="Daily up/down moves from sector index-fund NAV proxies. Use this beside your sector weightage: a sector can be hot today and still already too heavy in your portfolio."
+      sub="Live NSE sector index levels. Use this beside your sector weightage: a sector can be hot today and still already too heavy in your portfolio."
+      right={
+        <div className="segmented" aria-label="Sector change range">
+          {(['1D', '1W', '1M', '1Y'] as MarketRange[]).map((r) => (
+            <button key={r} className={range === r ? 'active' : ''} onClick={() => setRange(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
+      }
     >
+      <p className="muted" style={{ fontSize: 11.5, margin: '-2px 0 12px' }}>
+        {data?.timestamp ? `NSE as of ${data.timestamp}` : 'Loading NSE sector indices...'}
+      </p>
+      {isError && (
+        <div className="card" style={{ padding: 14, marginBottom: 14 }}>
+          <h3 style={{ fontSize: 14, marginBottom: 4 }}>NSE sector feed is temporarily unavailable</h3>
+          <p className="muted" style={{ fontSize: 12.5, marginBottom: 10 }}>
+            Sector cards only show verified NSE index data. No fallback estimate is shown.
+          </p>
+          <button className="btn btn-ghost" onClick={() => refetch()}>
+            Refresh sector data
+          </button>
+        </div>
+      )}
       <div className="grid-3">
         {rows.map((r) => (
-          <div key={r.label} className="card" style={{ padding: '12px 14px' }} title={r.note}>
+          <div key={r.label} className="card" style={{ padding: '12px 14px' }} title={r.index}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
               <strong style={{ fontSize: 13.5 }}>{r.label}</strong>
-              {r.change === null ? (
+              {isLoading || r.change.pct === null ? (
                 <span className="muted mono">—</span>
               ) : (
                 <span className="num" style={{ fontWeight: 700 }}>
-                  <Signed value={r.change}>{formatPercent(r.change, 2, true)}</Signed>
+                  <Signed value={r.change.pct}>{formatPercent(r.change.pct, 2, true)}</Signed>
                 </span>
               )}
             </div>
-            <div className="muted" style={{ fontSize: 11.5, marginTop: 4 }}>
-              {r.latestDate ? `as of ${formatDate(r.latestDate)}` : 'loading'} · {r.note}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginTop: 5 }}>
+              <span className="num" style={{ fontSize: 16, fontWeight: 800 }}>
+                {r.idx?.last !== null && r.idx?.last !== undefined ? formatNumber(r.idx.last, 2) : '—'}
+              </span>
+              <span className="num" style={{ fontSize: 12.5, fontWeight: 700 }}>
+                {r.change.points !== null ? (
+                  <Signed value={r.change.points}>{formatNumber(r.change.points, 2)}</Signed>
+                ) : (
+                  '—'
+                )}
+              </span>
+            </div>
+            <div className="muted" style={{ fontSize: 11.5, marginTop: 4, display: 'flex', justifyContent: 'space-between' }}>
+              <span>{r.idx ? rangeLabel(r.idx, range) : r.index}</span>
+              <span>{r.sector}</span>
             </div>
           </div>
         ))}

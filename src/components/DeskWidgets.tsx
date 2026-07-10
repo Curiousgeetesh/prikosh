@@ -7,12 +7,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useQueries } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { Star, TrendingDown, TrendingUp, X } from 'lucide-react';
 import { getFund } from '../lib/api';
-import { BENCHMARKS } from '../lib/benchmarks';
 import { trailingReturns } from '../lib/analytics';
-import { formatDate, formatPercent } from '../lib/format';
+import { formatDate, formatNumber, formatPercent } from '../lib/format';
+import {
+  BROAD_MARKET_INDICES,
+  getMarketIndices,
+  rangeChange,
+  rangeLabel,
+  type MarketRange,
+} from '../lib/market';
 import { useAppState } from '../hooks/useAppState';
 import { Signed, Skeleton } from './ui';
 import { Sparkline } from './Sparkline';
@@ -20,31 +26,59 @@ import { Sparkline } from './Sparkline';
 /* ---------------- market pulse ---------------- */
 
 export function MarketPulse() {
-  const queries = useQueries({
-    queries: BENCHMARKS.map((b) => ({
-      queryKey: ['fund', b.schemeCode],
-      queryFn: () => getFund(b.schemeCode),
-      staleTime: 15 * 60 * 1000,
-      refetchInterval: 15 * 60 * 1000, // keep the desk current while it's open
-    })),
+  const [range, setRange] = useState<MarketRange>('1D');
+  const { data, isError, isLoading, refetch } = useQuery({
+    queryKey: ['market-indices'],
+    queryFn: getMarketIndices,
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
   });
+  const byName = new Map(data?.indices.map((idx) => [idx.index, idx]) ?? []);
 
   return (
     <section style={{ marginBottom: 24 }}>
-      <DeskHeading>Market pulse</DeskHeading>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10, flexWrap: 'wrap' }}>
+        <DeskHeading style={{ margin: 0 }}>Market pulse</DeskHeading>
+        <div className="segmented" aria-label="Market change range">
+          {(['1D', '1W', '1M', '1Y'] as MarketRange[]).map((r) => (
+            <button key={r} className={range === r ? 'active' : ''} onClick={() => setRange(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
+        <span className="muted" style={{ fontSize: 11.5, marginLeft: 'auto' }}>
+          {data?.timestamp ? `NSE as of ${data.timestamp}` : 'NSE live indices'}
+        </span>
+      </div>
+      {isError && (
+        <div className="card card-pad" style={{ marginBottom: 16 }}>
+          <h3 style={{ fontSize: 14, marginBottom: 4 }}>NSE market feed is temporarily unavailable</h3>
+          <p className="muted" style={{ fontSize: 12.5, marginBottom: 10 }}>
+            Index cards only show verified source data. Try again in a moment.
+          </p>
+          <button className="btn btn-ghost" onClick={() => refetch()}>
+            Refresh market data
+          </button>
+        </div>
+      )}
       <div className="grid-4">
-        {BENCHMARKS.map((b, i) => {
-          const fund = queries[i].data;
-          if (!fund) return <Skeleton key={b.label} h={104} />;
-          const dayChange =
-            fund.previous !== null
-              ? ((fund.latest.nav - fund.previous.nav) / fund.previous.nav) * 100
-              : null;
-          const oneY = trailingReturns(fund.series).find((t) => t.label === '1Y');
-          const spark = fund.series.slice(-90).map((p) => p.nav);
+        {BROAD_MARKET_INDICES.map((name, i) => {
+          const idx = byName.get(name);
+          if (isLoading || !idx) return <Skeleton key={name} h={146} />;
+          const change = rangeChange(idx, range);
+          const spark = [
+            idx.oneYearAgoVal,
+            idx.oneMonthAgoVal,
+            idx.oneWeekAgoVal,
+            idx.previousDayVal ?? idx.previousClose,
+            idx.open,
+            idx.low,
+            idx.high,
+            idx.last,
+          ].filter((v): v is number => v !== null && Number.isFinite(v));
           return (
             <motion.div
-              key={b.label}
+              key={name}
               className="card"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -52,30 +86,42 @@ export function MarketPulse() {
               style={{ padding: '14px 16px' }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <Link to={`/fund/${b.schemeCode}`} style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>
-                  {b.label}
-                </Link>
-                {dayChange !== null && (
-                  <span className={`num ${dayChange >= 0 ? 'gain' : 'loss'}`} style={{ fontWeight: 700, fontSize: 14 }}>
-                    {formatPercent(dayChange, 2, true)}
+                <strong style={{ fontWeight: 700, fontSize: 14 }}>{name.replace('NIFTY ', 'Nifty ')}</strong>
+                {change.pct !== null && (
+                  <span className={`num ${change.pct >= 0 ? 'gain' : 'loss'}`} style={{ fontWeight: 700, fontSize: 14 }}>
+                    {formatPercent(change.pct, 2, true)}
                   </span>
                 )}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 4 }}>
+                <span className="num" style={{ fontSize: 20, fontWeight: 800 }}>
+                  {idx.last !== null ? formatNumber(idx.last, 2) : '—'}
+                </span>
+                <span className="num" style={{ fontSize: 12.5, fontWeight: 700 }}>
+                  {change.points !== null ? (
+                    <Signed value={change.points}>{formatNumber(change.points, 2)}</Signed>
+                  ) : (
+                    '—'
+                  )}
+                </span>
               </div>
               <div style={{ margin: '8px 0 6px' }}>
                 <Sparkline
                   values={spark}
                   width={200}
                   height={36}
-                  color={dayChange !== null && dayChange < 0 ? 'var(--loss)' : 'var(--series-1)'}
+                  color={change.pct !== null && change.pct < 0 ? 'var(--loss)' : 'var(--series-1)'}
                 />
               </div>
-              <div className="muted" style={{ fontSize: 11.5, display: 'flex', justifyContent: 'space-between' }}>
-                <span>last 90 sessions</span>
-                {oneY && (
-                  <span className="num">
-                    1y <Signed value={oneY.value}>{formatPercent(oneY.value, 1, true)}</Signed>
-                  </span>
-                )}
+              <div className="muted" style={{ fontSize: 11.5, display: 'grid', gap: 2 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span>{rangeLabel(idx, range)}</span>
+                  <span>H {idx.high !== null ? formatNumber(idx.high, 0) : '—'} · L {idx.low !== null ? formatNumber(idx.low, 0) : '—'}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span>Open {idx.open !== null ? formatNumber(idx.open, 0) : '—'}</span>
+                  <span>A/D {idx.advances ?? '—'}/{idx.declines ?? '—'}</span>
+                </div>
               </div>
             </motion.div>
           );
@@ -253,7 +299,7 @@ export function DeskBestWorst() {
   );
 }
 
-function DeskHeading({ children }: { children: React.ReactNode }) {
+function DeskHeading({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <h2
       style={{
@@ -263,6 +309,7 @@ function DeskHeading({ children }: { children: React.ReactNode }) {
         textTransform: 'uppercase',
         color: 'var(--ink-muted)',
         margin: '0 0 10px',
+        ...style,
       }}
     >
       {children}
