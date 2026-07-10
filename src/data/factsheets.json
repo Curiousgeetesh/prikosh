@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-07-04T11:20:44.041Z",
+ "generatedAt": "2026-07-10T07:01:38.630Z",
  "source": "Groww fund disclosures",
  "funds": {
   "118419": {
@@ -76,25 +76,6 @@
     "y1": 4.312866904131056,
     "y3": 19.592285477784213,
     "y5": 19.4438448290803
-   }
-  },
-  "118585": {
-   "benchmark": "NIFTY 50 Arbitrage Total Return Index ",
-   "exitLoad": "Exit load of 0.25% if redeemed within 15 days.",
-   "launchDate": "31-Dec-2012",
-   "minInvestment": 5000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://mf.nipponindiaim.com/",
-   "categoryAvg": {
-    "y1": 6.125794748608642,
-    "y3": 6.799037515060344,
-    "y5": 5.595553704848875
    }
   },
   "118624": {
@@ -228,44 +209,6 @@
     "y1": 1.9589569430918827,
     "y3": 21.621655585469462,
     "y5": 21.52750809939988
-   }
-  },
-  "118675": {
-   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
-   "exitLoad": "For units more than 10% of the investments, an exit load of 1% if redeemed within 12 months.",
-   "launchDate": "31-Dec-2012",
-   "minInvestment": 5000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://mf.nipponindiaim.com/",
-   "categoryAvg": {
-    "y1": 0.9158200897705193,
-    "y3": 17.4832163086244,
-    "y5": 18.00527887292082
-   }
-  },
-  "118678": {
-   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
-   "exitLoad": "For units more than 10% of the investments, an exit load of 1% if redeemed within 12 months.",
-   "launchDate": "31-Dec-2012",
-   "minInvestment": 5000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://mf.nipponindiaim.com/",
-   "categoryAvg": {
-    "y1": 0.9158200897705193,
-    "y3": 17.4832163086244,
-    "y5": 18.00527887292082
    }
   },
   "118726": {
@@ -899,7 +842,7 @@
    "benchmark": "Groww Equity Hybrid",
    "exitLoad": "Exit Load for units in excess of 30% of the investment,1% will be charged for redemption within 365 days.",
    "launchDate": "01-Jan-2013",
-   "minInvestment": 5000,
+   "minInvestment": 500,
    "minSip": 100,
    "lockIn": {
     "years": null,
@@ -1083,25 +1026,6 @@
     "y1": 4.718690601669351,
     "y3": 14.31110204180801,
     "y5": 13.941004134645727
-   }
-  },
-  "120486": {
-   "benchmark": "BSE 500 Total Return Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 30 days.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 1000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://www.jmfinancialmf.com",
-   "categoryAvg": {
-    "y1": 4.803430383532921,
-    "y3": 19.158903875509584,
-    "y5": 18.837934652497328
    }
   },
   "120492": {
@@ -1408,25 +1332,6 @@
     "y5": 16.11038377499498
    }
   },
-  "120826": {
-   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 15 days.",
-   "launchDate": "07-Jan-2013",
-   "minInvestment": 5000,
-   "minSip": 1000,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "In-House - Escorts",
-   "schemeDocUrl": "https://www.quantmutual.com",
-   "categoryAvg": {
-    "y1": 0.9158200897705193,
-    "y3": 17.4832163086244,
-    "y5": 18.00527887292082
-   }
-  },
   "120828": {
    "benchmark": "NIFTY Smallcap 250 Total Return Index",
    "exitLoad": "Exit load of 1% if redeemed within 1 year",
@@ -1539,25 +1444,6 @@
     "y1": 2.186654493631266,
     "y3": 15.986357003393906,
     "y5": 15.612299390110422
-   }
-  },
-  "126393": {
-   "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 1 months.\n",
-   "launchDate": "06-Feb-2014",
-   "minInvestment": 100,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "CAMS",
-   "schemeDocUrl": "https://www.dspim.com",
-   "categoryAvg": {
-    "y1": 4.590320679002342,
-    "y3": 11.873577589519579,
-    "y5": 10.666367762555277
    }
   },
   "129046": {
@@ -1786,6 +1672,25 @@
     "y1": 5.934066778699347,
     "y3": 9.93859588833683,
     "y5": 9.068332104945476
+   }
+  },
+  "135341": {
+   "benchmark": "NIFTY 500 Total Return Index",
+   "exitLoad": "Exit load of 1% if redeemed within 1 year.",
+   "launchDate": "08-Sep-2015",
+   "minInvestment": 500,
+   "minSip": 500,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://growwmf.in/",
+   "categoryAvg": {
+    "y1": 4.803430383532921,
+    "y3": 19.158903875509584,
+    "y5": 18.837934652497328
    }
   },
   "139527": {
@@ -2662,6 +2567,25 @@
     "y5": 7.975551847063688
    }
   },
+  "150251": {
+   "benchmark": "NIFTY 50 Arbitrage Total Return Index ",
+   "exitLoad": "Exit load of 0.25% if redeemed within 15 days.",
+   "launchDate": "28-Dec-2016",
+   "minInvestment": 5000,
+   "minSip": 250,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "SUNDARAM",
+   "schemeDocUrl": "https://www.barodabnpparibasmf.in",
+   "categoryAvg": {
+    "y1": 6.125794748608642,
+    "y3": 6.799037515060344,
+    "y5": 5.595553704848875
+   }
+  },
   "150346": {
    "benchmark": "BSE 500 Total Return Index",
    "exitLoad": "Nil",
@@ -2698,6 +2622,25 @@
     "y1": 7.147399676288311,
     "y3": 15.067319511020838,
     "y5": 14.963175625273163
+   }
+  },
+  "150481": {
+   "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
+   "exitLoad": "Exit Load for units in excess of 10% of the investment,1% will be charged for redemption within 1 year.",
+   "launchDate": "06-Sep-2022",
+   "minInvestment": 5000,
+   "minSip": 500,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "Cams",
+   "schemeDocUrl": "https://www.franklintempletonindia.com",
+   "categoryAvg": {
+    "y1": 4.590320679002342,
+    "y3": 11.873577589519579,
+    "y5": 10.666367762555277
    }
   },
   "150584": {
