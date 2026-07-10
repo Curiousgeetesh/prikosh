@@ -49,7 +49,6 @@ export function MarketPulse() {
         <DeskHeading style={{ margin: 0 }}>Market pulse</DeskHeading>
       </div>
       <MarketRangeStrip
-        timestamp={data?.timestamp}
         range={range}
         onRangeChange={setRange}
         ariaLabel="Market change range"

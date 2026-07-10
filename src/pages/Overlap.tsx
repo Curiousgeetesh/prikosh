@@ -467,7 +467,6 @@ function SectorPulse() {
       sub="Live NSE sector index levels. Use this beside your sector weightage: a sector can be hot today and still already too heavy in your portfolio."
     >
       <MarketRangeStrip
-        timestamp={data?.timestamp}
         range={range}
         onRangeChange={setRange}
         ariaLabel="Sector change range"

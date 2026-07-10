@@ -1,4 +1,7 @@
 const NSE_ALL_INDICES = 'https://www.nseindia.com/api/allIndices';
+const YAHOO_CHART = 'https://query1.finance.yahoo.com/v8/finance/chart';
+const HISTORY_TTL_MS = 6 * 60 * 60 * 1000;
+const historyCache = new Map();
 
 const WANTED = [
   'NIFTY 50',
@@ -18,12 +21,117 @@ const WANTED = [
   'NIFTY INFRASTRUCTURE',
 ];
 
+const YAHOO_SYMBOLS = {
+  'NIFTY 50': '^NSEI',
+  'NIFTY NEXT 50': '^NSMIDCP',
+  'NIFTY MIDCAP 150': 'NIFTYMIDCAP150.NS',
+  'NIFTY 500': '^CRSLDX',
+  'NIFTY BANK': '^NSEBANK',
+  'NIFTY FINANCIAL SERVICES': 'NIFTY_FIN_SERVICE.NS',
+  'NIFTY AUTO': '^CNXAUTO',
+  'NIFTY FMCG': '^CNXFMCG',
+  'NIFTY IT': '^CNXIT',
+  'NIFTY METAL': '^CNXMETAL',
+  'NIFTY PHARMA': '^CNXPHARMA',
+  'NIFTY REALTY': '^CNXREALTY',
+  'NIFTY ENERGY': '^CNXENERGY',
+  'NIFTY INFRASTRUCTURE': '^CNXINFRA',
+};
+
 function num(v) {
   const n = typeof v === 'string' ? Number(v.replace(/,/g, '')) : Number(v);
   return Number.isFinite(n) ? n : null;
 }
 
-function cleanRow(row) {
+function ymd(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function addMonths(date, months) {
+  const next = new Date(date);
+  const wantedDate = next.getDate();
+  next.setMonth(next.getMonth() + months);
+  if (next.getDate() !== wantedDate) next.setDate(0);
+  return next;
+}
+
+function anchorOnOrBefore(points, target) {
+  const targetTime = target.getTime();
+  let picked = null;
+  for (const point of points) {
+    if (point.t <= targetTime) picked = point;
+    else break;
+  }
+  return picked;
+}
+
+async function getYahooAnchors(indexName) {
+  const symbol = YAHOO_SYMBOLS[indexName];
+  if (!symbol) return {};
+  const cached = historyCache.get(symbol);
+  if (cached && Date.now() - cached.storedAt < HISTORY_TTL_MS) return cached.value;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6500);
+  const period2 = Math.floor(Date.now() / 1000);
+  try {
+    const res = await fetch(`${YAHOO_CHART}/${encodeURIComponent(symbol)}?period1=0&period2=${period2}&interval=1d`, {
+      signal: controller.signal,
+      headers: {
+        accept: 'application/json,text/plain,*/*',
+        'accept-language': 'en-US,en;q=0.9',
+        'user-agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+      },
+    });
+    if (!res.ok) return { yahooSymbol: symbol };
+    const raw = await res.json();
+    const result = raw.chart?.result?.[0];
+    const timestamps = result?.timestamp ?? [];
+    const closes = result?.indicators?.quote?.[0]?.close ?? [];
+    const points = timestamps
+      .map((t, i) => ({ t: t * 1000, value: num(closes[i]) }))
+      .filter((point) => point.value !== null)
+      .sort((a, b) => a.t - b.t);
+    if (points.length === 0) return { yahooSymbol: symbol };
+
+    const latest = new Date(points.at(-1).t);
+    const yearStart = new Date(Date.UTC(latest.getUTCFullYear(), 0, 1));
+    const sixMonth = anchorOnOrBefore(points, addMonths(latest, -6));
+    const ytd = anchorOnOrBefore(points, yearStart);
+    const fiveYear = anchorOnOrBefore(points, addMonths(latest, -60));
+    const max = points[0];
+    const value = {
+      yahooSymbol: symbol,
+      sixMonthAgo: sixMonth ? ymd(new Date(sixMonth.t)) : null,
+      sixMonthAgoVal: sixMonth?.value ?? null,
+      ytdStart: ytd ? ymd(new Date(ytd.t)) : null,
+      ytdStartVal: ytd?.value ?? null,
+      fiveYearAgo: fiveYear ? ymd(new Date(fiveYear.t)) : null,
+      fiveYearAgoVal: fiveYear?.value ?? null,
+      maxDate: max ? ymd(new Date(max.t)) : null,
+      maxVal: max?.value ?? null,
+    };
+    historyCache.set(symbol, { storedAt: Date.now(), value });
+    return value;
+  } catch {
+    return { yahooSymbol: symbol };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function getHistoryAnchors(names) {
+  const entries = [];
+  const concurrency = 3;
+  for (let i = 0; i < names.length; i += concurrency) {
+    const batch = names.slice(i, i + concurrency);
+    const results = await Promise.all(batch.map(async (name) => [name, await getYahooAnchors(name)]));
+    entries.push(...results);
+  }
+  return new Map(entries);
+}
+
+function cleanRow(row, anchors = {}) {
   return {
     index: row.index,
     symbol: row.indexSymbol,
@@ -48,6 +156,15 @@ function cleanRow(row) {
     pe: num(row.pe),
     pb: num(row.pb),
     dy: num(row.dy),
+    yahooSymbol: anchors.yahooSymbol ?? null,
+    sixMonthAgo: anchors.sixMonthAgo ?? null,
+    sixMonthAgoVal: anchors.sixMonthAgoVal ?? null,
+    ytdStart: anchors.ytdStart ?? null,
+    ytdStartVal: anchors.ytdStartVal ?? null,
+    fiveYearAgo: anchors.fiveYearAgo ?? null,
+    fiveYearAgoVal: anchors.fiveYearAgoVal ?? null,
+    maxDate: anchors.maxDate ?? null,
+    maxVal: anchors.maxVal ?? null,
     chartTodayPath: row.chartTodayPath ?? null,
     chart30dPath: row.chart30dPath ?? null,
     chart365dPath: row.chart365dPath ?? null,
@@ -84,11 +201,15 @@ export default async (request) => {
 
   const raw = await res.json();
   const byName = new Map((raw.data ?? []).map((row) => [row.index, row]));
-  const indices = WANTED.map((name) => byName.get(name)).filter(Boolean).map(cleanRow);
+  const anchors = await getHistoryAnchors(WANTED);
+  const indices = WANTED.map((name) => byName.get(name))
+    .filter(Boolean)
+    .map((row) => cleanRow(row, anchors.get(row.index)));
 
   return Response.json(
     {
       source: 'NSE allIndices',
+      historySource: 'Yahoo Finance chart API where available',
       timestamp: raw.timestamp ?? null,
       fetchedAt: new Date().toISOString(),
       indices,

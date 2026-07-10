@@ -184,70 +184,46 @@
 }
 
 .market-range-strip {
-  display: grid;
-  gap: 10px;
-  margin: 0 0 14px;
-}
-
-.market-range-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 18px;
-  color: var(--ink-muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.market-disclaimer {
-  color: var(--ink-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: help;
+  max-width: 100%;
+  margin: 0 0 14px;
+  overflow-x: auto;
 }
 
 .market-range-tabs {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(54px, 1fr));
-  width: 100%;
-  overflow-x: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: max-content;
+  padding: 3px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  background: var(--surface);
 }
 
 .market-range-tab {
   position: relative;
-  min-width: 54px;
-  padding: 8px 14px 13px;
-  color: var(--ink-muted);
-  font-size: 15px;
-  font-weight: 800;
-  text-align: left;
+  min-width: 42px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
   transition:
     color var(--dur-fast) var(--ease-out),
     background var(--dur-fast) var(--ease-out);
 }
 
-.market-range-tab + .market-range-tab {
-  border-left: 1px solid var(--hairline-strong);
-}
-
 .market-range-tab:hover:not(:disabled) {
   color: var(--ink);
-  background: color-mix(in srgb, var(--surface-sunken) 52%, transparent);
+  background: var(--surface-sunken);
 }
 
 .market-range-tab.active {
-  color: var(--series-1);
-}
-
-.market-range-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 18px;
-  bottom: 0;
-  height: 4px;
-  border-radius: 999px 999px 0 0;
-  background: var(--series-1);
+  color: var(--indigo);
+  background: var(--indigo-wash);
 }
 
 .market-range-tab:disabled {
