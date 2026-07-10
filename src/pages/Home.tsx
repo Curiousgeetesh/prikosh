@@ -21,13 +21,13 @@ const DOORS = [
     to: '/leaders',
     icon: Trophy,
     title: 'Who leads each category?',
-    body: 'Top funds in small cap, mid cap, multi asset and 18 more — ranked by real returns, with costs and risk beside them.',
+    body: 'Top funds in small cap, mid cap, multi asset and 18 more, ranked by real returns with costs and risk beside them.',
   },
   {
     to: '/calculators',
     icon: CalendarRange,
     title: 'What would that SIP have done?',
-    body: 'Pick any two dates and backtest a SIP or SWP on actual NAV history — not an assumed return.',
+    body: 'Pick any two dates and backtest a SIP or SWP on actual NAV history, not an assumed return.',
   },
   {
     to: '/overlap',
@@ -58,12 +58,12 @@ export default function Home() {
       >
         <HeroBackdrop />
         <div style={{ position: 'relative', zIndex: 1 }}>
-        <div className="page-eyebrow">प्रियकोश · PriKosh — see clearly, invest calmly</div>
+        <div className="page-eyebrow">प्रियकोश · PriKosh. See clearly, invest calmly</div>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 46px)', fontWeight: 800, maxWidth: 640, margin: '0 auto' }}>
           Pick funds with your <span style={{ color: 'var(--indigo)', whiteSpace: 'nowrap' }}>eyes open</span>.
         </h1>
         <p className="page-sub" style={{ margin: '14px auto 26px', textAlign: 'center' }}>
-          Real NAV history for 37,000+ Indian schemes — returns, risk, backtests and portfolio
+          Real NAV history for 37,000+ Indian schemes: returns, risk, backtests and portfolio
           overlap. And when a ratio looks like jargon, Explain mode says what it means in one
           plain line.
         </p>

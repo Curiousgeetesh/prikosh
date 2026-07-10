@@ -14,20 +14,20 @@ const SECTIONS: { title: string; intro: string; entries: Entry[] }[] = [
     title: 'Reading returns',
     intro: 'Different return numbers answer different questions. Know which question each one answers before comparing funds on it.',
     entries: [
-      { term: 'NAV', k: 'nav', more: 'A ₹500 NAV fund is not “costlier” than a ₹50 one — only the growth rate matters, not the sticker price.' },
+      { term: 'NAV', k: 'nav', more: 'A ₹500 NAV fund is not “costlier” than a ₹50 one. Only the growth rate matters, not the sticker price.' },
       { term: 'Absolute return', k: 'absoluteReturn' },
-      { term: 'CAGR', k: 'cagr', more: 'Use it to compare anything held for more than a year — it strips out the effect of time.' },
+      { term: 'CAGR', k: 'cagr', more: 'Use it to compare anything held for more than a year. It strips out the effect of time.' },
       { term: 'Trailing return', k: 'trailingReturn', more: 'A great 1-year trailing number often just means the market rallied recently. Look at longer windows too.' },
       { term: 'Calendar-year return', k: 'calendarReturn' },
       { term: 'Rolling returns', k: 'rollingReturn', more: 'The single most under-rated chart on a fund page. A fund whose worst 5-year window still made money is a very different animal from one that occasionally lost.' },
-      { term: 'XIRR', k: 'xirr', more: 'For SIPs, XIRR is the only honest number — plain CAGR ignores that your money went in bit by bit.' },
+      { term: 'XIRR', k: 'xirr', more: 'For SIPs, XIRR is the only honest number. Plain CAGR ignores that your money went in bit by bit.' },
     ],
   },
   {
     title: 'Reading risk',
     intro: 'Return tells you what you got; risk tells you what you went through to get it. Two funds with the same return can be wildly different rides.',
     entries: [
-      { term: 'Volatility (standard deviation)', k: 'volatility', more: 'Equity funds typically sit between 10% and 20%. Higher isn’t bad by itself — it must be paid for with higher returns.' },
+      { term: 'Volatility (standard deviation)', k: 'volatility', more: 'Equity funds typically sit between 10% and 20%. Higher isn’t bad by itself; it must be paid for with higher returns.' },
       { term: 'Sharpe ratio', k: 'sharpe', more: 'Below 0.5 is weak, around 1 is good, above 1.5 is excellent for an Indian equity fund over 3 years.' },
       { term: 'Sortino ratio', k: 'sortino' },
       { term: 'Maximum drawdown', k: 'maxDrawdown', more: 'Ask yourself honestly: if my ₹10 lakh became ₹6 lakh on paper, would I stay invested? That is what this number tests.' },
@@ -41,7 +41,7 @@ const SECTIONS: { title: string; intro: string; entries: Entry[] }[] = [
     title: 'Costs and structure',
     intro: 'Costs are the only part of a fund’s future you can know in advance. Take them seriously.',
     entries: [
-      { term: 'Expense ratio', k: 'expenseRatio', more: 'On a ₹10 lakh corpus, a 1% higher expense ratio quietly costs about ₹10,000 every year — always prefer the Direct plan of the same fund.' },
+      { term: 'Expense ratio', k: 'expenseRatio', more: 'On a ₹10 lakh corpus, a 1% higher expense ratio quietly costs about ₹10,000 every year. Always prefer the Direct plan of the same fund.' },
       { term: 'AUM (fund size)', k: 'aum' },
       { term: 'Exit load', k: 'exitLoad' },
       { term: 'Benchmark', k: 'benchmark' },
@@ -54,8 +54,8 @@ const SECTIONS: { title: string; intro: string; entries: Entry[] }[] = [
     intro: 'The same fund behaves differently depending on how the money goes in and comes out.',
     entries: [
       { term: 'SIP', k: 'sip' },
-      { term: 'Step-up SIP', k: 'stepUpSip', more: 'A ₹10,000 SIP stepped up 10% yearly invests ~2× more over 15 years than a flat one — and typically ends far ahead.' },
-      { term: 'SWP', k: 'swp', more: 'Popular with retirees: withdrawals count as redemptions, so they are taxed as capital gains — usually gentler than interest income at slab.' },
+      { term: 'Step-up SIP', k: 'stepUpSip', more: 'A ₹10,000 SIP stepped up 10% yearly invests ~2× more over 15 years than a flat one and typically ends far ahead.' },
+      { term: 'SWP', k: 'swp', more: 'Popular with retirees: withdrawals count as redemptions, so they are taxed as capital gains. Usually gentler than interest income at slab.' },
       { term: 'Lumpsum', k: 'lumpsum' },
       { term: 'Portfolio overlap', k: 'overlap', more: 'Owning three funds that all hold the same ten banks is one bet wearing three costumes. Check overlap before adding a “different” fund.' },
     ],
@@ -69,7 +69,7 @@ export default function Guide() {
       <PageHeader
         eyebrow="Plain-words guide"
         title="Every number on this dashboard, in one line each"
-        sub="The same one-liners Explain mode shows in place, collected here — with a little extra context where it helps. No formulas required; the goal is knowing what a number is telling you when you see it."
+        sub="The same one-liners Explain mode shows in place, collected here with a little extra context where it helps. No formulas required; the goal is knowing what a number is telling you when you see it."
       />
       {SECTIONS.map((s, si) => (
         <motion.section

@@ -1,5 +1,5 @@
 /**
- * App-wide state: theme, Explain mode, watchlist — one context, localStorage-backed.
+ * App-wide state: theme, Explain mode, watchlist - one context, localStorage-backed.
  */
 import {
   createContext,

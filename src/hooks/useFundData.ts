@@ -38,7 +38,7 @@ export function useFactsheet(schemeCode: number | null) {
     queryKey: ['factsheet', schemeCode],
     queryFn: () => getFactsheet(schemeCode!),
     enabled: schemeCode !== null,
-    staleTime: Infinity, // bundled data — changes only with a redeploy
+    staleTime: Infinity, // bundled data - changes only with a redeploy
   });
 }
 

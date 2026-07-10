@@ -12,7 +12,7 @@
  *   src/data/categories.json the category menu the Leaders page renders
  *
  * Run:  npm run build:data          (full refresh, ~3-5 minutes)
- * Holdings change once a month (SEBI disclosure cycle) — refreshing around
+ * Holdings change once a month (SEBI disclosure cycle) - refreshing around
  * the 10th of each month is plenty. See docs/DATA.md.
  */
 
@@ -73,7 +73,7 @@ async function fetchJSON(url, { tries = 3, headers = UA } = {}) {
       return await res.json();
     } catch (e) {
       if (i === tries - 1) {
-        console.warn(`  ✗ ${url} — ${e.message}`);
+        console.warn(`  ✗ ${url} - ${e.message}`);
         return null;
       }
       await sleep(800 * (i + 1));
@@ -91,7 +91,7 @@ async function fetchText(url, { tries = 3 } = {}) {
       return await res.text();
     } catch (e) {
       if (i === tries - 1) {
-        console.warn(`  ✗ ${url} — ${e.message}`);
+        console.warn(`  ✗ ${url} - ${e.message}`);
         return null;
       }
       await sleep(800 * (i + 1));
@@ -289,7 +289,7 @@ async function main() {
 
   const fetched = await pool([...wanted.values()], 4, async (fund) => {
     const h = await fetchGrowwHoldings(fund);
-    await sleep(300); // be polite — this is a scrape-adjacent source
+    await sleep(300); // be polite - this is a scrape-adjacent source
     return h;
   });
 
@@ -302,7 +302,7 @@ async function main() {
       amc: h.amc,
       category: cat?.display ?? '',
       portfolioDate: h.portfolioDate,
-      holdings: h.holdings, // keep `nature` — the overlap analyzer needs to exclude cash/repo rows
+      holdings: h.holdings, // keep `nature` - the overlap analyzer needs to exclude cash/repo rows
     };
     equityRows += h.holdings.length;
   }

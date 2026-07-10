@@ -1,7 +1,7 @@
 /**
  * The ambient backdrop behind the desk hero: a faint chart grid with two
  * NAV-like journeys that draw themselves in on load, then breathe gently.
- * It says what PriKosh is — markets, watched calmly — before a word is read.
+ * It says what PriKosh is - markets, watched calmly - before a word is read.
  * Pure SVG + CSS; fully static under prefers-reduced-motion.
  */
 export function HeroBackdrop() {

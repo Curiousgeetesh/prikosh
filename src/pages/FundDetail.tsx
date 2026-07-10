@@ -212,7 +212,7 @@ export default function FundDetail() {
         />
         <MetricTile
           label="3y returns"
-          value={threeY ? formatPercent(threeY.value, 1) : '—'}
+          value={threeY ? formatPercent(threeY.value, 1) : '-'}
           tone={threeY && threeY.value >= 0 ? 'gain' : 'loss'}
           sub={oneY ? <>1y: {formatPercent(oneY.value, 1)}</> : undefined}
           explainKey="cagr"
@@ -220,14 +220,14 @@ export default function FundDetail() {
         />
         <MetricTile
           label="Expense ratio"
-          value={kuvera?.expenseRatio != null ? `${formatNumber(kuvera.expenseRatio)}%` : '—'}
+          value={kuvera?.expenseRatio != null ? `${formatNumber(kuvera.expenseRatio)}%` : '-'}
           sub={kuvera?.aumCr != null ? `AUM ${formatINRCompact(kuvera.aumCr * 1e7)}` : undefined}
           explainKey="expenseRatio"
           big
         />
         <MetricTile
           label="Worst fall (3y)"
-          value={risk ? formatPercent(risk.maxDrawdown, 1) : '—'}
+          value={risk ? formatPercent(risk.maxDrawdown, 1) : '-'}
           tone={risk && risk.maxDrawdown < -1 ? 'loss' : null}
           sub={
             risk
@@ -262,7 +262,7 @@ export default function FundDetail() {
             <strong className={sipTeaser.finalValue >= sipTeaser.invested ? 'gain' : 'loss'}>
               {formatINRCompact(sipTeaser.finalValue)}
             </strong>{' '}
-            today — an XIRR of{' '}
+            today, with an XIRR of{' '}
             <strong className="num">{formatPercent(sipTeaser.xirr, 1)}</strong>.
           </p>
           <Link
@@ -366,7 +366,7 @@ export default function FundDetail() {
 
       {/* ---------- rolling returns ---------- */}
       <Section
-        title="Rolling returns — the consistency test"
+        title="Rolling returns: the consistency test"
         explainKey="rollingReturn"
         right={
           <div className="tabs">
@@ -428,7 +428,7 @@ export default function FundDetail() {
           </>
         ) : (
           <p className="muted" style={{ fontSize: 13.5 }}>
-            This fund doesn’t have enough history for {rollWindow}-year rolling windows yet — try a
+            This fund doesn’t have enough history for {rollWindow}-year rolling windows yet. Try a
             shorter window.
           </p>
         )}
@@ -499,7 +499,7 @@ export default function FundDetail() {
             </div>
           )}
           <div style={{ marginTop: 8 }}>
-            <Explain text="Longer holding periods squeeze the gap between best and worst — that narrowing is what “time in the market” actually means." />
+            <Explain text="Longer holding periods squeeze the gap between best and worst. That narrowing is what “time in the market” actually means." />
           </div>
         </Section>
       )}
@@ -653,7 +653,7 @@ export default function FundDetail() {
       {(factsheet || kuvera) && (
         <Section
           title="Fund facts"
-          sub="From the AMC’s own disclosures — the fine print that changes outcomes."
+          sub="From the AMC’s own disclosures. This is the fine print that changes outcomes."
         >
           <div className="facts-grid">
             <Fact label="Declared benchmark" value={factsheet?.benchmark} explainKey="benchmark" />
@@ -692,8 +692,7 @@ export default function FundDetail() {
           </div>
           {factsheet?.categoryAvg?.y3 != null && threeY && (
             <p style={{ fontSize: 13.5, marginTop: 14, color: 'var(--ink-secondary)' }}>
-              Category average over 3 years: <strong className="num">{formatPercent(factsheet.categoryAvg.y3, 1)}</strong>{' '}
-              — this fund:{' '}
+              Category average over 3 years: <strong className="num">{formatPercent(factsheet.categoryAvg.y3, 1)}</strong>. This fund:{' '}
               <Signed value={threeY.value - factsheet.categoryAvg.y3}>
                 <strong className="num">{formatPercent(threeY.value, 1)}</strong> (
                 {formatPercent(threeY.value - factsheet.categoryAvg.y3, 1, true)} vs peers)

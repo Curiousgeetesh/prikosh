@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Factsheet enrichment — second pipeline stage.
+ * Factsheet enrichment - second pipeline stage.
  *
  * For every fund already covered by holdings.json, re-reads its Groww
  * disclosure page and extracts the factsheet fields investors check before
@@ -36,7 +36,7 @@ async function fetchWithRetry(url, asJson, tries = 3) {
       return asJson ? await res.json() : await res.text();
     } catch (e) {
       if (i === tries - 1) {
-        console.warn(`  ✗ ${url} — ${e.message}`);
+        console.warn(`  ✗ ${url} - ${e.message}`);
         return null;
       }
       await sleep(700 * (i + 1));
@@ -123,7 +123,7 @@ async function fetchFactsheet(schemeCode, name) {
 
 /**
  * Widely-held funds that aren't current top-10 leaders but that people
- * search for constantly — bundle their portfolios and factsheets too.
+ * search for constantly - bundle their portfolios and factsheets too.
  */
 const POPULAR_EXTRAS = [122639, 120828, 118989, 120586, 120716, 119598, 118825, 122640];
 
@@ -216,7 +216,7 @@ async function main() {
       1,
     ),
   );
-  console.log(`✓ factsheets.json — ${ok}/${entries.length} funds enriched`);
+  console.log(`✓ factsheets.json - ${ok}/${entries.length} funds enriched`);
 }
 
 main().catch((e) => {

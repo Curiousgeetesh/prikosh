@@ -6,7 +6,7 @@
    ============================================================ */
 
 :root {
-  /* surfaces & ink — light (warm paper) */
+  /* surfaces & ink - light (warm paper) */
   --bg: #faf9f5;
   --surface: #ffffff;
   --surface-sunken: #f3f1ea;
@@ -34,7 +34,7 @@
   --chart-grid: #ecebe3;
   --chart-axis: #c9c7ba;
 
-  /* chart series — validated categorical order, light */
+  /* chart series - validated categorical order, light */
   --series-1: #2a78d6;
   --series-2: #1baf7a;
   --series-3: #eda100;
@@ -91,7 +91,7 @@
   --chart-grid: #1e2033;
   --chart-axis: #3a3c55;
 
-  /* chart series — same hues stepped for the dark surface */
+  /* chart series - same hues stepped for the dark surface */
   --series-1: #3987e5;
   --series-2: #199e70;
   --series-3: #c98500;

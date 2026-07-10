@@ -36,7 +36,7 @@ async function main() {
   await shot('01-home');
 
   // 1b. the search regression: typing "para" must surface Parag Parikh
-  // (the instant index may still be warming on first load — allow for it)
+  // (the instant index may still be warming on first load - allow for it)
   const searchBox = page.locator('input[aria-label="Search mutual funds"]').last();
   await searchBox.click();
   await searchBox.pressSequentially('para', { delay: 60 });
@@ -46,7 +46,7 @@ async function main() {
   await page.screenshot({ path: `${OUT}/01b-search-para.png` });
   await page.keyboard.press('Escape');
 
-  // 2. fund detail (Parag Parikh Flexi Cap) — wait for real data
+  // 2. fund detail (Parag Parikh Flexi Cap) - wait for real data
   await page.goto(`${BASE}/fund/122639`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=Rolling returns', { timeout: 45000 });
   await page.waitForTimeout(2500); // let charts animate in
@@ -60,14 +60,14 @@ async function main() {
   await page.waitForSelector('text=NAV ', { timeout: 30000 }); // live status chip
   await shot('01c-desk-watchlist');
 
-  // 3. leaders — switch category to Multi Asset
+  // 3. leaders - switch category to Multi Asset
   await page.goto(`${BASE}/leaders`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=Top 5 of');
   await page.click('text=Multi Asset');
   await page.waitForTimeout(700);
   await shot('03-leaders-multi-asset');
 
-  // 4. calculators — SIP between dates on PPFCF
+  // 4. calculators - SIP between dates on PPFCF
   await page.goto(`${BASE}/calculators?fund=122639`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=Monthly SIP, on this fund', { timeout: 45000 });
   await page.waitForSelector('text=XIRR');
@@ -79,7 +79,7 @@ async function main() {
   await page.waitForTimeout(1200);
   await shot('05-swp-backtest');
 
-  // 5. overlap — two small caps with bundled holdings
+  // 5. overlap - two small caps with bundled holdings
   const leaders = (await import('../src/data/leaders.json', { with: { type: 'json' } })).default;
   const smallCaps = leaders.categories.find((c) => c.display === 'Small Cap').funds.filter((f) => f.schemeCode);
   const [a, b] = [smallCaps[0].schemeCode, smallCaps[1].schemeCode];
@@ -88,7 +88,7 @@ async function main() {
   await page.waitForTimeout(1000);
   await shot('06-overlap');
 
-  // 6. compare — top 3 small caps
+  // 6. compare - top 3 small caps
   await page.goto(`${BASE}/compare?funds=${smallCaps.slice(0, 3).map((f) => f.schemeCode).join(',')}`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=same day, every fund', { timeout: 45000 });
   await page.waitForTimeout(2000);

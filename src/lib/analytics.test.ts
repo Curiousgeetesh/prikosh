@@ -1,5 +1,5 @@
 /**
- * Golden tests for the analytics engine — every formula tested against
+ * Golden tests for the analytics engine - every formula tested against
  * hand-computable cases. `npm test` must pass before any release.
  */
 import { describe, expect, it } from 'vitest';

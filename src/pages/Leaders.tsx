@@ -56,7 +56,7 @@ export default function Leaders() {
       <PageHeader
         eyebrow="Category leaders"
         title="Who leads each category, right now"
-        sub={`Every direct-growth fund in a category, ranked by 3-year returns — with cost, size and risk beside the number so a high return can’t hide anything. Refreshed ${formatDate(DATA.generatedAt)}.`}
+        sub={`Every direct-growth fund in a category, ranked by 3-year returns with cost, size and risk beside the number so a high return can’t hide anything. Refreshed ${formatDate(DATA.generatedAt)}.`}
       />
 
       {GROUPS.map((group) => (
@@ -109,7 +109,7 @@ export default function Leaders() {
           </Link>
         )}
       </div>
-      <Explain text="Ranked by 3-year annualised return. Past rank is a rear-view mirror — check cost, risk and overlap before acting on it." />
+      <Explain text="Ranked by 3-year annualised return. Past rank is a rear-view mirror, so check cost, risk and overlap before acting on it." />
 
       <AnimatePresence mode="popLayout">
         <motion.div
@@ -176,15 +176,15 @@ export default function Leaders() {
                   <LeaderStat label="5y p.a." value={f.returns.y5} pct signed />
                   <LeaderStat
                     label="Expense"
-                    text={f.expenseRatio != null ? `${formatNumber(f.expenseRatio)}%` : '—'}
+                    text={f.expenseRatio != null ? `${formatNumber(f.expenseRatio)}%` : '-'}
                   />
                   <LeaderStat
                     label="AUM"
-                    text={f.aumCr != null ? formatINRCompact(f.aumCr * 1e7) : '—'}
+                    text={f.aumCr != null ? formatINRCompact(f.aumCr * 1e7) : '-'}
                   />
                   <LeaderStat
                     label="Volatility"
-                    text={f.volatility != null ? `${formatNumber(f.volatility, 1)}%` : '—'}
+                    text={f.volatility != null ? `${formatNumber(f.volatility, 1)}%` : '-'}
                   />
                 </div>
               </div>
@@ -222,11 +222,11 @@ export default function Leaders() {
                         f.name
                       )}
                     </td>
-                    <td className="r">{f.returns.y1 != null ? <Signed value={f.returns.y1}>{formatPercent(f.returns.y1, 1)}</Signed> : '—'}</td>
-                    <td className="r">{f.returns.y3 != null ? <Signed value={f.returns.y3}>{formatPercent(f.returns.y3, 1)}</Signed> : '—'}</td>
-                    <td className="r">{f.returns.y5 != null ? <Signed value={f.returns.y5}>{formatPercent(f.returns.y5, 1)}</Signed> : '—'}</td>
-                    <td className="r">{f.expenseRatio != null ? `${formatNumber(f.expenseRatio)}%` : '—'}</td>
-                    <td className="r">{f.aumCr != null ? formatINRCompact(f.aumCr * 1e7) : '—'}</td>
+                    <td className="r">{f.returns.y1 != null ? <Signed value={f.returns.y1}>{formatPercent(f.returns.y1, 1)}</Signed> : '-'}</td>
+                    <td className="r">{f.returns.y3 != null ? <Signed value={f.returns.y3}>{formatPercent(f.returns.y3, 1)}</Signed> : '-'}</td>
+                    <td className="r">{f.returns.y5 != null ? <Signed value={f.returns.y5}>{formatPercent(f.returns.y5, 1)}</Signed> : '-'}</td>
+                    <td className="r">{f.expenseRatio != null ? `${formatNumber(f.expenseRatio)}%` : '-'}</td>
+                    <td className="r">{f.aumCr != null ? formatINRCompact(f.aumCr * 1e7) : '-'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -254,9 +254,9 @@ function LeaderStat({
   signed?: boolean;
   strong?: boolean;
 }) {
-  let content: React.ReactNode = text ?? '—';
-  // Kuvera reports 0 (not null) for windows older than the fund — hide those
-  if (pct && value === 0) return <LeaderStat label={label} text="—" />;
+  let content: React.ReactNode = text ?? '-';
+  // Kuvera reports 0 (not null) for windows older than the fund - hide those
+  if (pct && value === 0) return <LeaderStat label={label} text="-" />;
   if (value != null && pct) {
     content = signed ? (
       <Signed value={value}>{formatPercent(value, 1)}</Signed>

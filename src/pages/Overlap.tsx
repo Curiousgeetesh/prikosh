@@ -18,12 +18,12 @@ const TIER_COPY: Record<string, { label: string; tone: string; body: string }> =
   none: {
     label: 'No overlap',
     tone: 'var(--gain)',
-    body: 'These two portfolios share practically nothing — holding both genuinely spreads your bets.',
+    body: 'These two portfolios share practically nothing. Holding both genuinely spreads your bets.',
   },
   low: {
     label: 'Low overlap',
     tone: 'var(--gain)',
-    body: 'A small shared core, mostly different bets — holding both adds real diversification.',
+    body: 'A small shared core, mostly different bets. Holding both adds real diversification.',
   },
   moderate: {
     label: 'Moderate overlap',
@@ -33,7 +33,7 @@ const TIER_COPY: Record<string, { label: string; tone: string; body: string }> =
   significant: {
     label: 'Significant overlap',
     tone: 'var(--loss)',
-    body: 'These funds largely own the same portfolio — the second fund adds fees, not much diversification.',
+    body: 'These funds largely own the same portfolio. The second fund adds fees, not much diversification.',
   },
   extreme: {
     label: 'Near-identical',
@@ -135,7 +135,7 @@ export default function Overlap() {
       <PageHeader
         eyebrow="Portfolio overlap"
         title="Are you buying the same stocks twice?"
-        sub="Two funds can look different on the label and still own the same companies underneath. Pick two — PriKosh compares their disclosed portfolios stock by stock and sector by sector."
+        sub="Two funds can look different on the label and still own the same companies underneath. Pick two and PriKosh compares their disclosed portfolios stock by stock and sector by sector."
       />
       <div className="grid-2" style={{ marginBottom: 8 }}>
         <FundSlot title="Fund A" picked={a.code} onPick={a.set} accent="var(--series-1)" />
@@ -153,7 +153,7 @@ export default function Overlap() {
       ) : (
         <EmptyState
           title="Pick two funds to compare"
-          body="Tip: start from the Category leaders page — every fund there has its portfolio bundled, so the comparison is instant."
+          body="Tip: start from the Category leaders page. Every fund there has its portfolio bundled, so the comparison is instant."
         />
       )}
     </div>
@@ -365,14 +365,14 @@ function PortfolioExposureBuilder({ bundleInfo }: { bundleInfo: { generatedAt: s
             <div className="metric-tile">
               <div className="metric-label">Highest sector</div>
               <div className="metric-value num" style={{ color: tone?.color }}>
-                {topSector ? formatPercent(topSector.pct, 1) : '—'}
+                {topSector ? formatPercent(topSector.pct, 1) : '-'}
               </div>
               <div className="metric-sub">{topSector ? `${topSector.sector} · ${tone?.label}` : 'Add holdings to analyse'}</div>
             </div>
             <div className="metric-tile">
               <div className="metric-label">Top stock</div>
               <div className="metric-value num">
-                {result.stockRows[0] ? formatPercent(result.stockRows[0].pct, 1) : '—'}
+                {result.stockRows[0] ? formatPercent(result.stockRows[0].pct, 1) : '-'}
               </div>
               <div className="metric-sub">{result.stockRows[0]?.name ?? 'No stock exposure yet'}</div>
             </div>
@@ -494,7 +494,7 @@ function SectorPulse() {
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
               <strong style={{ fontSize: 13.5 }}>{r.label}</strong>
               {isLoading || r.change.pct === null ? (
-                <span className="muted mono">—</span>
+                <span className="muted mono">-</span>
               ) : (
                 <span className="num" style={{ fontWeight: 700 }}>
                   <Signed value={r.change.pct}>{formatPercent(r.change.pct, 2, true)}</Signed>
@@ -503,13 +503,13 @@ function SectorPulse() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginTop: 5 }}>
               <span className="num" style={{ fontSize: 16, fontWeight: 800 }}>
-                {r.idx?.last !== null && r.idx?.last !== undefined ? formatNumber(r.idx.last, 2) : '—'}
+                {r.idx?.last !== null && r.idx?.last !== undefined ? formatNumber(r.idx.last, 2) : '-'}
               </span>
               <span className="num" style={{ fontSize: 12.5, fontWeight: 700 }}>
                 {r.change.points !== null ? (
                   <Signed value={r.change.points}>{formatNumber(r.change.points, 2)}</Signed>
                 ) : (
-                  '—'
+                  '-'
                 )}
               </span>
             </div>
@@ -542,7 +542,7 @@ function FundSlot({
       {picked && isError ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <span className="muted" style={{ fontSize: 13.5 }}>
-            Couldn’t load this fund’s data — pick another.
+            Couldn’t load this fund’s data. Pick another.
           </span>
           <button
             className="btn btn-ghost"
@@ -610,7 +610,7 @@ function OverlapResult({ codeA, codeB }: { codeA: number; codeB: number }) {
           .map((m) => tidySchemeName(m))
           .join(
             ' and ',
-          )}. Debt and very new funds often can’t be compared this way — try one of the covered equity or hybrid funds (everything on the Category leaders page works).`}
+          )}. Debt and very new funds often can’t be compared this way. Try one of the covered equity or hybrid funds (everything on the Category leaders page works).`}
       />
     );
   }
@@ -640,7 +640,7 @@ function OverlapResult({ codeA, codeB }: { codeA: number; codeB: number }) {
               {formatNumber(result.overlapPct, 1)}% of money in common
             </h2>
             <p style={{ fontSize: 14, color: 'var(--ink-secondary)', maxWidth: 56 * 10 }}>{tier.body}</p>
-            <Explain text="Overlap adds up the smaller of the two weights for every shared stock — the share of your money that moves identically in both funds. Equity portions only." />
+            <Explain text="Overlap adds up the smaller of the two weights for every shared stock. It shows the share of your money that moves identically in both funds. Equity portions only." />
           </div>
         </div>
       </motion.div>
@@ -668,7 +668,7 @@ function OverlapResult({ codeA, codeB }: { codeA: number; codeB: number }) {
                 {result.common.map((c) => (
                   <tr key={c.name}>
                     <td style={{ fontWeight: 600 }}>{c.name}</td>
-                    <td className="muted">{c.sector ?? '—'}</td>
+                    <td className="muted">{c.sector ?? '-'}</td>
                     <td className="r">{formatNumber(c.weightA, 2)}%</td>
                     <td className="r">{formatNumber(c.weightB, 2)}%</td>
                     <td className="r mono" style={{ fontWeight: 700 }}>

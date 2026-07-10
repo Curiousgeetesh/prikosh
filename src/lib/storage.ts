@@ -26,7 +26,7 @@ function write(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* storage full or blocked — preferences just won't persist */
+    /* storage full or blocked - preferences just won't persist */
   }
 }
 
@@ -37,7 +37,7 @@ export const storage = {
   getTheme: (): 'light' | 'dark' | null => read(KEYS.theme, null),
   setTheme: (t: 'light' | 'dark') => write(KEYS.theme, t),
 
-  getExplainMode: (): boolean => read(KEYS.explain, true), // on by default — it's the point
+  getExplainMode: (): boolean => read(KEYS.explain, true), // on by default - it's the point
   setExplainMode: (v: boolean) => write(KEYS.explain, v),
 
   getRecent: (): WatchItem[] => read(KEYS.recent, []),

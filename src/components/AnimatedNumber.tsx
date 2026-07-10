@@ -1,4 +1,4 @@
-/** A number that springs to its new value — the dashboard reacting, visibly. */
+/** A number that springs to its new value - the dashboard reacting, visibly. */
 import { useEffect, useRef, useState } from 'react';
 import { useSpring } from 'framer-motion';
 

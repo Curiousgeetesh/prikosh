@@ -1,5 +1,5 @@
 /**
- * PriKosh analytics engine — every number on the dashboard is computed here,
+ * PriKosh analytics engine - every number on the dashboard is computed here,
  * from raw daily NAV history. Pure functions, no I/O.
  *
  * Conventions (documented in docs/METRICS.md):
@@ -205,7 +205,7 @@ export function monthlyReturns(series: NavPoint[]): MonthCell[] {
 
 export interface RollingPoint {
   date: Date; // window START date
-  value: number; // CAGR (or absolute for 1y windows — still annual by construction)
+  value: number; // CAGR (or absolute for 1y windows - still annual by construction)
 }
 
 export interface RollingStats {
@@ -215,7 +215,7 @@ export interface RollingStats {
   mean: number;
   median: number;
   positivePct: number;
-  /** share of windows in return bands — the "consistency" read */
+  /** share of windows in return bands - the "consistency" read */
   bands: { label: string; share: number }[];
   count: number;
 }
@@ -244,10 +244,10 @@ export function rollingReturns(
   const positivePct = (vals.filter((v) => v > 0).length / vals.length) * 100;
   const bandDefs = [
     { label: 'Below 0%', test: (v: number) => v < 0 },
-    { label: '0–8%', test: (v: number) => v >= 0 && v < 8 },
-    { label: '8–12%', test: (v: number) => v >= 8 && v < 12 },
-    { label: '12–15%', test: (v: number) => v >= 12 && v < 15 },
-    { label: '15–20%', test: (v: number) => v >= 15 && v < 20 },
+    { label: '0-8%', test: (v: number) => v >= 0 && v < 8 },
+    { label: '8-12%', test: (v: number) => v >= 8 && v < 12 },
+    { label: '12-15%', test: (v: number) => v >= 12 && v < 15 },
+    { label: '15-20%', test: (v: number) => v >= 15 && v < 20 },
     { label: 'Above 20%', test: (v: number) => v >= 20 },
   ];
   const bands = bandDefs.map((b) => ({
@@ -752,7 +752,7 @@ export interface Holding {
   isin?: string;
   weight: number; // % of portfolio
   sector?: string;
-  /** EQUITY / DEBT / CASH… — overlap math only uses EQUITY rows */
+  /** EQUITY / DEBT / CASH… - overlap math only uses EQUITY rows */
   nature?: string;
 }
 
@@ -792,7 +792,7 @@ function sectorBreakdown(holdings: Holding[]): { sector: string; weight: number 
 }
 
 export function portfolioOverlap(a: Holding[], b: Holding[]): OverlapResult {
-  // Two-pass matching: stable ids first, then normalised names — so a fund
+  // Two-pass matching: stable ids first, then normalised names - so a fund
   // from the bundled snapshot still matches one fetched live with ISINs.
   const byId = new Map<string, Holding>();
   const byName = new Map<string, Holding>();

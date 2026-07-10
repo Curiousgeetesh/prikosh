@@ -1,5 +1,5 @@
 /**
- * Topbar freshness chip — the honest version of "live".
+ * Topbar freshness chip - the honest version of "live".
  *
  * Mutual fund NAVs are a daily feed (AMFI publishes each evening), so
  * world-class here means: keep checking automatically, show exactly how
@@ -35,8 +35,8 @@ export function LiveStatus() {
     <button
       className="live-chip"
       onClick={refreshAll}
-      title={`NAVs as published by AMFI for ${navDate}. Auto-checks every 15 minutes and when you return to this tab — click to re-check now.`}
-      aria-label="Data freshness — click to refresh"
+      title={`NAVs as published by AMFI for ${navDate}. Auto-checks every 15 minutes and when you return to this tab. Click to re-check now.`}
+      aria-label="Data freshness, click to refresh"
     >
       <span className="live-chip-dot" />
       <span className="live-chip-text">

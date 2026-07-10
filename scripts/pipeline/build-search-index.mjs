@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Search & metadata index — third pipeline stage.
+ * Search & metadata index - third pipeline stage.
  *
  * Bakes two small lookup files into the site so the browser never has to
  * pull megabytes from third-party APIs on first visit:
  *
- *   src/data/schemes.json      every AMFI scheme [code, name] — powers
+ *   src/data/schemes.json      every AMFI scheme [code, name] - powers
  *                              instant search from Netlify's CDN
  *   src/data/kuvera-map.json   normalised-name → Kuvera code for growth
- *                              plans — metadata lookups become one call
+ *                              plans - metadata lookups become one call
  *
  * Run: npm run build:data:search   (seconds; part of the monthly refresh)
  */

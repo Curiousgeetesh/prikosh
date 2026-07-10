@@ -89,7 +89,7 @@ export default function Compare() {
       <PageHeader
         eyebrow="Compare funds"
         title="Side by side, same yardstick"
-        sub="Up to four funds on one rebased chart — every fund starts at 100 on the same day, so the lines are directly comparable — with returns, risk and consistency laid out underneath."
+        sub="Up to four funds on one rebased chart. Every fund starts at 100 on the same day, so the lines are directly comparable, with returns, risk and consistency laid out underneath."
       />
 
       <div className="card card-pad" style={{ marginBottom: 20 }}>
@@ -124,7 +124,7 @@ export default function Compare() {
       {codes.length === 0 && (
         <EmptyState
           title="Add two or more funds"
-          body="Or jump in from the Category leaders page — the “Compare the leaders” button brings the top funds here pre-loaded."
+          body="Or jump in from the Category leaders page. The “Compare the leaders” button brings the top funds here pre-loaded."
           action={<Link to="/leaders" className="btn btn-primary">Browse category leaders</Link>}
         />
       )}
@@ -133,7 +133,7 @@ export default function Compare() {
         <>
           <Section
             title="₹100, same day, every fund"
-            sub="Each line is ₹100 invested on the first day both funds have data — where a line ends is what that ₹100 became."
+            sub="Each line is ₹100 invested on the first day both funds have data. Where a line ends is what that ₹100 became."
             right={
               <div className="tabs">
                 {REBASE_RANGES.map((r) => (
@@ -185,7 +185,7 @@ export default function Compare() {
                         const t = trailing[i]?.find((x) => x.label === p);
                         return (
                           <td key={p} className="r">
-                            {t ? <Signed value={t.value}>{formatPercent(t.value, 1)}</Signed> : '—'}
+                            {t ? <Signed value={t.value}>{formatPercent(t.value, 1)}</Signed> : '-'}
                           </td>
                         );
                       })}
@@ -237,13 +237,13 @@ export default function Compare() {
                             {tidySchemeName(f.meta.schemeName).slice(0, 40)}
                           </LegendChip>
                         </td>
-                        <td className="r">{r ? formatPercent(r.volatility, 1) : '—'}</td>
-                        <td className="r">{r ? formatNumber(r.sharpe) : '—'}</td>
-                        <td className="r">{r ? formatNumber(r.sortino) : '—'}</td>
+                        <td className="r">{r ? formatPercent(r.volatility, 1) : '-'}</td>
+                        <td className="r">{r ? formatNumber(r.sharpe) : '-'}</td>
+                        <td className="r">{r ? formatNumber(r.sortino) : '-'}</td>
                         <td className="r">
-                          {r ? <span className="loss">{formatPercent(r.maxDrawdown, 1)}</span> : '—'}
+                          {r ? <span className="loss">{formatPercent(r.maxDrawdown, 1)}</span> : '-'}
                         </td>
-                        <td className="r">{roll ? formatPercent(roll.positivePct, 0) : '—'}</td>
+                        <td className="r">{roll ? formatPercent(roll.positivePct, 0) : '-'}</td>
                       </tr>
                     );
                   })}

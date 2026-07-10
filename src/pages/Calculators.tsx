@@ -103,7 +103,7 @@ export default function Calculators() {
         !isLoading && (
           <EmptyState
             title="Start by picking a fund"
-            body="Search any scheme above — the calculators run on its complete NAV history, right here in your browser."
+            body="Search any scheme above. The calculators run on its complete NAV history, right here in your browser."
           />
         )
       )}
@@ -232,14 +232,14 @@ function SipLab({ fund, stepUp }: { fund: FundData; stepUp: boolean }) {
                       {stepUp && <td className="r">{formatINR(y.monthlySip)}</td>}
                       <td className="r">{formatINR(y.investedInYear)}</td>
                       <td className="r">{formatINR(y.cumulativeInvested)}</td>
-                      <td className="r">{Number.isFinite(y.valueAtYearEnd) ? formatINR(y.valueAtYearEnd) : '—'}</td>
+                      <td className="r">{Number.isFinite(y.valueAtYearEnd) ? formatINR(y.valueAtYearEnd) : '-'}</td>
                       <td className="r">
                         {Number.isFinite(y.valueAtYearEnd) ? (
                           <Signed value={y.valueAtYearEnd - y.cumulativeInvested}>
                             {formatINRCompact(y.valueAtYearEnd - y.cumulativeInvested)}
                           </Signed>
                         ) : (
-                          '—'
+                          '-'
                         )}
                       </td>
                     </tr>
@@ -299,7 +299,7 @@ function SwpLab({ fund }: { fund: FundData }) {
               className="card card-pad"
               style={{ borderLeft: '3px solid var(--loss)', marginBottom: 20, fontSize: 14 }}
             >
-              <strong>The corpus ran out on {formatDate(result.exhaustedOn)}</strong> — after{' '}
+              <strong>The corpus ran out on {formatDate(result.exhaustedOn)}</strong> after{' '}
               {result.monthsSustained} withdrawals. A smaller withdrawal or a steadier fund would
               have lasted longer.
             </div>
@@ -413,7 +413,7 @@ function GoalLab({ fund }: { fund: FundData }) {
       <Section
         title="Work backwards from the goal"
         explainKey="goalSip"
-        sub={`Assumed return defaults to this fund’s own long-term record (${formatPercent(fundReturn, 1)} p.a.) — switch to a manual rate if you’d rather be conservative.`}
+        sub={`Assumed return defaults to this fund’s own long-term record (${formatPercent(fundReturn, 1)} p.a.). Switch to a manual rate if you’d rather be conservative.`}
       >
         <div className="grid-4" style={{ alignItems: 'end' }}>
           <Field label="Target amount (₹)">
@@ -474,7 +474,7 @@ function GoalLab({ fund }: { fund: FundData }) {
         })}
       </div>
       <div style={{ marginTop: 10 }}>
-        <Explain text="Three answers instead of one, because no fund repeats its past exactly — plan on the middle, hope for the left, survive the right." />
+        <Explain text="Three answers instead of one, because no fund repeats its past exactly. Plan on the middle, hope for the left, survive the right." />
       </div>
     </>
   );

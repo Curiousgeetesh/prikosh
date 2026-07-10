@@ -1,8 +1,8 @@
 /**
  * The exchange-style widgets on "My desk": a live market pulse from broad
  * index funds, and best/worst reads from the ranked category leaders.
- * Everything shown is real — live NAVs for the pulse, the dated pipeline
- * snapshot for rankings — and each block says where its numbers come from.
+ * Everything shown is real - live NAVs for the pulse, the dated pipeline
+ * snapshot for rankings - and each block says where its numbers come from.
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -95,13 +95,13 @@ export function MarketPulse() {
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 4 }}>
                 <span className="num" style={{ fontSize: 20, fontWeight: 800 }}>
-                  {idx.last !== null ? formatNumber(idx.last, 2) : '—'}
+                  {idx.last !== null ? formatNumber(idx.last, 2) : '-'}
                 </span>
                 <span className="num" style={{ fontSize: 12.5, fontWeight: 700 }}>
                   {change.points !== null ? (
                     <Signed value={change.points}>{formatNumber(change.points, 2)}</Signed>
                   ) : (
-                    '—'
+                    '-'
                   )}
                 </span>
               </div>
@@ -116,11 +116,11 @@ export function MarketPulse() {
               <div className="muted" style={{ fontSize: 11.5, display: 'grid', gap: 2 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>{rangeLabel(idx, range)}</span>
-                  <span>H {idx.high !== null ? formatNumber(idx.high, 0) : '—'} · L {idx.low !== null ? formatNumber(idx.low, 0) : '—'}</span>
+                  <span>H {idx.high !== null ? formatNumber(idx.high, 0) : '-'} · L {idx.low !== null ? formatNumber(idx.low, 0) : '-'}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Open {idx.open !== null ? formatNumber(idx.open, 0) : '—'}</span>
-                  <span>A/D {idx.advances ?? '—'}/{idx.declines ?? '—'}</span>
+                  <span>Open {idx.open !== null ? formatNumber(idx.open, 0) : '-'}</span>
+                  <span>A/D {idx.advances ?? '-'}/{idx.declines ?? '-'}</span>
                 </div>
               </div>
             </motion.div>
@@ -447,7 +447,7 @@ export function WatchlistPulse() {
                 {dayChange !== null ? (
                   <Signed value={dayChange}>{formatPercent(dayChange, 2, true)}</Signed>
                 ) : (
-                  '—'
+                  '-'
                 )}
               </span>
               <span className="num muted" style={{ width: 86, textAlign: 'right', fontSize: 12 }}>

@@ -5,7 +5,7 @@ import { useTitle } from '../hooks/useTitle';
 /**
  * Rates reflect the regime in force since the Finance (No. 2) Act 2024
  * (post 23 July 2024 transactions), as applicable for FY 2025-26.
- * Content is a reckoner, not advice — the page says so.
+ * Content is a reckoner, not advice - the page says so.
  */
 
 const EQUITY_ROWS = [
@@ -15,23 +15,23 @@ const EQUITY_ROWS = [
 ];
 
 const DEBT_ROWS = [
-  ['Bought on/after 1 Apr 2023', 'Your income-tax slab', 'Whatever the holding period — no indexation, no special rate'],
+  ['Bought on/after 1 Apr 2023', 'Your income-tax slab', 'Whatever the holding period. No indexation, no special rate'],
   ['Bought before 1 Apr 2023, held > 24 months', '12.5% without indexation', 'For sales on/after 23 Jul 2024'],
   ['Bought before 1 Apr 2023, held ≤ 24 months', 'Your income-tax slab', ''],
 ];
 
 const OTHER_ROWS = [
-  ['Hybrid: 65%+ in equity (aggressive hybrid, arbitrage)', 'Taxed like an equity fund', '12 -month clock, 20% / 12.5% rates'],
-  ['Hybrid: 35–65% equity (many balanced advantage / multi asset)', 'Slab if held ≤ 24 months; 12.5% beyond', 'The 24-month clock matters here'],
+  ['Hybrid: 65%+ in equity (aggressive hybrid, arbitrage)', 'Taxed like an equity fund', '12-month clock, 20% / 12.5% rates'],
+  ['Hybrid: 35-65% equity (many balanced advantage / multi asset)', 'Slab if held ≤ 24 months; 12.5% beyond', 'The 24-month clock matters here'],
   ['Gold funds / international FoFs (bought after Apr 2023)', 'Slab ≤ 24 months; 12.5% beyond', 'Rules eased from 1 Apr 2025 onward'],
   ['ELSS (tax-saver)', 'Equity rates + ₹1.5 lakh 80C deduction', '3-year lock-in per instalment; 80C only in the old regime'],
 ];
 
 const FLOWS = [
-  ['IDCW (dividend) payouts', 'Added to your income, taxed at slab', '10% TDS if payouts cross ₹10,000 in a year — growth plans avoid the drag'],
+  ['IDCW (dividend) payouts', 'Added to your income, taxed at slab', '10% TDS if payouts cross ₹10,000 in a year. Growth plans avoid the drag'],
   ['SIP redemptions', 'Each instalment has its own holding period', 'Units redeem first-in-first-out; a 3-year-old SIP has both long and short lots'],
   ['SWP withdrawals', 'Only the gain portion in each withdrawal is taxed', 'Often far gentler than FD interest, which is fully taxed at slab'],
-  ['Switching between funds (or regular → direct)', 'Counts as a sale — capital gains apply', 'Even though no money reached your bank account'],
+  ['Switching between funds (or regular → direct)', 'Counts as a sale, so capital gains apply', 'Even though no money reached your bank account'],
 ];
 
 function TaxTable({ rows }: { rows: string[][] }) {
@@ -68,21 +68,21 @@ export default function Tax() {
       <PageHeader
         eyebrow="Tax reckoner · FY 2025-26"
         title="What the taxman takes, and when"
-        sub="The rules that actually change your returns, category by category — under the rates in force since July 2024. A reckoner to orient you, not a substitute for your CA."
+        sub="The rules that actually change your returns, category by category. Current for rates in force since July 2024. A reckoner to orient you, not a substitute for your CA."
       />
 
-      <Section title="Equity funds" sub="Schemes holding 65% or more in Indian stocks — includes index funds and most flexi/large/mid/small cap funds.">
+      <Section title="Equity funds" sub="Schemes holding 65% or more in Indian stocks, including index funds and most flexi/large/mid/small cap funds.">
         <TaxTable rows={EQUITY_ROWS} />
       </Section>
 
-      <Section title="Debt funds" sub="Liquid, gilt, corporate bond, duration funds — the purchase date decides everything.">
+      <Section title="Debt funds" sub="Liquid, gilt, corporate bond, duration funds. The purchase date decides everything.">
         <TaxTable rows={DEBT_ROWS} />
         <div style={{ marginTop: 10 }}>
-          <Explain text="Since April 2023, new debt-fund money is taxed exactly like FD interest — the old indexation advantage is gone. The remaining edge: tax falls due only when you redeem, not every year." />
+          <Explain text="Since April 2023, new debt-fund money is taxed exactly like FD interest, and the old indexation advantage is gone. The remaining edge: tax falls due only when you redeem, not every year." />
         </div>
       </Section>
 
-      <Section title="Hybrid, gold, international and ELSS" sub="The in-between cases — check your fund’s actual equity allocation in its factsheet.">
+      <Section title="Hybrid, gold, international and ELSS" sub="The in-between cases. Check your fund’s actual equity allocation in its factsheet.">
         <TaxTable rows={OTHER_ROWS} />
       </Section>
 

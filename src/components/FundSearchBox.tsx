@@ -1,7 +1,7 @@
 /**
  * Typeahead over all 37k+ AMFI schemes. Uses the local instant index
- * (lib/searchIndex) the moment it's warm — millisecond, prefix-aware,
- * typo-tolerant about word breaks — and falls back to MFAPI's remote
+ * (lib/searchIndex) the moment it's warm - millisecond, prefix-aware,
+ * typo-tolerant about word breaks - and falls back to MFAPI's remote
  * search only during the very first cold load.
  */
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
@@ -14,7 +14,7 @@ import { tidySchemeName } from '../lib/format';
 
 export function FundSearchBox({
   onSelect,
-  placeholder = 'Search any fund — try “Parag Parikh” or “HDFC Mid Cap”',
+  placeholder = 'Search any fund, try “Parag Parikh” or “HDFC Mid Cap”',
   autoFocus = false,
   compact = false,
   warmOnMount = autoFocus,
@@ -168,7 +168,7 @@ export function FundSearchBox({
                 {!indexReady && isFetching
                   ? 'Searching…'
                   : !indexReady
-                    ? 'Warming up instant search — one moment…'
+                    ? 'Warming up instant search, one moment…'
                     : 'No scheme matches that. Try fewer or shorter words.'}
               </li>
             )}

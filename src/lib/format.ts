@@ -1,4 +1,4 @@
-/** Formatting helpers — Indian conventions throughout (₹, lakh/crore grouping). */
+/** Formatting helpers - Indian conventions throughout (₹, lakh/crore grouping). */
 
 const inr = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -16,13 +16,13 @@ const inrPrecise = new Intl.NumberFormat('en-IN', {
 const num = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 
 export function formatINR(value: number, precise = false): string {
-  if (!Number.isFinite(value)) return '—';
+  if (!Number.isFinite(value)) return '-';
   return precise ? inrPrecise.format(value) : inr.format(value);
 }
 
-/** ₹1.24 Cr / ₹18.5 L / ₹52,300 — the way an Indian investor says it. */
+/** ₹1.24 Cr / ₹18.5 L / ₹52,300 - the way an Indian investor says it. */
 export function formatINRCompact(value: number): string {
-  if (!Number.isFinite(value)) return '—';
+  if (!Number.isFinite(value)) return '-';
   const abs = Math.abs(value);
   const sign = value < 0 ? '-' : '';
   if (abs >= 1e7) return `${sign}₹${num.format(abs / 1e7)} Cr`;
@@ -31,7 +31,7 @@ export function formatINRCompact(value: number): string {
 }
 
 export function formatNumber(value: number, digits = 2): string {
-  if (!Number.isFinite(value)) return '—';
+  if (!Number.isFinite(value)) return '-';
   return new Intl.NumberFormat('en-IN', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
@@ -39,7 +39,7 @@ export function formatNumber(value: number, digits = 2): string {
 }
 
 export function formatPercent(value: number, digits = 2, signed = false): string {
-  if (!Number.isFinite(value)) return '—';
+  if (!Number.isFinite(value)) return '-';
   const sign = signed && value > 0 ? '+' : '';
   return `${sign}${formatNumber(value, digits)}%`;
 }

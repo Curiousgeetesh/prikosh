@@ -1,5 +1,5 @@
 /**
- * Live cross-validation — the anti-hallucination gate.
+ * Live cross-validation - the anti-hallucination gate.
  *
  * Recomputes trailing returns from raw MFAPI NAV history using our own
  * analytics and compares them with Kuvera's independently published numbers

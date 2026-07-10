@@ -1,4 +1,4 @@
-/** Featherweight inline sparkline — pure SVG, no chart library on the home page. */
+/** Featherweight inline sparkline - pure SVG, no chart library on the home page. */
 export function Sparkline({
   values,
   width = 120,

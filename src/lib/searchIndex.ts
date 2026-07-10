@@ -42,7 +42,7 @@ function buildIndex(items: SchemeEntry[]): IndexedScheme[] {
 export function loadSchemeIndex(): Promise<IndexedScheme[]> {
   if (index) return Promise.resolve(index);
   loadPromise ??= (async () => {
-    // 1. The baked list ships with the site — one compressed CDN fetch,
+    // 1. The baked list ships with the site - one compressed CDN fetch,
     //    cached by the browser. Search is ready in well under a second.
     try {
       const mod = await import('../data/schemes.json');
@@ -65,7 +65,7 @@ export function loadSchemeIndex(): Promise<IndexedScheme[]> {
         return index;
       }
     } catch {
-      /* IndexedDB unavailable (private mode) — fall through to network */
+      /* IndexedDB unavailable (private mode) - fall through to network */
     }
 
     const res = await fetch(LIST_URL);
@@ -104,21 +104,21 @@ function score(s: IndexedScheme, qTokens: string[], q: string): number {
       }
     }
     if (best === 0) {
-      // substring anywhere (e.g. mid-token) — too noisy for 1-letter queries
+      // substring anywhere (e.g. mid-token) - too noisy for 1-letter queries
       if (qt.length >= 2 && s.l.includes(qt)) best = 4;
       else return 0; // a query token found nowhere → not a match
     }
     sc += best;
   }
   if (s.l.startsWith(q)) sc += 40;
-  // investors overwhelmingly want direct growth plans — surface them first
+  // investors overwhelmingly want direct growth plans - surface them first
   if (s.l.includes('direct')) sc += 6;
   if (s.l.includes('growth')) sc += 4;
   if (s.l.includes('idcw') || s.l.includes('dividend')) sc -= 3;
   return sc;
 }
 
-/** Search the local index — works from the very first letter. */
+/** Search the local index - works from the very first letter. */
 export function searchIndex(query: string, limit = 12): SchemeEntry[] {
   if (!index) return [];
   const q = query.trim().toLowerCase();

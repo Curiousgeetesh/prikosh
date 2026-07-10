@@ -1,9 +1,9 @@
 /**
- * Data sources (verified July 2026 — see docs/DATA.md):
+ * Data sources (verified July 2026 - see docs/DATA.md):
  *
  * - api.mfapi.in       NAV history + search. Open CORS, called directly.
  * - mf.captnemo.in     Kuvera metadata proxy, keyed by ISIN (expense ratio,
- *                      AUM, manager, rating). Open CORS; treated as optional —
+ *                      AUM, manager, rating). Open CORS; treated as optional -
  *                      the dashboard degrades gracefully without it.
  * - Holdings           Bundled at build time by scripts/pipeline (Groww
  *                      disclosures have no CORS). Live fallback for uncovered
@@ -218,7 +218,7 @@ let kuveraIndexPromise: Promise<Map<string, string>> | null = null;
 
 function getKuveraNameIndex(): Promise<Map<string, string>> {
   kuveraIndexPromise ??= (async () => {
-    // baked at build time — a 96KB CDN fetch instead of Kuvera's 700KB list
+    // baked at build time - a 96KB CDN fetch instead of Kuvera's 700KB list
     try {
       const mod = await import('../data/kuvera-map.json');
       const baked = mod.default as unknown as { map: Record<string, string> };
