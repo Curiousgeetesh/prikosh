@@ -17,11 +17,13 @@ export function FundSearchBox({
   placeholder = 'Search any fund — try “Parag Parikh” or “HDFC Mid Cap”',
   autoFocus = false,
   compact = false,
+  warmOnMount = autoFocus,
 }: {
   onSelect: (schemeCode: number, schemeName: string) => void;
   placeholder?: string;
   autoFocus?: boolean;
   compact?: boolean;
+  warmOnMount?: boolean;
 }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -29,6 +31,7 @@ export function FundSearchBox({
   const [indexReady, setIndexReady] = useState(isIndexReady);
   const [remoteQuery, setRemoteQuery] = useState('');
   const wrapRef = useRef<HTMLDivElement>(null);
+  const aliveRef = useRef(true);
   const queryClient = useQueryClient();
 
   // hovering a suggestion warms its NAV history, so the fund page opens instantly
@@ -39,14 +42,38 @@ export function FundSearchBox({
       staleTime: 30 * 60 * 1000,
     });
 
-  // warm the instant index as soon as any search box mounts
+  const warmIndex = () => {
+    loadSchemeIndex().then(() => aliveRef.current && setIndexReady(true)).catch(() => {});
+  };
+
   useEffect(() => {
-    let alive = true;
-    loadSchemeIndex().then(() => alive && setIndexReady(true)).catch(() => {});
     return () => {
-      alive = false;
+      aliveRef.current = false;
     };
   }, []);
+
+  // Hero search stays instant; secondary search boxes warm when the user engages.
+  useEffect(() => {
+    if (!warmOnMount) return;
+    warmIndex();
+  }, [warmOnMount]);
+
+  useEffect(() => {
+    if (indexReady || query.trim().length === 0) return;
+    warmIndex();
+  }, [query, indexReady]);
+
+  useEffect(() => {
+    if (!autoFocus || indexReady) return;
+    warmIndex();
+  }, [autoFocus, indexReady]);
+
+  const handleFocus = () => {
+    setOpen(true);
+    if (!indexReady) {
+      warmIndex();
+    }
+  };
 
   // remote fallback only while the index is cold
   useEffect(() => {
@@ -97,7 +124,7 @@ export function FundSearchBox({
           setQuery(e.target.value);
           setOpen(true);
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={handleFocus}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') {
             e.preventDefault();

@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = path.join(ROOT, 'src/data/factsheets.json');
 const HOLDINGS = path.join(ROOT, 'src/data/holdings.json');
+const HOLDINGS_META = path.join(ROOT, 'src/data/holdings-meta.json');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) prikosh-pipeline/1.0' };
 const GROWW_SEARCH = (q) =>
@@ -178,6 +179,19 @@ async function main() {
     }
     await writeFile(HOLDINGS, JSON.stringify(holdings, null, 1));
   }
+
+  await writeFile(
+    HOLDINGS_META,
+    JSON.stringify(
+      {
+        generatedAt: holdings.generatedAt,
+        source: holdings.source,
+        count: Object.keys(holdings.funds).length,
+      },
+      null,
+      2,
+    ),
+  );
 
   const entries = Object.entries(holdings.funds);
   console.log(`▸ Enriching factsheets for ${entries.length} funds…`);

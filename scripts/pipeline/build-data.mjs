@@ -308,6 +308,12 @@ async function main() {
   }
   console.log(`  holdings captured for ${Object.keys(holdingFunds).length} funds (${equityRows} rows)`);
 
+  const holdingsMeta = {
+    generatedAt: startedAt,
+    source: 'Groww monthly portfolio disclosures',
+    count: Object.keys(holdingFunds).length,
+  };
+
   await mkdir(OUT_DIR, { recursive: true });
   await writeFile(
     path.join(OUT_DIR, 'leaders.json'),
@@ -316,10 +322,14 @@ async function main() {
   await writeFile(
     path.join(OUT_DIR, 'holdings.json'),
     JSON.stringify(
-      { generatedAt: startedAt, source: 'Groww monthly portfolio disclosures', funds: holdingFunds },
+      { ...holdingsMeta, funds: holdingFunds },
       null,
       1,
     ),
+  );
+  await writeFile(
+    path.join(OUT_DIR, 'holdings-meta.json'),
+    JSON.stringify(holdingsMeta, null, 2),
   );
   await writeFile(
     path.join(OUT_DIR, 'categories.json'),
@@ -333,7 +343,7 @@ async function main() {
     ),
   );
 
-  console.log('✓ Wrote src/data/{leaders,holdings,categories}.json');
+  console.log('✓ Wrote src/data/{leaders,holdings,holdings-meta,categories}.json');
 }
 
 main().catch((e) => {

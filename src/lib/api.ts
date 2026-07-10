@@ -40,6 +40,12 @@ export interface FundNavData {
   launched: Date;
 }
 
+export interface FundSnapshot {
+  meta: FundMeta;
+  latest: NavPoint;
+  previous: NavPoint | null;
+}
+
 export interface KuveraMeta {
   expenseRatio: number | null;
   expenseRatioDate: string | null;
@@ -156,6 +162,34 @@ export async function getFund(schemeCode: number | string): Promise<FundNavData>
     latest: series[series.length - 1],
     previous: series.length > 1 ? series[series.length - 2] : null,
     launched: series[0].date,
+  };
+}
+
+/** Latest/previous NAV only. Keeps ticker-style widgets from parsing years of history. */
+export async function getFundSnapshot(schemeCode: number | string): Promise<FundSnapshot> {
+  const raw = await getJSON<MfapiScheme>(`${MFAPI}/mf/${schemeCode}`);
+  if (raw.status !== 'SUCCESS' || !raw.data?.length) {
+    throw new Error('This fund has no NAV history available.');
+  }
+  const points: NavPoint[] = [];
+  for (let i = 0; i < raw.data.length && points.length < 2; i++) {
+    const nav = parseFloat(raw.data[i].nav);
+    if (Number.isFinite(nav) && nav > 0) {
+      points.push({ date: parseMfapiDate(raw.data[i].date), nav });
+    }
+  }
+  if (points.length < 1) throw new Error('This fund has too little NAV history to analyse.');
+  return {
+    meta: {
+      schemeCode: raw.meta.scheme_code,
+      schemeName: raw.meta.scheme_name,
+      fundHouse: raw.meta.fund_house,
+      schemeType: raw.meta.scheme_type,
+      schemeCategory: raw.meta.scheme_category,
+      isinGrowth: raw.meta.isin_growth,
+    },
+    latest: points[0],
+    previous: points[1] ?? null,
   };
 }
 
@@ -292,6 +326,22 @@ interface BundledHoldingsFile {
 }
 
 let bundledHoldings: BundledHoldingsFile | null | undefined;
+
+export interface BundledHoldingsMeta {
+  generatedAt: string;
+  source: string;
+  count: number;
+}
+
+let bundledHoldingsMeta: Promise<BundledHoldingsMeta | null> | null = null;
+
+/** Tiny companion file, so pages can show coverage/date without loading portfolios. */
+export function getBundledHoldingsMeta(): Promise<BundledHoldingsMeta | null> {
+  bundledHoldingsMeta ??= import('../data/holdings-meta.json')
+    .then((m) => m.default as BundledHoldingsMeta)
+    .catch(() => null);
+  return bundledHoldingsMeta;
+}
 
 /** Holdings snapshot bundled by the data pipeline (scripts/pipeline). */
 export async function getBundledHoldings(): Promise<BundledHoldingsFile | null> {
