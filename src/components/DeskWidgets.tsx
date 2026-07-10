@@ -22,8 +22,16 @@ import {
 import { useAppState } from '../hooks/useAppState';
 import { Signed, Skeleton } from './ui';
 import { Sparkline } from './Sparkline';
+import { MarketRangeStrip } from './MarketRangeStrip';
 
 /* ---------------- market pulse ---------------- */
+
+function displayIndexName(name: string): string {
+  return name
+    .replace(/^NIFTY\b/, 'Nifty')
+    .replace(/\bNEXT\b/g, 'Next')
+    .replace(/\bMIDCAP\b/g, 'Midcap');
+}
 
 export function MarketPulse() {
   const [range, setRange] = useState<MarketRange>('1D');
@@ -37,19 +45,15 @@ export function MarketPulse() {
 
   return (
     <section style={{ marginBottom: 24 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
         <DeskHeading style={{ margin: 0 }}>Market pulse</DeskHeading>
-        <div className="segmented" aria-label="Market change range">
-          {(['1D', '1W', '1M', '1Y'] as MarketRange[]).map((r) => (
-            <button key={r} className={range === r ? 'active' : ''} onClick={() => setRange(r)}>
-              {r}
-            </button>
-          ))}
-        </div>
-        <span className="muted" style={{ fontSize: 11.5, marginLeft: 'auto' }}>
-          {data?.timestamp ? `NSE as of ${data.timestamp}` : 'NSE live indices'}
-        </span>
       </div>
+      <MarketRangeStrip
+        timestamp={data?.timestamp}
+        range={range}
+        onRangeChange={setRange}
+        ariaLabel="Market change range"
+      />
       {isError && (
         <div className="card card-pad" style={{ marginBottom: 16 }}>
           <h3 style={{ fontSize: 14, marginBottom: 4 }}>NSE market feed is temporarily unavailable</h3>
@@ -86,7 +90,7 @@ export function MarketPulse() {
               style={{ padding: '14px 16px' }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <strong style={{ fontWeight: 700, fontSize: 14 }}>{name.replace('NIFTY ', 'Nifty ')}</strong>
+                <strong style={{ fontWeight: 700, fontSize: 14 }}>{displayIndexName(name)}</strong>
                 {change.pct !== null && (
                   <span className={`num ${change.pct >= 0 ? 'gain' : 'loss'}`} style={{ fontWeight: 700, fontSize: 14 }}>
                     {formatPercent(change.pct, 2, true)}

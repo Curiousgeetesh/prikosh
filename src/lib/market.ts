@@ -1,4 +1,15 @@
-export type MarketRange = '1D' | '1W' | '1M' | '1Y';
+export type MarketRange = '1D' | '5D' | '1M' | '6M' | 'YTD' | '1Y' | '5Y' | 'Max';
+
+export const MARKET_RANGE_OPTIONS: { label: MarketRange; available: boolean }[] = [
+  { label: '1D', available: true },
+  { label: '5D', available: true },
+  { label: '1M', available: true },
+  { label: '6M', available: false },
+  { label: 'YTD', available: false },
+  { label: '1Y', available: true },
+  { label: '5Y', available: false },
+  { label: 'Max', available: false },
+];
 
 export interface MarketIndex {
   index: string;
@@ -79,11 +90,13 @@ export function rangeChange(row: MarketIndex, range: MarketRange): { points: num
   const base =
     range === '1D'
       ? row.previousDayVal ?? row.previousClose
-      : range === '1W'
+      : range === '5D'
         ? row.oneWeekAgoVal
         : range === '1M'
           ? row.oneMonthAgoVal
-          : row.oneYearAgoVal;
+          : range === '1Y'
+            ? row.oneYearAgoVal
+            : null;
   if (row.last === null || base === null || base === 0) return { points: null, pct: null };
   const points = row.last - base;
   return { points, pct: (points / base) * 100 };
@@ -91,7 +104,8 @@ export function rangeChange(row: MarketIndex, range: MarketRange): { points: num
 
 export function rangeLabel(row: MarketIndex, range: MarketRange): string {
   if (range === '1D') return row.previousDay ? `vs ${row.previousDay}` : 'vs previous close';
-  if (range === '1W') return row.oneWeekAgo ? `since ${row.oneWeekAgo}` : '1 week';
+  if (range === '5D') return row.oneWeekAgo ? `since ${row.oneWeekAgo}` : '5 trading days';
   if (range === '1M') return row.date30dAgo ? `since ${row.date30dAgo}` : '1 month';
-  return row.date365dAgo ? `since ${row.date365dAgo}` : '1 year';
+  if (range === '1Y') return row.date365dAgo ? `since ${row.date365dAgo}` : '1 year';
+  return 'not available from source';
 }

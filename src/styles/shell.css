@@ -183,6 +183,78 @@
   background: var(--indigo-wash);
 }
 
+.market-range-strip {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.market-range-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.market-disclaimer {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.market-range-tabs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(54px, 1fr));
+  width: 100%;
+  overflow-x: auto;
+}
+
+.market-range-tab {
+  position: relative;
+  min-width: 54px;
+  padding: 8px 14px 13px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.market-range-tab + .market-range-tab {
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.market-range-tab:hover:not(:disabled) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface-sunken) 52%, transparent);
+}
+
+.market-range-tab.active {
+  color: var(--series-1);
+}
+
+.market-range-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 18px;
+  bottom: 0;
+  height: 4px;
+  border-radius: 999px 999px 0 0;
+  background: var(--series-1);
+}
+
+.market-range-tab:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
 /* explain-mode pill */
 .explain-pill {
   display: inline-flex;

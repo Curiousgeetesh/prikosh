@@ -13,6 +13,7 @@ import { WeightBars } from '../components/charts';
 import { EmptyState, Explain, PageHeader, Section, Signed, Skeleton } from '../components/ui';
 import { useTitle } from '../hooks/useTitle';
 import { AnimatedNumber } from '../components/AnimatedNumber';
+import { MarketRangeStrip } from '../components/MarketRangeStrip';
 
 const TIER_COPY: Record<string, { label: string; tone: string; body: string }> = {
   none: {
@@ -464,19 +465,13 @@ function SectorPulse() {
     <Section
       title="Sector pulse"
       sub="Live NSE sector index levels. Use this beside your sector weightage: a sector can be hot today and still already too heavy in your portfolio."
-      right={
-        <div className="segmented" aria-label="Sector change range">
-          {(['1D', '1W', '1M', '1Y'] as MarketRange[]).map((r) => (
-            <button key={r} className={range === r ? 'active' : ''} onClick={() => setRange(r)}>
-              {r}
-            </button>
-          ))}
-        </div>
-      }
     >
-      <p className="muted" style={{ fontSize: 11.5, margin: '-2px 0 12px' }}>
-        {data?.timestamp ? `NSE as of ${data.timestamp}` : 'Loading NSE sector indices...'}
-      </p>
+      <MarketRangeStrip
+        timestamp={data?.timestamp}
+        range={range}
+        onRangeChange={setRange}
+        ariaLabel="Sector change range"
+      />
       {isError && (
         <div className="card" style={{ padding: 14, marginBottom: 14 }}>
           <h3 style={{ fontSize: 14, marginBottom: 4 }}>NSE sector feed is temporarily unavailable</h3>
