@@ -1,5 +1,6 @@
 const NSE_ALL_INDICES = 'https://www.nseindia.com/api/allIndices';
-const YAHOO_CHART = 'https://query1.finance.yahoo.com/v8/finance/chart';
+const YAHOO_CHART = 'https://query2.finance.yahoo.com/v8/finance/chart';
+const YAHOO_SPARK = 'https://query2.finance.yahoo.com/v7/finance/spark';
 const HISTORY_TTL_MS = 6 * 60 * 60 * 1000;
 const historyCache = new Map();
 
@@ -65,7 +66,62 @@ function anchorOnOrBefore(points, target) {
   return picked;
 }
 
-async function getYahooAnchors(indexName) {
+function pointsFromChart(result) {
+  const timestamps = result?.timestamp ?? [];
+  const closes = result?.indicators?.quote?.[0]?.close ?? [];
+  return timestamps
+    .map((t, i) => ({ t: t * 1000, value: num(closes[i]) }))
+    .filter((point) => point.value !== null)
+    .sort((a, b) => a.t - b.t);
+}
+
+function rangeAnchors(symbol, points) {
+  if (points.length === 0) return { yahooSymbol: symbol };
+  const latest = new Date(points.at(-1).t);
+  const yearStart = new Date(Date.UTC(latest.getUTCFullYear(), 0, 1));
+  const sixMonth = anchorOnOrBefore(points, addMonths(latest, -6));
+  const ytd = anchorOnOrBefore(points, yearStart);
+  const fiveYear = anchorOnOrBefore(points, addMonths(latest, -60));
+  return {
+    yahooSymbol: symbol,
+    sixMonthAgo: sixMonth ? ymd(new Date(sixMonth.t)) : null,
+    sixMonthAgoVal: sixMonth?.value ?? null,
+    ytdStart: ytd ? ymd(new Date(ytd.t)) : null,
+    ytdStartVal: ytd?.value ?? null,
+    fiveYearAgo: fiveYear ? ymd(new Date(fiveYear.t)) : null,
+    fiveYearAgoVal: fiveYear?.value ?? null,
+  };
+}
+
+async function getYahooRangeAnchors(names) {
+  const symbolToName = new Map(names.map((name) => [YAHOO_SYMBOLS[name], name]).filter(([symbol]) => symbol));
+  const symbols = [...symbolToName.keys()];
+  if (symbols.length === 0) return new Map();
+  try {
+    const res = await fetch(`${YAHOO_SPARK}?symbols=${symbols.map(encodeURIComponent).join(',')}&range=5y&interval=1d`, {
+      headers: {
+        accept: 'application/json,text/plain,*/*',
+        'accept-language': 'en-US,en;q=0.9',
+        'user-agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+      },
+    });
+    if (!res.ok) return new Map();
+    const raw = await res.json();
+    const entries = [];
+    for (const item of raw.spark?.result ?? []) {
+      const name = symbolToName.get(item.symbol);
+      const result = item.response?.[0];
+      if (!name || !result) continue;
+      entries.push([name, rangeAnchors(item.symbol, pointsFromChart(result))]);
+    }
+    return new Map(entries);
+  } catch {
+    return new Map();
+  }
+}
+
+async function getYahooMaxAnchor(indexName) {
   const symbol = YAHOO_SYMBOLS[indexName];
   if (!symbol) return {};
   const cached = historyCache.get(symbol);
@@ -86,28 +142,11 @@ async function getYahooAnchors(indexName) {
     if (!res.ok) return { yahooSymbol: symbol };
     const raw = await res.json();
     const result = raw.chart?.result?.[0];
-    const timestamps = result?.timestamp ?? [];
-    const closes = result?.indicators?.quote?.[0]?.close ?? [];
-    const points = timestamps
-      .map((t, i) => ({ t: t * 1000, value: num(closes[i]) }))
-      .filter((point) => point.value !== null)
-      .sort((a, b) => a.t - b.t);
+    const points = pointsFromChart(result);
     if (points.length === 0) return { yahooSymbol: symbol };
-
-    const latest = new Date(points.at(-1).t);
-    const yearStart = new Date(Date.UTC(latest.getUTCFullYear(), 0, 1));
-    const sixMonth = anchorOnOrBefore(points, addMonths(latest, -6));
-    const ytd = anchorOnOrBefore(points, yearStart);
-    const fiveYear = anchorOnOrBefore(points, addMonths(latest, -60));
     const max = points[0];
     const value = {
       yahooSymbol: symbol,
-      sixMonthAgo: sixMonth ? ymd(new Date(sixMonth.t)) : null,
-      sixMonthAgoVal: sixMonth?.value ?? null,
-      ytdStart: ytd ? ymd(new Date(ytd.t)) : null,
-      ytdStartVal: ytd?.value ?? null,
-      fiveYearAgo: fiveYear ? ymd(new Date(fiveYear.t)) : null,
-      fiveYearAgoVal: fiveYear?.value ?? null,
       maxDate: max ? ymd(new Date(max.t)) : null,
       maxVal: max?.value ?? null,
     };
@@ -121,11 +160,15 @@ async function getYahooAnchors(indexName) {
 }
 
 async function getHistoryAnchors(names) {
+  const ranges = await getYahooRangeAnchors(names);
   const entries = [];
-  const concurrency = 3;
+  const concurrency = 1;
   for (let i = 0; i < names.length; i += concurrency) {
     const batch = names.slice(i, i + concurrency);
-    const results = await Promise.all(batch.map(async (name) => [name, await getYahooAnchors(name)]));
+    const results = await Promise.all(batch.map(async (name) => [
+      name,
+      { ...(ranges.get(name) ?? {}), ...(await getYahooMaxAnchor(name)) },
+    ]));
     entries.push(...results);
   }
   return new Map(entries);
