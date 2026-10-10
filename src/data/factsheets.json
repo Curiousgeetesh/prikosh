@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-09-10T08:17:36.657Z",
+ "generatedAt": "2026-10-10T10:02:36.752Z",
  "source": "Groww fund disclosures",
  "funds": {
   "118419": {
@@ -116,25 +116,6 @@
     "y5": 10.666367762555277
    }
   },
-  "118620": {
-   "benchmark": "NIFTY 500 Total Return Index",
-   "exitLoad": "Nil",
-   "launchDate": "21-Jan-2013",
-   "minInvestment": 500,
-   "minSip": 500,
-   "lockIn": {
-    "years": 3,
-    "months": 0,
-    "days": 0
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://www.edelweissmf.com",
-   "categoryAvg": {
-    "y1": 2.4219756725166213,
-    "y3": 16.353167598441352,
-    "y5": 16.480243926416804
-   }
-  },
   "118624": {
    "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
    "exitLoad": "Exit Load for units in excess of 10% of the investment,1% will be charged for redemption within 90 days.",
@@ -154,6 +135,101 @@
     "y5": 13.941004134645727
    }
   },
+  "118632": {
+   "benchmark": "BSE 100 Total Return Index",
+   "exitLoad": "Exit load of 1% if redeemed within 7 days.",
+   "launchDate": "01-Jan-2013",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://mf.nipponindiaim.com/",
+   "categoryAvg": {
+    "y1": 7.147399676288311,
+    "y3": 15.067319511020838,
+    "y5": 14.963175625273163
+   }
+  },
+  "118633": {
+   "benchmark": "BSE 100 Total Return Index",
+   "exitLoad": "Exit load of 1% if redeemed within 7 days.",
+   "launchDate": "01-Jan-2013",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://mf.nipponindiaim.com/",
+   "categoryAvg": {
+    "y1": 7.147399676288311,
+    "y3": 15.067319511020838,
+    "y5": 14.963175625273163
+   }
+  },
+  "118665": {
+   "benchmark": "NIFTY Midcap 150 Total Return Index",
+   "exitLoad": "Nil",
+   "launchDate": "19-Feb-2021",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KFin Tech",
+   "schemeDocUrl": "https://mf.nipponindiaim.com/",
+   "categoryAvg": {
+    "y1": 1.9589569430918827,
+    "y3": 21.621655585469462,
+    "y5": 21.52750809939988
+   }
+  },
+  "118675": {
+   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
+   "exitLoad": "For units more than 10% of the investments, an exit load of 1% if redeemed within 12 months.",
+   "launchDate": "01-Jan-2013",
+   "minInvestment": 5000,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://mf.nipponindiaim.com/",
+   "categoryAvg": {
+    "y1": 0.9158200897705193,
+    "y3": 17.4832163086244,
+    "y5": 18.00527887292082
+   }
+  },
+  "118678": {
+   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
+   "exitLoad": "For units more than 10% of the investments, an exit load of 1% if redeemed within 12 months.",
+   "launchDate": "01-Jan-2013",
+   "minInvestment": 5000,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://mf.nipponindiaim.com/",
+   "categoryAvg": {
+    "y1": 0.9158200897705193,
+    "y3": 17.4832163086244,
+    "y5": 18.00527887292082
+   }
+  },
   "118726": {
    "benchmark": "CRISIL Hybrid 85+15 Conservative Index",
    "exitLoad": "For units in excess of 10% of the investment, 1% will be charged for redemption within 12 months.",
@@ -171,25 +247,6 @@
     "y1": 5.46505528636014,
     "y3": 9.05295380750376,
     "y5": 7.975551847063688
-   }
-  },
-  "118736": {
-   "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
-   "exitLoad": "Exit Load for units in excess of 10% of the investment,1% will be charged for redemption within 12 months.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 100,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://mf.nipponindiaim.com/",
-   "categoryAvg": {
-    "y1": 4.590320679002342,
-    "y3": 11.873577589519579,
-    "y5": 10.666367762555277
    }
   },
   "118784": {
@@ -363,23 +420,23 @@
     "y5": 7.975551847063688
    }
   },
-  "119133": {
-   "benchmark": "NIFTY 100 Total Return Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 7 days.",
+  "119096": {
+   "benchmark": "NIFTY 500 Total Return Index",
+   "exitLoad": "Exit load of 1%, if redeemed within 1 month.",
    "launchDate": "01-Jan-2013",
-   "minInvestment": 500,
-   "minSip": 500,
+   "minInvestment": 100,
+   "minSip": 100,
    "lockIn": {
     "years": null,
     "months": null,
     "days": null
    },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://growwmf.in/",
+   "registrar": "CAMS",
+   "schemeDocUrl": "https://www.dspim.com",
    "categoryAvg": {
-    "y1": 7.147399676288311,
-    "y3": 15.067319511020838,
-    "y5": 14.963175625273163
+    "y1": 2.186654493631266,
+    "y3": 15.986357003393906,
+    "y5": 15.612299390110422
    }
   },
   "119212": {
@@ -418,6 +475,25 @@
     "y1": 4.803430383532921,
     "y3": 19.158903875509584,
     "y5": 18.837934652497328
+   }
+  },
+  "119250": {
+   "benchmark": "NIFTY 100 Total Return Index",
+   "exitLoad": "Exit load of 1% if redeemed less than 12 months",
+   "launchDate": "01-Jan-2013",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "CAMS",
+   "schemeDocUrl": "https://www.dspim.com",
+   "categoryAvg": {
+    "y1": 7.147399676288311,
+    "y3": 15.067319511020838,
+    "y5": 14.963175625273163
    }
   },
   "119507": {
@@ -475,25 +551,6 @@
     "y1": 0.9158200897705193,
     "y3": 17.4832163086244,
     "y5": 18.00527887292082
-   }
-  },
-  "119581": {
-   "benchmark": "NIFTY Midcap 150 Total Return Index",
-   "exitLoad": "For units more than 25% of the investments, an exit load of 1% if redeemed within 365 days.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 100,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "SUNDARAM",
-   "schemeDocUrl": "https://www.sundarammutual.com",
-   "categoryAvg": {
-    "y1": 1.9589569430918827,
-    "y3": 21.621655585469462,
-    "y5": 21.52750809939988
    }
   },
   "119598": {
@@ -781,25 +838,6 @@
     "y5": 13.941004134645727
    }
   },
-  "120334": {
-   "benchmark": "Groww Equity Hybrid",
-   "exitLoad": "Exit Load for units in excess of 30% of the investment,1% will be charged for redemption within 365 days.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 500,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "CAMS",
-   "schemeDocUrl": "https://www.icicipruamc.com",
-   "categoryAvg": {
-    "y1": 15.094648397077961,
-    "y3": 17.808079513027074,
-    "y5": 16.11038377499498
-   }
-  },
   "120348": {
    "benchmark": "BSE 500 Total Return Index",
    "exitLoad": "Exit load for units in excess of 10% of the investment, 1% will be charged for redemption within 1 year.",
@@ -933,50 +971,12 @@
     "y5": 21.52750809939988
    }
   },
-  "120484": {
-   "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 60 days.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 1000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://www.jmfinancialmf.com",
-   "categoryAvg": {
-    "y1": 4.718690601669351,
-    "y3": 14.31110204180801,
-    "y5": 13.941004134645727
-   }
-  },
-  "120490": {
-   "benchmark": "BSE 100 Total Return Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 30 days.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 1000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://www.jmfinancialmf.com",
-   "categoryAvg": {
-    "y1": 7.147399676288311,
-    "y3": 15.067319511020838,
-    "y5": 14.963175625273163
-   }
-  },
   "120494": {
    "benchmark": "BSE 500 Total Return Index",
    "exitLoad": "Nil",
    "launchDate": "01-Jan-2013",
    "minInvestment": 500,
-   "minSip": 500,
+   "minSip": 1000,
    "lockIn": {
     "years": 3,
     "months": 0,
@@ -1028,25 +1028,6 @@
     "y5": 14.963175625273163
    }
   },
-  "120596": {
-   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
-   "exitLoad": "Exit load of 1% if redeemed within 1 month.",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 500,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "CAMS",
-   "schemeDocUrl": "https://www.icicipruamc.com",
-   "categoryAvg": {
-    "y1": 0.9158200897705193,
-    "y3": 17.4832163086244,
-    "y5": 18.00527887292082
-   }
-  },
   "120599": {
    "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
    "exitLoad": "Exit load of 1%, if redeemed within 1 month.",
@@ -1083,25 +1064,6 @@
     "y1": 5.46505528636014,
     "y3": 9.05295380750376,
     "y5": 7.975551847063688
-   }
-  },
-  "120665": {
-   "benchmark": "NIFTY Large Midcap 250 Total Return Index",
-   "exitLoad": "Exit load of 1% if redeemed less than 1 year",
-   "launchDate": "01-Jan-2013",
-   "minInvestment": 5000,
-   "minSip": 500,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KARVY",
-   "schemeDocUrl": "https://www.utimf.com",
-   "categoryAvg": {
-    "y1": 0.9158200897705193,
-    "y3": 17.4832163086244,
-    "y5": 18.00527887292082
    }
   },
   "120705": {
@@ -1408,6 +1370,25 @@
     "y5": 15.612299390110422
    }
   },
+  "126393": {
+   "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
+   "exitLoad": "Exit load of 1%, if redeemed within 1 months.\n",
+   "launchDate": "06-Feb-2014",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "CAMS",
+   "schemeDocUrl": "https://www.dspim.com",
+   "categoryAvg": {
+    "y1": 4.590320679002342,
+    "y3": 11.873577589519579,
+    "y5": 10.666367762555277
+   }
+  },
   "127042": {
    "benchmark": "NIFTY Midcap 150 Total Return Index",
    "exitLoad": "Exit load of 1%, if redeemed within 365 days.\r\n",
@@ -1527,7 +1508,7 @@
    "exitLoad": "Exit load of 1%, if redeemed within 60 days.",
    "launchDate": "01-Jan-2013",
    "minInvestment": 1000,
-   "minSip": 100,
+   "minSip": 1000,
    "lockIn": {
     "years": null,
     "months": null,
@@ -1634,6 +1615,44 @@
     "y1": 5.934066778699347,
     "y3": 9.93859588833683,
     "y5": 9.068332104945476
+   }
+  },
+  "135341": {
+   "benchmark": "NIFTY 500 Total Return Index",
+   "exitLoad": "Exit load of 1% if redeemed within 1 year.",
+   "launchDate": "08-Sep-2015",
+   "minInvestment": 500,
+   "minSip": 500,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://growwmf.in/",
+   "categoryAvg": {
+    "y1": 4.803430383532921,
+    "y3": 19.158903875509584,
+    "y5": 18.837934652497328
+   }
+  },
+  "135654": {
+   "benchmark": "NIFTY 50 Total Return Index",
+   "exitLoad": "Nil",
+   "launchDate": "20-Mar-2023",
+   "minInvestment": 500,
+   "minSip": 500,
+   "lockIn": {
+    "years": 3,
+    "months": 0,
+    "days": 0
+   },
+   "registrar": "KFin Tech",
+   "schemeDocUrl": "https://www.navi.com/mutual-fund",
+   "categoryAvg": {
+    "y1": 2.4219756725166213,
+    "y3": 16.353167598441352,
+    "y5": 16.480243926416804
    }
   },
   "139527": {
@@ -1769,6 +1788,25 @@
     "y5": 10.666367762555277
    }
   },
+  "143163": {
+   "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
+   "exitLoad": "Nil",
+   "launchDate": "30-Apr-2018",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "KARVY",
+   "schemeDocUrl": "https://www.navi.com/mutual-fund",
+   "categoryAvg": {
+    "y1": 4.718690601669351,
+    "y3": 14.31110204180801,
+    "y5": 13.941004134645727
+   }
+  },
   "145110": {
    "benchmark": "NIFTY Large Midcap 250 Total Return Index",
    "exitLoad": "Nil",
@@ -1881,6 +1919,25 @@
     "y1": 6.125794748608642,
     "y3": 6.799037515060344,
     "y5": 5.595553704848875
+   }
+  },
+  "146457": {
+   "benchmark": "NIFTY Equity Savings Total Return Index",
+   "exitLoad": "Exit load of 0.25% if redeemed within 1 month.",
+   "launchDate": "07-Mar-2019",
+   "minInvestment": 1000,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "Karvy",
+   "schemeDocUrl": "https://www.invescomutualfund.com",
+   "categoryAvg": {
+    "y1": 5.934066778699347,
+    "y3": 9.93859588833683,
+    "y5": 9.068332104945476
    }
   },
   "146772": {
@@ -2035,44 +2092,6 @@
     "y5": 22.634728896983034
    }
   },
-  "148053": {
-   "benchmark": null,
-   "exitLoad": "Exit load of 0.50%, if redeemed within 30 days.",
-   "launchDate": "04-Mar-2020",
-   "minInvestment": 5000,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "Cams",
-   "schemeDocUrl": "https://www.tatamutualfund.com",
-   "categoryAvg": {
-    "y1": 15.094648397077961,
-    "y3": 17.808079513027074,
-    "y5": 16.11038377499498
-   }
-  },
-  "148353": {
-   "benchmark": "NIFTY 100 Total Return Index",
-   "exitLoad": "Exit load of 0.50%, if redeemed within 3 months.",
-   "launchDate": "24-Dec-2020",
-   "minInvestment": 5000,
-   "minSip": 500,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KFin Tech",
-   "schemeDocUrl": "https://www.itiamc.com/home",
-   "categoryAvg": {
-    "y1": 7.147399676288311,
-    "y3": 15.067319511020838,
-    "y5": 14.963175625273163
-   }
-  },
   "148401": {
    "benchmark": "NIFTY 50 Arbitrage Total Return Index ",
    "exitLoad": "Exit load of 0.25%, if redeemed within 15 days.",
@@ -2168,25 +2187,6 @@
     "y5": 15.612299390110422
    }
   },
-  "148567": {
-   "benchmark": "NIFTY 500 Total Return Index",
-   "exitLoad": "Exit load of 1% if redeemed within 3 months.",
-   "launchDate": "17-Nov-2020",
-   "minInvestment": 1000,
-   "minSip": 500,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "Cams",
-   "schemeDocUrl": "https://www.mahindramanulife.com",
-   "categoryAvg": {
-    "y1": 2.186654493631266,
-    "y3": 15.986357003393906,
-    "y5": 15.612299390110422
-   }
-  },
   "148595": {
    "benchmark": "NIFTY 500 Total Return Index",
    "exitLoad": "Exit Load for units in excess of 10% of the investment,1% will be charged for redemption within 1 months.",
@@ -2244,25 +2244,6 @@
     "y5": 21.52750809939988
    }
   },
-  "148921": {
-   "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
-   "exitLoad": "Exit load of 1%, if redeemed within 90 days.",
-   "launchDate": "07-May-2021",
-   "minInvestment": 500,
-   "minSip": 100,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "Cams",
-   "schemeDocUrl": "https://mutualfund.adityabirlacapital.com",
-   "categoryAvg": {
-    "y1": 0.9335697299333917,
-    "y3": 18.54456924964367,
-    "y5": null
-   }
-  },
   "148947": {
    "benchmark": "NIFTY 500 Total Return Index",
    "exitLoad": "Exit load of 0.50%, if redeemed within 30 days.",
@@ -2299,25 +2280,6 @@
     "y1": 5.46505528636014,
     "y3": 9.05295380750376,
     "y5": 7.975551847063688
-   }
-  },
-  "148972": {
-   "benchmark": "NIFTY 500 Total Return Index",
-   "exitLoad": "Exit load of 0.50%, if redeemed within 3 months.",
-   "launchDate": "14-Jun-2021",
-   "minInvestment": 5000,
-   "minSip": 500,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KFin Tech",
-   "schemeDocUrl": "https://www.itiamc.com/home",
-   "categoryAvg": {
-    "y1": 4.803430383532921,
-    "y3": 19.158903875509584,
-    "y5": 18.837934652497328
    }
   },
   "148980": {
@@ -2686,7 +2648,7 @@
    "exitLoad": "Exit load of 1% if redeemed within 180 days.",
    "launchDate": "21-Nov-2022",
    "minInvestment": 1000,
-   "minSip": 100,
+   "minSip": 1000,
    "lockIn": {
     "years": null,
     "months": null,
@@ -3061,25 +3023,6 @@
     "y5": 15.612299390110422
    }
   },
-  "151952": {
-   "benchmark": "NIFTY Equity Savings Total Return Index",
-   "exitLoad": "Exit Load for units in excess of 12% of the investment,1% will be charged for redemption within 3 months.",
-   "launchDate": "04-Jan-2013",
-   "minInvestment": 5000,
-   "minSip": 200,
-   "lockIn": {
-    "years": null,
-    "months": null,
-    "days": null
-   },
-   "registrar": "KFin Tech",
-   "schemeDocUrl": "https://www.licmf.com",
-   "categoryAvg": {
-    "y1": 5.934066778699347,
-    "y3": 9.93859588833683,
-    "y5": 9.068332104945476
-   }
-  },
   "152004": {
    "benchmark": "NIFTY Smallcap 250 Total Return Index",
    "exitLoad": "Exit Load for units in excess of 12% of the investment,1% will be charged for redemption within 12 months.",
@@ -3135,6 +3078,63 @@
     "y1": 4.312866904131056,
     "y3": 19.592285477784213,
     "y5": 19.4438448290803
+   }
+  },
+  "152056": {
+   "benchmark": null,
+   "exitLoad": "Exit Load for units in excess of 10% of the investment,1% will be charged for redemption within 1 months.",
+   "launchDate": "27-Sep-2023",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "Cams",
+   "schemeDocUrl": "https://www.dspim.com",
+   "categoryAvg": {
+    "y1": 15.094648397077961,
+    "y3": 17.808079513027074,
+    "y5": 16.11038377499498
+   }
+  },
+  "152064": {
+   "benchmark": null,
+   "exitLoad": "Exit Load for units in excess of 30% of the investment,1% will be charged for redemption within 1 year.",
+   "launchDate": "22-Sep-2023",
+   "minInvestment": 100,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "Cams",
+   "schemeDocUrl": "https://www.kotakmf.com",
+   "categoryAvg": {
+    "y1": 15.094648397077961,
+    "y3": 17.808079513027074,
+    "y5": 16.11038377499498
+   }
+  },
+  "152071": {
+   "benchmark": "Nifty 500 Multicap 50:25:25 Total Return Index",
+   "exitLoad": "Nil",
+   "launchDate": "22-Sep-2023",
+   "minInvestment": 500,
+   "minSip": 100,
+   "lockIn": {
+    "years": null,
+    "months": null,
+    "days": null
+   },
+   "registrar": "Cams",
+   "schemeDocUrl": "https://groww.in/mutual-funds/amc",
+   "categoryAvg": {
+    "y1": 0.9335697299333917,
+    "y3": 18.54456924964367,
+    "y5": null
    }
   },
   "152810": {
