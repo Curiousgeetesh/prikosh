@@ -1,33 +1,36 @@
 {
- "generatedAt": "2026-10-10T10:00:37.390Z",
+ "generatedAt": "2026-11-10T11:27:07.077Z",
  "source": "Kuvera public API + MFAPI",
  "categories": [
   {
    "display": "Small Cap",
    "group": "Equity",
    "sub": "Small Cap Fund",
-   "universe": 36,
+   "universe": 38,
    "funds": [
     {
-     "name": "HSBC Small Cap Equity Growth Direct Plan",
-     "kuveraCode": "HMEG-GR",
-     "isin": "INF336L01DQ6",
-     "schemeCode": null,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.09,
-     "aumCr": 298.4,
-     "volatility": 19.0081,
-     "fundRating": 2,
+     "name": "Bandhan Small Cap Growth Direct Plan",
+     "kuveraCode": "IDD340-GR",
+     "isin": "INF194KB1AL4",
+     "schemeCode": 147946,
+     "fundHouse": "BANDHAN Mutual Fund",
+     "launched": "2020-02-26",
+     "expenseRatio": 0.61,
+     "aumCr": 35855.6,
+     "volatility": 17.1694,
+     "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Ankur Arora"
+      "Manish Gunwani",
+      "Kirthi Jain",
+      "Ritika Behera",
+      "Gaurav Satra"
      ],
      "returns": {
-      "y1": -8.76019,
-      "y3": 25.6071,
-      "y5": 7.63121,
-      "inception": 16.1117
+      "y1": 7.22783,
+      "y3": 22.396,
+      "y5": 18.5643,
+      "inception": 29.3011
      }
     },
     {
@@ -38,8 +41,8 @@
      "fundHouse": "ITI Mutual Fund",
      "launched": "2020-02-17",
      "expenseRatio": 0.86,
-     "aumCr": 3602.8,
-     "volatility": 20.0291,
+     "aumCr": 3666.3,
+     "volatility": 20.0479,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -47,58 +50,10 @@
       "Alok Ranjan"
      ],
      "returns": {
-      "y1": 17.7796,
-      "y3": 23.3273,
-      "y5": 17.5133,
-      "inception": 21.9111
-     }
-    },
-    {
-     "name": "Bandhan Small Cap Growth Direct Plan",
-     "kuveraCode": "IDD340-GR",
-     "isin": "INF194KB1AL4",
-     "schemeCode": 147946,
-     "fundHouse": "BANDHAN Mutual Fund",
-     "launched": "2020-02-26",
-     "expenseRatio": 0.6,
-     "aumCr": 34176,
-     "volatility": 17.1819,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Manish Gunwani",
-      "Kirthi Jain",
-      "Ritika Behera",
-      "Gaurav Satra"
-     ],
-     "returns": {
-      "y1": 9.63751,
-      "y3": 23.0743,
-      "y5": 18.2291,
-      "inception": 29.6788
-     }
-    },
-    {
-     "name": "Bank Of India Small Cap Growth Direct Plan",
-     "kuveraCode": "BASCDG-GR",
-     "isin": "INF761K01EP7",
-     "schemeCode": 145678,
-     "fundHouse": "Bank of India Mutual Fund",
-     "launched": "2018-12-19",
-     "expenseRatio": 0.72,
-     "aumCr": 3307.1,
-     "volatility": 17.9733,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Alok Singh",
-      "Nav Bhardwaj"
-     ],
-     "returns": {
-      "y1": 28.1883,
-      "y3": 21.7443,
-      "y5": 19.01,
-      "inception": 27.4571
+      "y1": 16.8526,
+      "y3": 21.667,
+      "y5": 16.5696,
+      "inception": 21.6254
      }
     },
     {
@@ -109,8 +64,8 @@
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2018-10-30",
      "expenseRatio": 0.63,
-     "aumCr": 15744.4,
-     "volatility": 18.0972,
+     "aumCr": 16130.6,
+     "volatility": 18.1031,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -118,10 +73,10 @@
       "Taher Badshah"
      ],
      "returns": {
-      "y1": 11.6563,
-      "y3": 21.5461,
-      "y5": 18.4907,
-      "inception": 23.1016
+      "y1": 16.582,
+      "y3": 21.2271,
+      "y5": 18.865,
+      "inception": 23.6741
      }
     },
     {
@@ -131,9 +86,9 @@
      "schemeCode": 150915,
      "fundHouse": "MAHINDRA MUTUAL FUND",
      "launched": "2022-12-14",
-     "expenseRatio": 0.96,
-     "aumCr": 5467.6,
-     "volatility": 17.0198,
+     "expenseRatio": 0.92,
+     "aumCr": 5372.8,
+     "volatility": 17.0941,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -142,10 +97,56 @@
       "Neelesh Dhamnaskar"
      ],
      "returns": {
-      "y1": 13.0171,
-      "y3": 18.9962,
+      "y1": 14.8742,
+      "y3": 18.864,
       "y5": 0,
-      "inception": 24.1266
+      "inception": 24.6337
+     }
+    },
+    {
+     "name": "Bank Of India Small Cap Growth Direct Plan",
+     "kuveraCode": "BASCDG-GR",
+     "isin": "INF761K01EP7",
+     "schemeCode": 145678,
+     "fundHouse": "Bank of India Mutual Fund",
+     "launched": "2018-12-19",
+     "expenseRatio": 0.73,
+     "aumCr": 3670.7,
+     "volatility": 18.0218,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Alok Singh",
+      "Nav Bhardwaj"
+     ],
+     "returns": {
+      "y1": 23.4026,
+      "y3": 18.7879,
+      "y5": 18.2021,
+      "inception": 26.698
+     }
+    },
+    {
+     "name": "LIC Small Cap Growth Direct Plan",
+     "kuveraCode": "LCSCG1-GR",
+     "isin": "INF397L01JS1",
+     "schemeCode": 152004,
+     "fundHouse": "LIC Mutual Fund",
+     "launched": "2017-06-21",
+     "expenseRatio": 1.32,
+     "aumCr": 841.2,
+     "volatility": 17.4478,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sudhanshu Asthana",
+      "Dikshit Mittal"
+     ],
+     "returns": {
+      "y1": 15.2513,
+      "y3": 17.248,
+      "y5": 15.733,
+      "inception": 15.6421
      }
     },
     {
@@ -155,9 +156,9 @@
      "schemeCode": 120828,
      "fundHouse": "QUANT Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.94,
-     "aumCr": 35557.2,
-     "volatility": 15.3829,
+     "expenseRatio": 0.93,
+     "aumCr": 35572,
+     "volatility": 15.4072,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -170,56 +171,10 @@
       "Yug Tibrewal"
      ],
      "returns": {
-      "y1": 11.6402,
-      "y3": 17.4635,
-      "y5": 18.1131,
-      "inception": 17.4578
-     }
-    },
-    {
-     "name": "LIC Small Cap Growth Direct Plan",
-     "kuveraCode": "LCSCG1-GR",
-     "isin": "INF397L01JS1",
-     "schemeCode": 152004,
-     "fundHouse": "LIC Mutual Fund",
-     "launched": "2017-06-21",
-     "expenseRatio": 1.32,
-     "aumCr": 831.5,
-     "volatility": 17.4283,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sudhanshu Asthana",
-      "Dikshit Mittal"
-     ],
-     "returns": {
-      "y1": 13.5759,
-      "y3": 17.4415,
-      "y5": 16.207,
-      "inception": 15.7355
-     }
-    },
-    {
-     "name": "Union Small Cap Growth Direct Plan",
-     "kuveraCode": "UNSMFGD-GR",
-     "isin": "INF582M01BU9",
-     "schemeCode": 129649,
-     "fundHouse": "Union Mutual Fund",
-     "launched": "2014-06-10",
-     "expenseRatio": 1.11,
-     "aumCr": 2667.4,
-     "volatility": 17.0434,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Pratik Dharmshi",
-      "Gaurav Chopra"
-     ],
-     "returns": {
-      "y1": 20.1756,
-      "y3": 16.8493,
-      "y5": 16.2318,
-      "inception": 16.4931
+      "y1": 10.454,
+      "y3": 16.5068,
+      "y5": 16.5132,
+      "inception": 17.297
      }
     },
     {
@@ -229,19 +184,67 @@
      "schemeCode": 119212,
      "fundHouse": "DSP Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.8,
-     "aumCr": 21658.6,
-     "volatility": 16.5069,
+     "expenseRatio": 0.81,
+     "aumCr": 21467.1,
+     "volatility": 16.5166,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
       "Vinit Sambre"
      ],
      "returns": {
-      "y1": 16.8165,
-      "y3": 16.7717,
-      "y5": 16.1831,
-      "inception": 21.1668
+      "y1": 14.2391,
+      "y3": 15.9409,
+      "y5": 15.7389,
+      "inception": 20.9495
+     }
+    },
+    {
+     "name": "PGIM India Small Cap Growth Direct Plan",
+     "kuveraCode": "PRSCG1-GR",
+     "isin": "INF663L01W06",
+     "schemeCode": 149019,
+     "fundHouse": "PGIM India Mutual Fund",
+     "launched": "2021-07-29",
+     "expenseRatio": 0.94,
+     "aumCr": 1739.2,
+     "volatility": 15.9064,
+     "fundRating": 3,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Vinay Paharia",
+      "Puneet Pal",
+      "Utsav Mehta",
+      "Vivek Sharma"
+     ],
+     "returns": {
+      "y1": 12.3303,
+      "y3": 15.3493,
+      "y5": 11.4498,
+      "inception": 13.8732
+     }
+    },
+    {
+     "name": "Union Small Cap Growth Direct Plan",
+     "kuveraCode": "UNSMFGD-GR",
+     "isin": "INF582M01BU9",
+     "schemeCode": 129649,
+     "fundHouse": "Union Mutual Fund",
+     "launched": "2014-06-10",
+     "expenseRatio": 1.09,
+     "aumCr": 2731.9,
+     "volatility": 17.0771,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Pratik Dharmshi",
+      "Gaurav Chopra"
+     ],
+     "returns": {
+      "y1": 18.4713,
+      "y3": 15.0846,
+      "y5": 15.929,
+      "inception": 16.2856
      }
     }
    ]
@@ -250,31 +253,8 @@
    "display": "Mid Cap",
    "group": "Equity",
    "sub": "Mid Cap Fund",
-   "universe": 34,
+   "universe": 35,
    "funds": [
-    {
-     "name": "HSBC Midcap Growth Direct Plan",
-     "kuveraCode": "HS17D-GR",
-     "isin": "INF917K01FZ1",
-     "schemeCode": 151036,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.19,
-     "aumCr": 17188.2,
-     "volatility": 16.0259,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Cheenu Gupta",
-      "Mayank Chaturvedi"
-     ],
-     "returns": {
-      "y1": 13.5513,
-      "y3": 22.5752,
-      "y5": 16.9743,
-      "inception": 19.8109
-     }
-    },
     {
      "name": "Invesco India Midcap Growth Direct Plan",
      "kuveraCode": "RGMCD1-GR",
@@ -283,18 +263,41 @@
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.76,
-     "aumCr": 15905.3,
-     "volatility": 16.0994,
+     "aumCr": 15748.8,
+     "volatility": 16.1134,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
       "Aditya Khemani"
      ],
      "returns": {
-      "y1": 4.06667,
-      "y3": 22.1579,
-      "y5": 17.7601,
-      "inception": 20.4415
+      "y1": 7.68679,
+      "y3": 23.0721,
+      "y5": 18.0407,
+      "inception": 20.7453
+     }
+    },
+    {
+     "name": "HSBC Midcap Growth Direct Plan",
+     "kuveraCode": "HS17D-GR",
+     "isin": "INF917K01FZ1",
+     "schemeCode": 151036,
+     "fundHouse": "HSBC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.15,
+     "aumCr": 16799.5,
+     "volatility": 16.0467,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Cheenu Gupta",
+      "Mayank Chaturvedi"
+     ],
+     "returns": {
+      "y1": 16.1183,
+      "y3": 21.5757,
+      "y5": 17.3131,
+      "inception": 19.8091
      }
     },
     {
@@ -304,9 +307,9 @@
      "schemeCode": 150584,
      "fundHouse": "WhiteOak Capital Mutual Fund",
      "launched": "2022-09-07",
-     "expenseRatio": 0.97,
-     "aumCr": 7485.3,
-     "volatility": 14.7816,
+     "expenseRatio": 0.95,
+     "aumCr": 7539.9,
+     "volatility": 14.8014,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -317,34 +320,10 @@
       "Ashish Agrawal"
      ],
      "returns": {
-      "y1": 8.90261,
-      "y3": 20.6324,
+      "y1": 9.27962,
+      "y3": 20.6569,
       "y5": 0,
-      "inception": 21.808
-     }
-    },
-    {
-     "name": "Edelweiss Mid Cap Growth Direct Plan",
-     "kuveraCode": "EDMSD1-GR",
-     "isin": "INF843K01AO4",
-     "schemeCode": 140228,
-     "fundHouse": "EDELWEISS Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.72,
-     "aumCr": 19924.3,
-     "volatility": 16.7488,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Dhruv Bhatia",
-      "Trideep Bhattacharya",
-      "Mehul Dalmia"
-     ],
-     "returns": {
-      "y1": 2.49626,
-      "y3": 19.7291,
-      "y5": 16.418,
-      "inception": 20.6605
+      "inception": 22.1675
      }
     },
     {
@@ -355,8 +334,8 @@
      "fundHouse": "ICICI Prudential Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 1.11,
-     "aumCr": 8403.2,
-     "volatility": 17.0072,
+     "aumCr": 7960.8,
+     "volatility": 17.0243,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -364,10 +343,60 @@
       "Sharmila D'Silva"
      ],
      "returns": {
-      "y1": 7.21209,
-      "y3": 19.6005,
-      "y5": 15.0755,
-      "inception": 18.7071
+      "y1": 7.72353,
+      "y3": 19.7726,
+      "y5": 14.8773,
+      "inception": 18.8134
+     }
+    },
+    {
+     "name": "Edelweiss Mid Cap Growth Direct Plan",
+     "kuveraCode": "EDMSD1-GR",
+     "isin": "INF843K01AO4",
+     "schemeCode": 140228,
+     "fundHouse": "EDELWEISS Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.68,
+     "aumCr": 19250.4,
+     "volatility": 16.7429,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sumanta Khan",
+      "Dhruv Bhatia",
+      "Trideep Bhattacharya",
+      "Mehul Dalmia"
+     ],
+     "returns": {
+      "y1": 4.22826,
+      "y3": 19.263,
+      "y5": 16.4869,
+      "inception": 20.7898
+     }
+    },
+    {
+     "name": "JM Mid Cap Growth Direct Plan",
+     "kuveraCode": "JMMDDG-GR",
+     "isin": "INF192K01MV6",
+     "schemeCode": 150815,
+     "fundHouse": "JM FINANCIAL Mutual Fund",
+     "launched": "2022-11-21",
+     "expenseRatio": 0.95,
+     "aumCr": 1303.3,
+     "volatility": 16.8063,
+     "fundRating": 4,
+     "riskLevel": "High Risk",
+     "managers": [
+      "Satish Ramanathan",
+      "Asit Bhandarkar",
+      "Ruchi Fozdar",
+      "Deepak Gupta"
+     ],
+     "returns": {
+      "y1": 8.82091,
+      "y3": 18.304,
+      "y5": 0,
+      "inception": 22.1233
      }
     },
     {
@@ -377,9 +406,9 @@
      "schemeCode": 148733,
      "fundHouse": "ITI Mutual Fund",
      "launched": "2021-03-10",
-     "expenseRatio": 0.94,
-     "aumCr": 1539.2,
-     "volatility": 16.3586,
+     "expenseRatio": 0.91,
+     "aumCr": 1452.8,
+     "volatility": 16.3773,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -387,10 +416,10 @@
       "Alok Ranjan"
      ],
      "returns": {
-      "y1": 4.44673,
-      "y3": 18.6607,
-      "y5": 14.5411,
-      "inception": 17.3335
+      "y1": 4.9796,
+      "y3": 17.9724,
+      "y5": 14.1642,
+      "inception": 17.3496
      }
     },
     {
@@ -401,8 +430,8 @@
      "fundHouse": "MOTILAL OSWAL Mutual Fund",
      "launched": "2014-02-24",
      "expenseRatio": 0.93,
-     "aumCr": 42851.5,
-     "volatility": 17.7239,
+     "aumCr": 40207.5,
+     "volatility": 17.7274,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -413,35 +442,10 @@
       "Rakesh Shetty"
      ],
      "returns": {
-      "y1": -3.37427,
-      "y3": 18.2373,
-      "y5": 19.1243,
-      "inception": 21.3454
-     }
-    },
-    {
-     "name": "JM Mid Cap Growth Direct Plan",
-     "kuveraCode": "JMMDDG-GR",
-     "isin": "INF192K01MV6",
-     "schemeCode": 150815,
-     "fundHouse": "JM FINANCIAL Mutual Fund",
-     "launched": "2022-11-21",
-     "expenseRatio": 0.97,
-     "aumCr": 1360.2,
-     "volatility": 16.7056,
-     "fundRating": 4,
-     "riskLevel": "High Risk",
-     "managers": [
-      "Satish Ramanathan",
-      "Asit Bhandarkar",
-      "Ruchi Fozdar",
-      "Deepak Gupta"
-     ],
-     "returns": {
-      "y1": 5.01258,
-      "y3": 17.8051,
-      "y5": 0,
-      "inception": 21.958
+      "y1": 1.0702,
+      "y3": 17.968,
+      "y5": 18.7105,
+      "inception": 21.5283
      }
     },
     {
@@ -451,9 +455,9 @@
      "schemeCode": 150404,
      "fundHouse": "BANDHAN Mutual Fund",
      "launched": "2022-08-18",
-     "expenseRatio": 0.75,
-     "aumCr": 2581.2,
-     "volatility": 14.9816,
+     "expenseRatio": 0.76,
+     "aumCr": 2519.2,
+     "volatility": 14.9966,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -463,10 +467,10 @@
       "Gaurav Satra"
      ],
      "returns": {
-      "y1": 6.66811,
-      "y3": 17.5326,
+      "y1": 8.96559,
+      "y3": 17.5791,
       "y5": 0,
-      "inception": 17.8878
+      "inception": 18.1455
      }
     },
     {
@@ -476,10 +480,10 @@
      "schemeCode": 118665,
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.78,
-     "aumCr": 52270.5,
-     "volatility": 16.7689,
-     "fundRating": 5,
+     "expenseRatio": 0.8,
+     "aumCr": 50176,
+     "volatility": 16.761,
+     "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
       "Rupesh Patel",
@@ -487,10 +491,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": 3.3166,
-      "y3": 17.2334,
-      "y5": 15.9938,
-      "inception": 17.6719
+      "y1": 4.76038,
+      "y3": 17.0252,
+      "y5": 16.1095,
+      "inception": 17.7868
      }
     }
    ]
@@ -509,18 +513,18 @@
      "fundHouse": "TAURUS Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 2.54,
-     "aumCr": 60.1,
-     "volatility": 16.0376,
+     "aumCr": 61.9,
+     "volatility": 16.0427,
      "fundRating": null,
      "riskLevel": "Very High Risk",
      "managers": [
       "Anuj Kapil"
      ],
      "returns": {
-      "y1": 5.97993,
-      "y3": 13.292,
-      "y5": 9.80877,
-      "inception": 10.5646
+      "y1": 12.7055,
+      "y3": 16.3258,
+      "y5": 11.3202,
+      "inception": 11.1756
      }
     },
     {
@@ -531,8 +535,8 @@
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.92,
-     "aumCr": 2020.7,
-     "volatility": 15.5674,
+     "aumCr": 1925.1,
+     "volatility": 15.5737,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -540,10 +544,61 @@
       "Hiten Jain"
      ],
      "returns": {
-      "y1": -1.82891,
-      "y3": 13.0404,
-      "y5": 10.0771,
-      "inception": 14.4204
+      "y1": 7.04655,
+      "y3": 16.207,
+      "y5": 11.2899,
+      "inception": 15.0953
+     }
+    },
+    {
+     "name": "Bandhan Large Cap Growth Direct Plan",
+     "kuveraCode": "D207-GR",
+     "isin": "INF194K01Z44",
+     "schemeCode": 118479,
+     "fundHouse": "BANDHAN Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.06,
+     "aumCr": 2097.6,
+     "volatility": 15.5739,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Manish Gunwani",
+      "Prateek Poddar",
+      "Ritika Behera",
+      "Gaurav Satra"
+     ],
+     "returns": {
+      "y1": 4.33199,
+      "y3": 15.3387,
+      "y5": 10.7996,
+      "inception": 13.1339
+     }
+    },
+    {
+     "name": "Whiteoak Capital Large Cap Growth Direct Plan",
+     "kuveraCode": "YED103G-GR",
+     "isin": "INF03VN01696",
+     "schemeCode": 150797,
+     "fundHouse": "WhiteOak Capital Mutual Fund",
+     "launched": "2022-12-01",
+     "expenseRatio": 0.92,
+     "aumCr": 1208.3,
+     "volatility": 12.6835,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Piyush Baranwal",
+      "Ramesh Mantri",
+      "Trupti Agrawal",
+      "Dheeresh Pathak",
+      "Ashish Agrawal"
+     ],
+     "returns": {
+      "y1": 3.55634,
+      "y3": 15.2724,
+      "y5": 0,
+      "inception": 13.4192
      }
     },
     {
@@ -553,9 +608,9 @@
      "schemeCode": 150440,
      "fundHouse": "QUANT Mutual Fund",
      "launched": "2022-08-10",
-     "expenseRatio": 1.48,
-     "aumCr": 3651,
-     "volatility": 15.2048,
+     "expenseRatio": 1.53,
+     "aumCr": 3668.5,
+     "volatility": 15.2775,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -569,84 +624,10 @@
       "Yug Tibrewal"
      ],
      "returns": {
-      "y1": 1.16246,
-      "y3": 12.9724,
+      "y1": 6.97328,
+      "y3": 14.6921,
       "y5": 0,
-      "inception": 11.9253
-     }
-    },
-    {
-     "name": "Whiteoak Capital Large Cap Growth Direct Plan",
-     "kuveraCode": "YED103G-GR",
-     "isin": "INF03VN01696",
-     "schemeCode": 150797,
-     "fundHouse": "WhiteOak Capital Mutual Fund",
-     "launched": "2022-12-01",
-     "expenseRatio": 0.94,
-     "aumCr": 1275.8,
-     "volatility": 12.6223,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Piyush Baranwal",
-      "Ramesh Mantri",
-      "Trupti Agrawal",
-      "Dheeresh Pathak",
-      "Ashish Agrawal"
-     ],
-     "returns": {
-      "y1": -4.43738,
-      "y3": 12.2787,
-      "y5": 0,
-      "inception": 11.1527
-     }
-    },
-    {
-     "name": "Bandhan Large Cap Growth Direct Plan",
-     "kuveraCode": "D207-GR",
-     "isin": "INF194K01Z44",
-     "schemeCode": 118479,
-     "fundHouse": "BANDHAN Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.08,
-     "aumCr": 2179.9,
-     "volatility": 15.573,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Manish Gunwani",
-      "Prateek Poddar",
-      "Ritika Behera",
-      "Gaurav Satra"
-     ],
-     "returns": {
-      "y1": -3.73798,
-      "y3": 11.8463,
-      "y5": 9.19666,
-      "inception": 12.4278
-     }
-    },
-    {
-     "name": "Bank Of India Large Cap Growth Direct Plan",
-     "kuveraCode": "BABCDG-GR",
-     "isin": "INF761K01FL3",
-     "schemeCode": 148980,
-     "fundHouse": "Bank of India Mutual Fund",
-     "launched": "2021-06-29",
-     "expenseRatio": 1.32,
-     "aumCr": 231,
-     "volatility": 14.5838,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Alok Singh",
-      "Nilesh Jethani"
-     ],
-     "returns": {
-      "y1": -0.11703,
-      "y3": 11.4225,
-      "y5": 8.23873,
-      "inception": 10.6612
+      "inception": 13.57
      }
     },
     {
@@ -657,19 +638,42 @@
      "fundHouse": "Baroda BNP Paribas Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.8,
-     "aumCr": 2641.1,
-     "volatility": 14.8126,
-     "fundRating": null,
+     "aumCr": 2465.1,
+     "volatility": 14.8082,
+     "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
       "Jitendra Sriram",
       "Kushant Arora"
      ],
      "returns": {
-      "y1": -3.41777,
-      "y3": 10.4671,
-      "y5": 9.16459,
-      "inception": 14.1234
+      "y1": 4.17726,
+      "y3": 13.5021,
+      "y5": 10.7087,
+      "inception": 14.752
+     }
+    },
+    {
+     "name": "Bank Of India Large Cap Growth Direct Plan",
+     "kuveraCode": "BABCDG-GR",
+     "isin": "INF761K01FL3",
+     "schemeCode": 148980,
+     "fundHouse": "Bank of India Mutual Fund",
+     "launched": "2021-06-29",
+     "expenseRatio": 1.3,
+     "aumCr": 226.1,
+     "volatility": 14.5897,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Alok Singh",
+      "Nilesh Jethani"
+     ],
+     "returns": {
+      "y1": 5.12083,
+      "y3": 13.3955,
+      "y5": 9.66227,
+      "inception": 11.8924
      }
     },
     {
@@ -679,19 +683,19 @@
      "schemeCode": 119250,
      "fundHouse": "DSP Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.23,
-     "aumCr": 7100.5,
-     "volatility": 16.4961,
+     "expenseRatio": 1.21,
+     "aumCr": 6642.3,
+     "volatility": 16.4995,
      "fundRating": 3,
      "riskLevel": "Very High Risk",
      "managers": [
       "Anish Tawakley"
      ],
      "returns": {
-      "y1": -8.30332,
-      "y3": 10.0831,
-      "y5": 8.26739,
-      "inception": 11.0505
+      "y1": 0.27089,
+      "y3": 13.1512,
+      "y5": 10.2176,
+      "inception": 11.7911
      }
     },
     {
@@ -702,8 +706,8 @@
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.88,
-     "aumCr": 54133.6,
-     "volatility": 16.5787,
+     "aumCr": 51296,
+     "volatility": 16.5708,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -713,10 +717,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": -7.51269,
-      "y3": 9.95255,
-      "y5": 11.4341,
-      "inception": 14.5878
+      "y1": -0.28812,
+      "y3": 13.0105,
+      "y5": 12.8205,
+      "inception": 15.1859
      }
     },
     {
@@ -727,8 +731,8 @@
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.88,
-     "aumCr": 54133.6,
-     "volatility": 16.5755,
+     "aumCr": 51296,
+     "volatility": 16.5676,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -738,10 +742,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": -7.51269,
-      "y3": 9.95255,
-      "y5": 11.4341,
-      "inception": 14.5878
+      "y1": -0.28812,
+      "y3": 13.0105,
+      "y5": 12.8205,
+      "inception": 15.1859
      }
     }
    ]
@@ -750,7 +754,7 @@
    "display": "Large & Mid Cap",
    "group": "Equity",
    "sub": "Large & Mid Cap fund",
-   "universe": 36,
+   "universe": 39,
    "funds": [
     {
      "name": "Invesco India Large & Mid Cap Growth Direct Plan",
@@ -760,8 +764,8 @@
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.79,
-     "aumCr": 12387.4,
-     "volatility": 15.8222,
+     "aumCr": 12177.8,
+     "volatility": 15.8343,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -769,10 +773,10 @@
       "Deepak Gupta"
      ],
      "returns": {
-      "y1": 3.47216,
-      "y3": 21.3776,
-      "y5": 15.6433,
-      "inception": 17.4128
+      "y1": 11.2204,
+      "y3": 22.8223,
+      "y5": 17.1116,
+      "inception": 17.9636
      }
     },
     {
@@ -782,9 +786,9 @@
      "schemeCode": 147704,
      "fundHouse": "MOTILAL OSWAL Mutual Fund",
      "launched": "2019-10-17",
-     "expenseRatio": 0.92,
-     "aumCr": 20159.1,
-     "volatility": 19.3955,
+     "expenseRatio": 0.91,
+     "aumCr": 19832.3,
+     "volatility": 19.4015,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -795,10 +799,10 @@
       "Rakesh Shetty"
      ],
      "returns": {
-      "y1": 4.25916,
-      "y3": 20.9581,
-      "y5": 18.1198,
-      "inception": 21.8184
+      "y1": 8.31967,
+      "y3": 21.0937,
+      "y5": 17.7614,
+      "inception": 21.9853
      }
     },
     {
@@ -808,9 +812,9 @@
      "schemeCode": 146772,
      "fundHouse": "HSBC Mutual Fund",
      "launched": "2019-03-28",
-     "expenseRatio": 1.44,
-     "aumCr": 5931.2,
-     "volatility": 18.3774,
+     "expenseRatio": 1.39,
+     "aumCr": 5783.6,
+     "volatility": 18.3636,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -818,9 +822,9 @@
       "Mayank Chaturvedi"
      ],
      "returns": {
-      "y1": 5.37462,
-      "y3": 16.7637,
-      "y5": 13.1623,
+      "y1": 12.0969,
+      "y3": 18.3344,
+      "y5": 13.9532,
       "inception": 0
      }
     },
@@ -831,9 +835,9 @@
      "schemeCode": 118419,
      "fundHouse": "BANDHAN Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.23,
-     "aumCr": 21020.4,
-     "volatility": 15.7913,
+     "expenseRatio": 1.17,
+     "aumCr": 20650.2,
+     "volatility": 15.7782,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -843,66 +847,10 @@
       "Rahul Agarwal"
      ],
      "returns": {
-      "y1": 0.23126,
-      "y3": 16.6471,
-      "y5": 15.1762,
-      "inception": 15.1508
-     }
-    },
-    {
-     "name": "Quant Large & Mid Cap Bonus Growth Direct Plan",
-     "kuveraCode": "QUHYDB-GR",
-     "isin": "INF966L01655",
-     "schemeCode": 120824,
-     "fundHouse": "QUANT Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.25,
-     "aumCr": 3487.4,
-     "volatility": 16.6316,
-     "fundRating": 3,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sanjeev Sharma",
-      "Ankit A. Pande",
-      "Sandeep Tandon",
-      "Varun Pattani",
-      "Sameer Kate",
-      "Ayusha Kumbhat",
-      "Yug Tibrewal"
-     ],
-     "returns": {
-      "y1": -4.13706,
-      "y3": 14.7969,
-      "y5": 14.8625,
-      "inception": 16.2665
-     }
-    },
-    {
-     "name": "Quant Large & Mid Cap Growth Direct Plan",
-     "kuveraCode": "QUHYDG-GR",
-     "isin": "INF966L01648",
-     "schemeCode": 120826,
-     "fundHouse": "QUANT Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.25,
-     "aumCr": 3487.4,
-     "volatility": 16.647,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sanjeev Sharma",
-      "Ankit A. Pande",
-      "Sandeep Tandon",
-      "Varun Pattani",
-      "Sameer Kate",
-      "Ayusha Kumbhat",
-      "Yug Tibrewal"
-     ],
-     "returns": {
-      "y1": 6.25875,
-      "y3": 14.3011,
-      "y5": 14.2073,
-      "inception": 17.7018
+      "y1": 3.0377,
+      "y3": 17.8053,
+      "y5": 15.6413,
+      "inception": 15.4675
      }
     },
     {
@@ -912,9 +860,9 @@
      "schemeCode": 145110,
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2018-10-22",
-     "expenseRatio": 0.86,
-     "aumCr": 17319.5,
-     "volatility": 14.5915,
+     "expenseRatio": 0.83,
+     "aumCr": 16438.3,
+     "volatility": 14.5831,
      "fundRating": 3,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -923,10 +871,60 @@
       "Krishnaa N"
      ],
      "returns": {
-      "y1": 2.23079,
-      "y3": 13.6307,
-      "y5": 10.3942,
-      "inception": 17.9081
+      "y1": 6.63391,
+      "y3": 15.7141,
+      "y5": 11.7827,
+      "inception": 18.4646
+     }
+    },
+    {
+     "name": "UTI Large & Mid Cap Growth Direct Plan",
+     "kuveraCode": "UTMGD2-GR",
+     "isin": "INF789F01UG3",
+     "schemeCode": 120665,
+     "fundHouse": "UTI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.13,
+     "aumCr": 6219.8,
+     "volatility": 15.3954,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "V Srivatsa"
+     ],
+     "returns": {
+      "y1": 2.80514,
+      "y3": 15.5873,
+      "y5": 13.0406,
+      "inception": 14.3531
+     }
+    },
+    {
+     "name": "Quant Large & Mid Cap Growth Direct Plan",
+     "kuveraCode": "QUHYDG-GR",
+     "isin": "INF966L01648",
+     "schemeCode": 120826,
+     "fundHouse": "QUANT Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.23,
+     "aumCr": 3384.4,
+     "volatility": 16.6512,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sanjeev Sharma",
+      "Ankit A. Pande",
+      "Sandeep Tandon",
+      "Varun Pattani",
+      "Sameer Kate",
+      "Ayusha Kumbhat",
+      "Yug Tibrewal"
+     ],
+     "returns": {
+      "y1": 12.6128,
+      "y3": 15.5601,
+      "y5": 14.9274,
+      "inception": 18.2173
      }
     },
     {
@@ -936,9 +934,9 @@
      "schemeCode": 118678,
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.51,
-     "aumCr": 7903.4,
-     "volatility": 17.1385,
+     "expenseRatio": 1.5,
+     "aumCr": 7410.6,
+     "volatility": 17.122,
      "fundRating": 3,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -947,10 +945,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": -4.23265,
-      "y3": 13.5485,
-      "y5": 11.2877,
-      "inception": 13.3793
+      "y1": -0.09127,
+      "y3": 14.9664,
+      "y5": 11.9811,
+      "inception": 13.6589
      }
     },
     {
@@ -960,9 +958,9 @@
      "schemeCode": 118675,
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.51,
-     "aumCr": 7903.4,
-     "volatility": 17.1389,
+     "expenseRatio": 1.5,
+     "aumCr": 7410.6,
+     "volatility": 17.1223,
      "fundRating": 3,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -971,33 +969,33 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": -4.23261,
-      "y3": 13.5483,
-      "y5": 11.2872,
-      "inception": 13.4402
+      "y1": -0.09121,
+      "y3": 14.9663,
+      "y5": 11.9806,
+      "inception": 13.7196
      }
     },
     {
-     "name": "Sundaram Large & Mid Cap Growth Direct Plan",
-     "kuveraCode": "SUEMGPD-GR",
-     "isin": "INF903J01PR9",
-     "schemeCode": 119566,
-     "fundHouse": "SUNDARAM Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.42,
-     "aumCr": 7543.7,
-     "volatility": 15.4983,
-     "fundRating": 4,
+     "name": "Baroda BNP Paribas Large & Mid Cap Growth Direct Plan",
+     "kuveraCode": "BPLMD2-GR",
+     "isin": "INF955L01JU2",
+     "schemeCode": 148474,
+     "fundHouse": "Baroda BNP Paribas Mutual Fund",
+     "launched": "2020-09-04",
+     "expenseRatio": 0.83,
+     "aumCr": 1762.3,
+     "volatility": 14.8843,
+     "fundRating": 3,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Madanagopal Ramu",
-      "Shalav Saket"
+      "Jitendra Sriram",
+      "Kirtan Mehta"
      ],
      "returns": {
-      "y1": 3.10145,
-      "y3": 13.4275,
-      "y5": 10.8296,
-      "inception": 14.6188
+      "y1": 3.77466,
+      "y3": 14.867,
+      "y5": 11.6769,
+      "inception": 19.7791
      }
     }
    ]
@@ -1006,30 +1004,8 @@
    "display": "Flexi Cap",
    "group": "Equity",
    "sub": "Flexi Cap Fund",
-   "universe": 46,
+   "universe": 47,
    "funds": [
-    {
-     "name": "Bank Of India Flexi Cap Growth Direct Plan",
-     "kuveraCode": "BAMPDG-GR",
-     "isin": "INF761K01FF5",
-     "schemeCode": 148404,
-     "fundHouse": "Bank of India Mutual Fund",
-     "launched": "2020-06-29",
-     "expenseRatio": 0.86,
-     "aumCr": 2952.9,
-     "volatility": 16.5469,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Alok Singh"
-     ],
-     "returns": {
-      "y1": 8.23529,
-      "y3": 18.6587,
-      "y5": 15.5016,
-      "inception": 25.3954
-     }
-    },
     {
      "name": "ITI Flexi Cap Growth Direct Plan",
      "kuveraCode": "ITFCG1-GR",
@@ -1037,9 +1013,9 @@
      "schemeCode": 151379,
      "fundHouse": "ITI Mutual Fund",
      "launched": "2023-02-22",
-     "expenseRatio": 0.92,
-     "aumCr": 1588.1,
-     "volatility": 15.4114,
+     "expenseRatio": 0.91,
+     "aumCr": 1588.2,
+     "volatility": 15.4344,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1047,59 +1023,32 @@
       "Nilay Dalal"
      ],
      "returns": {
-      "y1": 9.8122,
-      "y3": 18.491,
+      "y1": 15.6272,
+      "y3": 19.8363,
       "y5": 0,
-      "inception": 22.3127
+      "inception": 23.6488
      }
     },
     {
-     "name": "Motilal Oswal Flexi Cap Growth Direct Plan",
-     "kuveraCode": "CPGD-GR",
-     "isin": "INF247L01502",
-     "schemeCode": 129046,
-     "fundHouse": "MOTILAL OSWAL Mutual Fund",
-     "launched": "2014-04-28",
-     "expenseRatio": 1.32,
-     "aumCr": 14159.9,
-     "volatility": 16.8694,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Varun Sharma",
-      "Swapnil Mayekar",
-      "Ajay Khandelwal",
-      "Ankit Agarwal",
-      "Rakesh Shetty"
-     ],
-     "returns": {
-      "y1": -0.00564,
-      "y3": 17.9264,
-      "y5": 12.1712,
-      "inception": 16.8116
-     }
-    },
-    {
-     "name": "360 One Flexicap Growth Direct Plan",
-     "kuveraCode": "IIIFCDG-GR",
-     "isin": "INF579M01AS1",
-     "schemeCode": 151796,
-     "fundHouse": "360 ONE Mutual Fund",
-     "launched": "2023-06-30",
-     "expenseRatio": 0.6,
-     "aumCr": 2249.8,
-     "volatility": 14.8764,
+     "name": "Bank Of India Flexi Cap Growth Direct Plan",
+     "kuveraCode": "BAMPDG-GR",
+     "isin": "INF761K01FF5",
+     "schemeCode": 148404,
+     "fundHouse": "Bank of India Mutual Fund",
+     "launched": "2020-06-29",
+     "expenseRatio": 0.85,
+     "aumCr": 3098,
+     "volatility": 16.562,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Mayur Patel",
-      "Viral Mehta"
+      "Alok Singh"
      ],
      "returns": {
-      "y1": 7.04668,
-      "y3": 17.0729,
-      "y5": 0,
-      "inception": 17.268
+      "y1": 10.1419,
+      "y3": 18.8547,
+      "y5": 15.6835,
+      "inception": 25.6171
      }
     },
     {
@@ -1110,8 +1059,8 @@
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2022-02-14",
      "expenseRatio": 0.78,
-     "aumCr": 5708.8,
-     "volatility": 14.4035,
+     "aumCr": 5436.6,
+     "volatility": 14.4405,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1120,10 +1069,59 @@
       "Fatema Pacha"
      ],
      "returns": {
-      "y1": -2.25933,
-      "y3": 16.2714,
+      "y1": 6.54762,
+      "y3": 18.1006,
       "y5": 0,
-      "inception": 15.9538
+      "inception": 17.5282
+     }
+    },
+    {
+     "name": "360 One Flexicap Growth Direct Plan",
+     "kuveraCode": "IIIFCDG-GR",
+     "isin": "INF579M01AS1",
+     "schemeCode": 151796,
+     "fundHouse": "360 ONE Mutual Fund",
+     "launched": "2023-06-30",
+     "expenseRatio": 0.92,
+     "aumCr": 2245.8,
+     "volatility": 14.924,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Mayur Patel",
+      "Viral Mehta"
+     ],
+     "returns": {
+      "y1": 9.43859,
+      "y3": 18.0719,
+      "y5": 0,
+      "inception": 17.8935
+     }
+    },
+    {
+     "name": "Motilal Oswal Flexi Cap Growth Direct Plan",
+     "kuveraCode": "CPGD-GR",
+     "isin": "INF247L01502",
+     "schemeCode": 129046,
+     "fundHouse": "MOTILAL OSWAL Mutual Fund",
+     "launched": "2014-04-28",
+     "expenseRatio": 1.22,
+     "aumCr": 13446.1,
+     "volatility": 16.886,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Varun Sharma",
+      "Swapnil Mayekar",
+      "Ajay Khandelwal",
+      "Ankit Agarwal",
+      "Rakesh Shetty"
+     ],
+     "returns": {
+      "y1": 4.92008,
+      "y3": 17.7278,
+      "y5": 13.2353,
+      "inception": 17.028
      }
     },
     {
@@ -1133,9 +1131,9 @@
      "schemeCode": 151895,
      "fundHouse": "Bajaj Finserv Asset Management",
      "launched": "2023-08-14",
-     "expenseRatio": 0.99,
-     "aumCr": 8655.3,
-     "volatility": 13.1443,
+     "expenseRatio": 0.98,
+     "aumCr": 8527.4,
+     "volatility": 13.1712,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1144,56 +1142,10 @@
       "Sorbh Gupta"
      ],
      "returns": {
-      "y1": 2.05529,
-      "y3": 15.5075,
+      "y1": 7.68389,
+      "y3": 17.6324,
       "y5": 0,
-      "inception": 15.0055
-     }
-    },
-    {
-     "name": "HSBC Flexi Cap Growth Direct Plan",
-     "kuveraCode": "HEOIG-GR",
-     "isin": "INF336L01DH5",
-     "schemeCode": 120046,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.31,
-     "aumCr": 5999.6,
-     "volatility": 16.934,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Abhishek Gupta",
-      "Mayank Chaturvedi"
-     ],
-     "returns": {
-      "y1": 3.07442,
-      "y3": 15.2157,
-      "y5": 11.9516,
-      "inception": 14.7658
-     }
-    },
-    {
-     "name": "ICICI Prudential Flexi Cap Growth Direct Plan",
-     "kuveraCode": "IC9645-GR",
-     "isin": "INF109KC1R14",
-     "schemeCode": 148990,
-     "fundHouse": "ICICI Prudential Mutual Fund",
-     "launched": "2021-07-19",
-     "expenseRatio": 0.87,
-     "aumCr": 25894.5,
-     "volatility": 13.5364,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Rajat Chandak",
-      "Sharmila D'Silva"
-     ],
-     "returns": {
-      "y1": 0.77632,
-      "y3": 14.9624,
-      "y5": 13.7007,
-      "inception": 15.0183
+      "inception": 17.2271
      }
     },
     {
@@ -1204,48 +1156,88 @@
      "fundHouse": "HDFC Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.77,
-     "aumCr": 110736.4,
-     "volatility": 17.0675,
-     "fundRating": 4,
+     "aumCr": 108546.9,
+     "volatility": 17.0528,
+     "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
       "Amit Ganatra",
       "Dhruv Muchhal"
      ],
      "returns": {
-      "y1": -3.5187,
-      "y3": 14.6979,
-      "y5": 15.2014,
-      "inception": 15.4747
+      "y1": 4.47692,
+      "y3": 17.5231,
+      "y5": 16.4073,
+      "inception": 16.0917
      }
     },
     {
-     "name": "Quant Flexi Cap Growth Direct Plan",
-     "kuveraCode": "QUPEDG-GR",
-     "isin": "INF966L01911",
-     "schemeCode": 120843,
-     "fundHouse": "QUANT Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.05,
-     "aumCr": 7363.9,
-     "volatility": 18.0936,
+     "name": "ICICI Prudential Flexi Cap Growth Direct Plan",
+     "kuveraCode": "IC9645-GR",
+     "isin": "INF109KC1R14",
+     "schemeCode": 148990,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2021-07-19",
+     "expenseRatio": 0.88,
+     "aumCr": 25140.8,
+     "volatility": 13.5597,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Jignesh Shah",
-      "Sanjeev Sharma",
-      "Ankit A. Pande",
-      "Sandeep Tandon",
-      "Varun Pattani",
-      "Sameer Kate",
-      "Ayusha Kumbhat",
-      "Yug Tibrewal"
+      "Rajat Chandak",
+      "Sharmila D'Silva"
      ],
      "returns": {
-      "y1": 6.16343,
-      "y3": 14.3525,
-      "y5": 12.6258,
-      "inception": 18.0689
+      "y1": 7.18098,
+      "y3": 16.6692,
+      "y5": 14.7765,
+      "inception": 16.1011
+     }
+    },
+    {
+     "name": "Aditya Birla Sun Life Flexi Cap Growth Direct Plan",
+     "kuveraCode": "BS51Z-GR",
+     "isin": "INF209K01XX1",
+     "schemeCode": 120564,
+     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.89,
+     "aumCr": 27982.4,
+     "volatility": 16.0028,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Harish Krishnan",
+      "Dhaval Joshi"
+     ],
+     "returns": {
+      "y1": 8.68661,
+      "y3": 16.5477,
+      "y5": 11.5744,
+      "inception": 16.2813
+     }
+    },
+    {
+     "name": "HSBC Flexi Cap Growth Direct Plan",
+     "kuveraCode": "HEOIG-GR",
+     "isin": "INF336L01DH5",
+     "schemeCode": 120046,
+     "fundHouse": "HSBC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.31,
+     "aumCr": 5748.7,
+     "volatility": 16.937,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Abhishek Gupta",
+      "Mayank Chaturvedi"
+     ],
+     "returns": {
+      "y1": 7.19707,
+      "y3": 16.5445,
+      "y5": 12.679,
+      "inception": 15.0472
      }
     }
    ]
@@ -1254,7 +1246,7 @@
    "display": "Multi Cap",
    "group": "Equity",
    "sub": "Multi Cap Fund",
-   "universe": 33,
+   "universe": 34,
    "funds": [
     {
      "name": "Axis Multicap Growth Direct Plan",
@@ -1263,9 +1255,9 @@
      "schemeCode": 149383,
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2021-12-17",
-     "expenseRatio": 1.04,
-     "aumCr": 11984.6,
-     "volatility": 13.9755,
+     "expenseRatio": 1.03,
+     "aumCr": 11972.2,
+     "volatility": 14.0079,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1274,10 +1266,10 @@
       "Nitin Arora"
      ],
      "returns": {
-      "y1": 6.70185,
-      "y3": 18.472,
+      "y1": 11.9622,
+      "y3": 19.6763,
       "y5": 0,
-      "inception": 15.7622
+      "inception": 16.7474
      }
     },
     {
@@ -1287,9 +1279,9 @@
      "schemeCode": 152071,
      "fundHouse": "WhiteOak Capital Mutual Fund",
      "launched": "2023-09-22",
-     "expenseRatio": 0.92,
-     "aumCr": 4384.7,
-     "volatility": 14.5163,
+     "expenseRatio": 0.89,
+     "aumCr": 4307.7,
+     "volatility": 14.4919,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1300,34 +1292,10 @@
       "Ashish Agrawal"
      ],
      "returns": {
-      "y1": 3.42152,
-      "y3": 17.6584,
+      "y1": 6.17753,
+      "y3": 18.5662,
       "y5": 0,
-      "inception": 17.3006
-     }
-    },
-    {
-     "name": "HSBC Multi Cap Growth Direct Plan",
-     "kuveraCode": "HSHMCDG-GR",
-     "isin": "INF336L01QN5",
-     "schemeCode": 151290,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2023-01-30",
-     "expenseRatio": 0.82,
-     "aumCr": 6502.5,
-     "volatility": 15.1562,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Mahesh Chhabria",
-      "Venugopal Manghat",
-      "Mayank Chaturvedi"
-     ],
-     "returns": {
-      "y1": 5.60444,
-      "y3": 17.3456,
-      "y5": 0,
-      "inception": 21.4848
+      "inception": 18.5347
      }
     },
     {
@@ -1337,9 +1305,9 @@
      "schemeCode": 150659,
      "fundHouse": "LIC Mutual Fund",
      "launched": "2022-10-31",
-     "expenseRatio": 0.82,
-     "aumCr": 2253.9,
-     "volatility": 14.2457,
+     "expenseRatio": 0.78,
+     "aumCr": 2187.2,
+     "volatility": 14.2498,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1348,32 +1316,10 @@
       "Nikhil Kapoor"
      ],
      "returns": {
-      "y1": 4.91304,
-      "y3": 17.1121,
+      "y1": 8.51412,
+      "y3": 18.0873,
       "y5": 0,
-      "inception": 17.5808
-     }
-    },
-    {
-     "name": "Bank Of India Multicap Growth Direct Plan",
-     "kuveraCode": "BAMLDG-GR",
-     "isin": "INF761K01FR0",
-     "schemeCode": 151443,
-     "fundHouse": "Bank of India Mutual Fund",
-     "launched": "2023-03-03",
-     "expenseRatio": 1.23,
-     "aumCr": 1335,
-     "volatility": 15.1282,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Nitin Gosar"
-     ],
-     "returns": {
-      "y1": 8.07588,
-      "y3": 16.7814,
-      "y5": 0,
-      "inception": 21.1121
+      "inception": 18.5092
      }
     },
     {
@@ -1383,20 +1329,42 @@
      "schemeCode": 141226,
      "fundHouse": "MAHINDRA MUTUAL FUND",
      "launched": "2017-05-11",
-     "expenseRatio": 0.95,
-     "aumCr": 7662.3,
-     "volatility": 17.0282,
-     "fundRating": 5,
+     "expenseRatio": 0.93,
+     "aumCr": 7457.3,
+     "volatility": 17.0273,
+     "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
       "Fatema Pacha",
       "Vishal Jajoo"
      ],
      "returns": {
-      "y1": 8.20869,
-      "y3": 16.4396,
-      "y5": 14.166,
-      "inception": 17.146
+      "y1": 11.6561,
+      "y3": 17.9329,
+      "y5": 14.4227,
+      "inception": 17.621
+     }
+    },
+    {
+     "name": "Bank Of India Multicap Growth Direct Plan",
+     "kuveraCode": "BAMLDG-GR",
+     "isin": "INF761K01FR0",
+     "schemeCode": 151443,
+     "fundHouse": "Bank of India Mutual Fund",
+     "launched": "2023-03-03",
+     "expenseRatio": 1.19,
+     "aumCr": 1343.6,
+     "volatility": 15.14,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Nitin Gosar"
+     ],
+     "returns": {
+      "y1": 12.1679,
+      "y3": 17.9028,
+      "y5": 0,
+      "inception": 22.4581
      }
     },
     {
@@ -1407,8 +1375,8 @@
      "fundHouse": "ITI Mutual Fund",
      "launched": "2019-05-15",
      "expenseRatio": 0.87,
-     "aumCr": 1542.8,
-     "volatility": 17.8049,
+     "aumCr": 1499.9,
+     "volatility": 17.7888,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1416,10 +1384,34 @@
       "Alok Ranjan"
      ],
      "returns": {
-      "y1": 9.88638,
-      "y3": 16.4214,
-      "y5": 13.3099,
-      "inception": 15.6305
+      "y1": 12.9606,
+      "y3": 17.1989,
+      "y5": 13.7384,
+      "inception": 16.0308
+     }
+    },
+    {
+     "name": "HSBC Multi Cap Growth Direct Plan",
+     "kuveraCode": "HSHMCDG-GR",
+     "isin": "INF336L01QN5",
+     "schemeCode": 151290,
+     "fundHouse": "HSBC Mutual Fund",
+     "launched": "2023-01-30",
+     "expenseRatio": 0.81,
+     "aumCr": 6380.1,
+     "volatility": 15.1781,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Mahesh Chhabria",
+      "Venugopal Manghat",
+      "Mayank Chaturvedi"
+     ],
+     "returns": {
+      "y1": 6.89381,
+      "y3": 17.1864,
+      "y5": 0,
+      "inception": 21.8427
      }
     },
     {
@@ -1429,9 +1421,9 @@
      "schemeCode": 149185,
      "fundHouse": "Kotak Mutual Fund",
      "launched": "2021-09-29",
-     "expenseRatio": 0.72,
-     "aumCr": 30529.1,
-     "volatility": 15.5313,
+     "expenseRatio": 0.7,
+     "aumCr": 30335.2,
+     "volatility": 15.5373,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1439,10 +1431,36 @@
       "Devender Singhal"
      ],
      "returns": {
-      "y1": -0.1294,
-      "y3": 15.9672,
-      "y5": 15.7831,
-      "inception": 15.7275
+      "y1": 3.27791,
+      "y3": 17.1261,
+      "y5": 16.1207,
+      "inception": 16.4072
+     }
+    },
+    {
+     "name": "Edelweiss Multi Cap Growth Direct Plan",
+     "kuveraCode": "EDMUD1-GR",
+     "isin": "INF754K01SD8",
+     "schemeCode": 152094,
+     "fundHouse": "EDELWEISS Mutual Fund",
+     "launched": "2023-10-25",
+     "expenseRatio": 0.71,
+     "aumCr": 3347.6,
+     "volatility": 15.2474,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sumanta Khan",
+      "Amit Vora",
+      "Trideep Bhattacharya",
+      "Raj Koradia",
+      "Nikhil Gada"
+     ],
+     "returns": {
+      "y1": 5.69403,
+      "y3": 16.5142,
+      "y5": 0,
+      "inception": 18.1918
      }
     },
     {
@@ -1452,9 +1470,9 @@
      "schemeCode": 150858,
      "fundHouse": "Union Mutual Fund",
      "launched": "2022-12-19",
-     "expenseRatio": 1.44,
-     "aumCr": 1561.6,
-     "volatility": 14.0027,
+     "expenseRatio": 1.41,
+     "aumCr": 1515.8,
+     "volatility": 14.0205,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1462,33 +1480,10 @@
       "Sanjay Bembalkar"
      ],
      "returns": {
-      "y1": 6.18619,
-      "y3": 14.2671,
+      "y1": 10.3981,
+      "y3": 15.5277,
       "y5": 0,
-      "inception": 16.1531
-     }
-    },
-    {
-     "name": "ICICI Prudential Multi Cap Growth Direct Plan",
-     "kuveraCode": "8030-GR",
-     "isin": "INF109K014O9",
-     "schemeCode": 120599,
-     "fundHouse": "ICICI Prudential Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.03,
-     "aumCr": 19537.6,
-     "volatility": 15.4035,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Lalit Kumar",
-      "Sharmila D'Silva"
-     ],
-     "returns": {
-      "y1": 1.80045,
-      "y3": 13.9892,
-      "y5": 13.0829,
-      "inception": 15.5796
+      "inception": 17.2613
      }
     }
    ]
@@ -1507,8 +1502,8 @@
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2020-09-29",
      "expenseRatio": 0.7,
-     "aumCr": 6453.5,
-     "volatility": 15.1949,
+     "aumCr": 6228.5,
+     "volatility": 15.2239,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1516,33 +1511,10 @@
       "Hiten Jain"
      ],
      "returns": {
-      "y1": 2.27498,
-      "y3": 19.9808,
-      "y5": 13.9587,
-      "inception": 20.6665
-     }
-    },
-    {
-     "name": "ITI Focused Growth Direct Plan",
-     "kuveraCode": "ITFEG1-GR",
-     "isin": "INF00XX01CS8",
-     "schemeCode": 151777,
-     "fundHouse": "ITI Mutual Fund",
-     "launched": "2023-06-21",
-     "expenseRatio": 0.88,
-     "aumCr": 628.5,
-     "volatility": 15.6358,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Dhimant Shah",
-      "Alok Ranjan"
-     ],
-     "returns": {
-      "y1": 2.83427,
-      "y3": 16.3586,
-      "y5": 0,
-      "inception": 16.6462
+      "y1": 14.6555,
+      "y3": 22.6003,
+      "y5": 14.9982,
+      "inception": 22.2368
      }
     },
     {
@@ -1552,9 +1524,9 @@
      "schemeCode": 120722,
      "fundHouse": "ICICI Prudential Mutual Fund",
      "launched": "2013-01-10",
-     "expenseRatio": 1.17,
-     "aumCr": 17948.7,
-     "volatility": 15.0534,
+     "expenseRatio": 1.14,
+     "aumCr": 17167.6,
+     "volatility": 15.0815,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1562,10 +1534,10 @@
       "Sharmila D'Silva"
      ],
      "returns": {
-      "y1": -2.91822,
-      "y3": 16.1118,
-      "y5": 13.7343,
-      "inception": 14.9732
+      "y1": 3.51823,
+      "y3": 18.6784,
+      "y5": 14.8658,
+      "inception": 15.5501
      }
     },
     {
@@ -1575,20 +1547,64 @@
      "schemeCode": 118950,
      "fundHouse": "HDFC Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.8,
-     "aumCr": 28200.6,
-     "volatility": 16.6508,
-     "fundRating": 4,
+     "expenseRatio": 0.82,
+     "aumCr": 26552.9,
+     "volatility": 16.6434,
+     "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
       "Amit Ganatra",
       "Dhruv Muchhal"
      ],
      "returns": {
-      "y1": -4.2122,
-      "y3": 14.6901,
-      "y5": 16.1073,
-      "inception": 14.374
+      "y1": 3.82253,
+      "y3": 17.2297,
+      "y5": 17.0231,
+      "inception": 14.9867
+     }
+    },
+    {
+     "name": "SBI Focused Growth Direct Plan",
+     "kuveraCode": "SBD81G-GR",
+     "isin": "INF200K01RJ1",
+     "schemeCode": 119727,
+     "fundHouse": "SBI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.84,
+     "aumCr": 50180.3,
+     "volatility": 13.58,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "R. Srinivasan"
+     ],
+     "returns": {
+      "y1": 12.2935,
+      "y3": 16.802,
+      "y5": 10.8308,
+      "inception": 15.7289
+     }
+    },
+    {
+     "name": "Kotak Focused Growth Direct Plan",
+     "kuveraCode": "KO485D-GR",
+     "isin": "INF174KA1EN7",
+     "schemeCode": 147473,
+     "fundHouse": "Kotak Mutual Fund",
+     "launched": "2019-07-10",
+     "expenseRatio": 0.75,
+     "aumCr": 4273.2,
+     "volatility": 16.7369,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Shibani Kurian"
+     ],
+     "returns": {
+      "y1": 8.31661,
+      "y3": 16.7102,
+      "y5": 11.9851,
+      "inception": 16.837
      }
     },
     {
@@ -1598,9 +1614,9 @@
      "schemeCode": 118421,
      "fundHouse": "BANDHAN Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.01,
-     "aumCr": 2093.6,
-     "volatility": 16.249,
+     "expenseRatio": 0.98,
+     "aumCr": 2086.8,
+     "volatility": 16.2568,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1611,54 +1627,33 @@
       "Rahul Agarwal"
      ],
      "returns": {
-      "y1": 0.98889,
-      "y3": 14.6695,
-      "y5": 11.2267,
-      "inception": 12.7333
+      "y1": 3.53965,
+      "y3": 16.4117,
+      "y5": 11.5637,
+      "inception": 13.0295
      }
     },
     {
-     "name": "SBI Focused Growth Direct Plan",
-     "kuveraCode": "SBD81G-GR",
-     "isin": "INF200K01RJ1",
-     "schemeCode": 119727,
-     "fundHouse": "SBI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.83,
-     "aumCr": 51247.7,
-     "volatility": 13.5676,
+     "name": "ITI Focused Growth Direct Plan",
+     "kuveraCode": "ITFEG1-GR",
+     "isin": "INF00XX01CS8",
+     "schemeCode": 151777,
+     "fundHouse": "ITI Mutual Fund",
+     "launched": "2023-06-21",
+     "expenseRatio": 0.91,
+     "aumCr": 607.3,
+     "volatility": 15.6018,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
-      "R. Srinivasan"
+      "Dhimant Shah",
+      "Alok Ranjan"
      ],
      "returns": {
-      "y1": 8.12113,
-      "y3": 14.5648,
-      "y5": 10.5675,
-      "inception": 15.3039
-     }
-    },
-    {
-     "name": "Kotak Focused Growth Direct Plan",
-     "kuveraCode": "KO485D-GR",
-     "isin": "INF174KA1EN7",
-     "schemeCode": 147473,
-     "fundHouse": "Kotak Mutual Fund",
-     "launched": "2019-07-10",
-     "expenseRatio": 0.73,
-     "aumCr": 4548.8,
-     "volatility": 16.723,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Shibani Kurian"
-     ],
-     "returns": {
-      "y1": -0.12789,
-      "y3": 14.0454,
-      "y5": 10.571,
-      "inception": 15.7613
+      "y1": 4.56465,
+      "y3": 16.161,
+      "y5": 0,
+      "inception": 16.8781
      }
     },
     {
@@ -1668,9 +1663,9 @@
      "schemeCode": 148411,
      "fundHouse": "HSBC Mutual Fund",
      "launched": "2020-07-29",
-     "expenseRatio": 1.04,
-     "aumCr": 1843,
-     "volatility": 15.6681,
+     "expenseRatio": 1.08,
+     "aumCr": 1750.5,
+     "volatility": 15.6933,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -1678,23 +1673,1003 @@
       "Mayank Chaturvedi"
      ],
      "returns": {
-      "y1": 4.68392,
-      "y3": 13.9278,
-      "y5": 11.1627,
-      "inception": 18.485
+      "y1": 9.21988,
+      "y3": 15.2185,
+      "y5": 11.6592,
+      "inception": 19.0122
      }
     },
     {
-     "name": "Quant Focused Growth Direct Plan",
-     "kuveraCode": "QULSDG-GR",
-     "isin": "INF966L01853",
-     "schemeCode": 120834,
+     "name": "Aditya Birla Sun Life Focused Growth Direct Plan",
+     "kuveraCode": "BS292GZ-GR",
+     "isin": "INF209K01WE3",
+     "schemeCode": 119564,
+     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.01,
+     "aumCr": 7512.2,
+     "volatility": 15.5621,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Kunal Sangoi"
+     ],
+     "returns": {
+      "y1": 5.92907,
+      "y3": 15.2136,
+      "y5": 10.6957,
+      "inception": 14.6326
+     }
+    },
+    {
+     "name": "Canara Robeco Focused Growth Direct Plan",
+     "kuveraCode": "CAFEDG-GR",
+     "isin": "INF760K01JQ6",
+     "schemeCode": 148883,
+     "fundHouse": "Canara Robeco Mutual Fund",
+     "launched": "2021-05-17",
+     "expenseRatio": 0.82,
+     "aumCr": 2729.7,
+     "volatility": 13.4159,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Shridatta Bhandwaldar",
+      "Amit Kadam"
+     ],
+     "returns": {
+      "y1": 1.73675,
+      "y3": 14.8597,
+      "y5": 12.1619,
+      "inception": 15.7186
+     }
+    }
+   ]
+  },
+  {
+   "display": "Value",
+   "group": "Equity",
+   "sub": "Value Fund",
+   "universe": 24,
+   "funds": [
+    {
+     "name": "Axis Value Growth Direct Plan",
+     "kuveraCode": "AXVFDG-GR",
+     "isin": "INF846K010C0",
+     "schemeCode": 149166,
+     "fundHouse": "AXIS Mutual Fund",
+     "launched": "2021-09-22",
+     "expenseRatio": 0.94,
+     "aumCr": 1836,
+     "volatility": 14.5155,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Nitin Arora",
+      "Krishnaa N"
+     ],
+     "returns": {
+      "y1": 8.73643,
+      "y3": 19.0393,
+      "y5": 15.5384,
+      "inception": 16.642
+     }
+    },
+    {
+     "name": "Quant Value Growth Direct Plan",
+     "kuveraCode": "QUVFDG-GR",
+     "isin": "INF966L01AN3",
+     "schemeCode": 149335,
+     "fundHouse": "QUANT Mutual Fund",
+     "launched": "2021-12-01",
+     "expenseRatio": 0.91,
+     "aumCr": 1917.3,
+     "volatility": 19.4781,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sanjeev Sharma",
+      "Ankit A. Pande",
+      "Sandeep Tandon",
+      "Varun Pattani",
+      "Sameer Kate",
+      "Ayusha Kumbhat",
+      "Yug Tibrewal"
+     ],
+     "returns": {
+      "y1": 10.2443,
+      "y3": 18.7562,
+      "y5": 0,
+      "inception": 18.6995
+     }
+    },
+    {
+     "name": "DSP Value Growth Direct Plan",
+     "kuveraCode": "DS875-GR",
+     "isin": "INF740KA1PP3",
+     "schemeCode": 148595,
+     "fundHouse": "DSP Mutual Fund",
+     "launched": "2020-12-10",
+     "expenseRatio": 1.55,
+     "aumCr": 2224.5,
+     "volatility": 10.8286,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Abhishek Singh",
+      "Kaivalya Nadkarni"
+     ],
+     "returns": {
+      "y1": 8.31088,
+      "y3": 17.8568,
+      "y5": 13.557,
+      "inception": 17.0376
+     }
+    },
+    {
+     "name": "LIC MF Value Growth Direct Plan",
+     "kuveraCode": "LCLVG1-GR",
+     "isin": "INF397L01KU5",
+     "schemeCode": 152018,
+     "fundHouse": "LIC Mutual Fund",
+     "launched": "2018-08-20",
+     "expenseRatio": 1.86,
+     "aumCr": 335.8,
+     "volatility": 17.0351,
+     "fundRating": 3,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Mahesh Bendre"
+     ],
+     "returns": {
+      "y1": 19.4145,
+      "y3": 17.3968,
+      "y5": 12.607,
+      "inception": 14.8737
+     }
+    },
+    {
+     "name": "HDFC Value Growth Direct Plan",
+     "kuveraCode": "62T-GR",
+     "isin": "INF179K01VC4",
+     "schemeCode": 118935,
+     "fundHouse": "HDFC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.11,
+     "aumCr": 8038.5,
+     "volatility": 15.8037,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Anand Laddha",
+      "Dhruv Muchhal"
+     ],
+     "returns": {
+      "y1": 6.42283,
+      "y3": 16.6649,
+      "y5": 12.9979,
+      "inception": 15.8879
+     }
+    },
+    {
+     "name": "HSBC Value Growth Direct Plan",
+     "kuveraCode": "HSFIVGD-GR",
+     "isin": "INF917K01HD4",
+     "schemeCode": 151113,
+     "fundHouse": "HSBC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.89,
+     "aumCr": 14659.7,
+     "volatility": 17.1709,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Venugopal Manghat",
+      "Mayank Chaturvedi"
+     ],
+     "returns": {
+      "y1": 2.37267,
+      "y3": 15.6418,
+      "y5": 14.7336,
+      "inception": 18.4967
+     }
+    },
+    {
+     "name": "Tata Value Growth Direct Plan",
+     "kuveraCode": "TAEPEGZ-GR",
+     "isin": "INF277K01ND1",
+     "schemeCode": 119231,
+     "fundHouse": "TATA Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.07,
+     "aumCr": 8239.4,
+     "volatility": 16.3306,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sonam Udasi"
+     ],
+     "returns": {
+      "y1": 2.15397,
+      "y3": 13.9248,
+      "y5": 12.9637,
+      "inception": 16.2848
+     }
+    },
+    {
+     "name": "Aditya Birla Sun Life Value Growth Direct Plan",
+     "kuveraCode": "BS296GZ-GR",
+     "isin": "INF209K01WQ7",
+     "schemeCode": 119659,
+     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.2,
+     "aumCr": 6659.2,
+     "volatility": 18.1496,
+     "fundRating": 3,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Kunal Sangoi"
+     ],
+     "returns": {
+      "y1": 7.90956,
+      "y3": 13.5728,
+      "y5": 13.1443,
+      "inception": 16.5712
+     }
+    },
+    {
+     "name": "ICICI Prudential Value Growth Direct Plan",
+     "kuveraCode": "8176-GR",
+     "isin": "INF109K012K1",
+     "schemeCode": 120323,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.09,
+     "aumCr": 57250.1,
+     "volatility": 14.1923,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sankaran Naren",
+      "Dharmesh Kakkad",
+      "Sharmila D'Silva",
+      "Masoomi Jhurmarvala"
+     ],
+     "returns": {
+      "y1": -1.87942,
+      "y3": 13.5145,
+      "y5": 14.0431,
+      "inception": 17.1828
+     }
+    },
+    {
+     "name": "UTI Value Growth Direct Plan",
+     "kuveraCode": "UTOPD2-GR",
+     "isin": "INF789F01VB2",
+     "schemeCode": 120751,
+     "fundHouse": "UTI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.33,
+     "aumCr": 9024.5,
+     "volatility": 15.2737,
+     "fundRating": 3,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Amit Premchandani"
+     ],
+     "returns": {
+      "y1": -1.52182,
+      "y3": 13.1637,
+      "y5": 10.6583,
+      "inception": 13.39
+     }
+    }
+   ]
+  },
+  {
+   "display": "Contra",
+   "group": "Equity",
+   "sub": "Contra Fund",
+   "universe": 6,
+   "funds": [
+    {
+     "name": "Invesco India Contra Growth Direct Plan",
+     "kuveraCode": "RGCFD1-GR",
+     "isin": "INF205K01LE4",
+     "schemeCode": 120348,
+     "fundHouse": "INVESCO Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.78,
+     "aumCr": 19248.2,
+     "volatility": 16.0054,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Deepak Gupta",
+      "Taher Badshah"
+     ],
+     "returns": {
+      "y1": 2.22028,
+      "y3": 15.9021,
+      "y5": 12.585,
+      "inception": 17.5345
+     }
+    },
+    {
+     "name": "Kotak Contra Growth Direct Plan",
+     "kuveraCode": "KO124D-GR",
+     "isin": "INF174K01KZ9",
+     "schemeCode": 119769,
+     "fundHouse": "Kotak Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.8,
+     "aumCr": 5196.3,
+     "volatility": 15.5967,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Shibani Kurian"
+     ],
+     "returns": {
+      "y1": 1.06122,
+      "y3": 15.344,
+      "y5": 13.7037,
+      "inception": 16.0196
+     }
+    },
+    {
+     "name": "SBI Contra Growth Direct Plan",
+     "kuveraCode": "SBD036G-GR",
+     "isin": "INF200K01RA0",
+     "schemeCode": 119835,
+     "fundHouse": "SBI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.88,
+     "aumCr": 45067.5,
+     "volatility": 14.8551,
+     "fundRating": 2,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Dinesh Balachandran"
+     ],
+     "returns": {
+      "y1": -1.50105,
+      "y3": 11.7773,
+      "y5": 13.8881,
+      "inception": 15.2057
+     }
+    },
+    {
+     "name": "Motilal Oswal Contra Growth Direct Plan",
+     "kuveraCode": "MOCTGD-GR",
+     "isin": "INF247L01GW6",
+     "schemeCode": 154337,
+     "fundHouse": "MOTILAL OSWAL Mutual Fund",
+     "launched": "2026-05-29",
+     "expenseRatio": 2.27,
+     "aumCr": 407.3,
+     "volatility": 13.7895,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Varun Sharma",
+      "Swapnil Mayekar",
+      "Ankit Agarwal",
+      "Rakesh Shetty",
+      "Bhalchandra Shinde"
+     ],
+     "returns": {
+      "y1": 0,
+      "y3": 0,
+      "y5": 0,
+      "inception": 10.276
+     }
+    },
+    {
+     "name": "Bandhan Contra Growth Direct Plan",
+     "kuveraCode": "IDD422-GR",
+     "isin": "INF194KB1KX8",
+     "schemeCode": 154600,
+     "fundHouse": "BANDHAN Mutual Fund",
+     "launched": "2026-08-28",
+     "expenseRatio": 5.6,
+     "aumCr": 1711.9,
+     "volatility": 12.8431,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Manish Gunwani",
+      "Harshal Joshi",
+      "Prateek Poddar",
+      "Ritika Behera",
+      "Gaurav Satra"
+     ],
+     "returns": {
+      "y1": 0,
+      "y3": 0,
+      "y5": 0,
+      "inception": 2.399
+     }
+    },
+    {
+     "name": "ICICI Prudential Contra Growth Direct Plan",
+     "kuveraCode": "IC9785-GR",
+     "isin": "INF109K1A682",
+     "schemeCode": 154740,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2026-10-15",
+     "expenseRatio": null,
+     "aumCr": null,
+     "volatility": 14.1777,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sankaran Naren",
+      "Dharmesh Kakkad",
+      "Gaurav Chikane",
+      "Sakshat Goel"
+     ],
+     "returns": {
+      "y1": 0,
+      "y3": 0,
+      "y5": 0,
+      "inception": 4.5
+     }
+    }
+   ]
+  },
+  {
+   "display": "Dividend Yield",
+   "group": "Equity",
+   "sub": "Dividend Yield Fund",
+   "universe": 12,
+   "funds": [
+    {
+     "name": "LIC Dividend Yield Growth Direct Plan",
+     "kuveraCode": "LCDYG1-GR",
+     "isin": "INF397L01LC1",
+     "schemeCode": 152022,
+     "fundHouse": "LIC Mutual Fund",
+     "launched": "2018-12-21",
+     "expenseRatio": 0.96,
+     "aumCr": 737.9,
+     "volatility": 16.0527,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sumit Bhatnagar",
+      "Dikshit Mittal"
+     ],
+     "returns": {
+      "y1": 5.91267,
+      "y3": 19.4358,
+      "y5": 14.3726,
+      "inception": 17.6515
+     }
+    },
+    {
+     "name": "ICICI Prudential Dividend Yield Growth Direct Plan",
+     "kuveraCode": "8573-GR",
+     "isin": "INF109KA1UA0",
+     "schemeCode": 129312,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2014-05-16",
+     "expenseRatio": 0.76,
+     "aumCr": 6327.6,
+     "volatility": 14.7632,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Mittul Kalawadia",
+      "Sharmila D'Silva"
+     ],
+     "returns": {
+      "y1": -1.7648,
+      "y3": 15.2375,
+      "y5": 15.6572,
+      "inception": 15.3647
+     }
+    },
+    {
+     "name": "UTI Dividend Yield Growth Direct Plan",
+     "kuveraCode": "UTDYD2-GR",
+     "isin": "INF789F01SW4",
+     "schemeCode": 120749,
+     "fundHouse": "UTI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.54,
+     "aumCr": 3581.6,
+     "volatility": 14.4601,
+     "fundRating": 2,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Amit Premchandani"
+     ],
+     "returns": {
+      "y1": 0.24409,
+      "y3": 14.2082,
+      "y5": 10.5887,
+      "inception": 13.1811
+     }
+    },
+    {
+     "name": "Tata Dividend Yield Growth Direct Plan",
+     "kuveraCode": "TAYFGZ-GR",
+     "isin": "INF277K015Z8",
+     "schemeCode": 148947,
+     "fundHouse": "TATA Mutual Fund",
+     "launched": "2021-05-20",
+     "expenseRatio": 0.76,
+     "aumCr": 1109,
+     "volatility": 15.1682,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Murthy Nagarajan",
+      "Sailesh Jain",
+      "Hasmukh Vishariya"
+     ],
+     "returns": {
+      "y1": 6.79044,
+      "y3": 14.0471,
+      "y5": 12.8482,
+      "inception": 14.9561
+     }
+    },
+    {
+     "name": "SBI Dividend Yield Growth Direct Plan",
+     "kuveraCode": "SBD676G-GR",
+     "isin": "INF200KA14W3",
+     "schemeCode": 151478,
+     "fundHouse": "SBI Mutual Fund",
+     "launched": "2023-03-14",
+     "expenseRatio": 1.12,
+     "aumCr": 8058.6,
+     "volatility": 11.8666,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Nidhi Chawla"
+     ],
+     "returns": {
+      "y1": 4.4223,
+      "y3": 12.4862,
+      "y5": 0,
+      "inception": 14.4573
+     }
+    },
+    {
+     "name": "HDFC Dividend Yield Growth Direct Plan",
+     "kuveraCode": "HDDYDGR-GR",
+     "isin": "INF179KC1AO6",
+     "schemeCode": 148609,
+     "fundHouse": "HDFC Mutual Fund",
+     "launched": "2020-12-18",
+     "expenseRatio": 0.87,
+     "aumCr": 5274.4,
+     "volatility": 13.8929,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Gopal Agrawal",
+      "Dhruv Muchhal"
+     ],
+     "returns": {
+      "y1": 0.93461,
+      "y3": 12.0639,
+      "y5": 12.927,
+      "inception": 18.5097
+     }
+    },
+    {
+     "name": "Aditya Birla Sun Life Dividend Yield Growth Direct Plan",
+     "kuveraCode": "BS261GZ-GR",
+     "isin": "INF209K01WA1",
+     "schemeCode": 119507,
+     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.94,
+     "aumCr": 1381.8,
+     "volatility": 15.0509,
+     "fundRating": 2,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Pavas Pethia"
+     ],
+     "returns": {
+      "y1": 1.31571,
+      "y3": 11.502,
+      "y5": 12.2876,
+      "inception": 12.8024
+     }
+    },
+    {
+     "name": "Franklin India Dividend Yield Growth Direct Plan",
+     "kuveraCode": "480-GR",
+     "isin": "INF090I01IT8",
+     "schemeCode": 118527,
+     "fundHouse": "Franklin Templeton Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.32,
+     "aumCr": 2179.4,
+     "volatility": 13.5869,
+     "fundRating": 2,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Ajay Argal",
+      "Sandeep Manam",
+      "Rajasa Kakulavarapu"
+     ],
+     "returns": {
+      "y1": -1.89838,
+      "y3": 11.3461,
+      "y5": 11.1111,
+      "inception": 14.3081
+     }
+    },
+    {
+     "name": "Sundaram Dividend Yield Growth Direct Plan",
+     "kuveraCode": "SUDYZG-GR",
+     "isin": "INF173K01EV3",
+     "schemeCode": 149700,
+     "fundHouse": "SUNDARAM Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.26,
+     "aumCr": 757.4,
+     "volatility": 15.1323,
+     "fundRating": 3,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Siddarth Mohta",
+      "Shalav Saket"
+     ],
+     "returns": {
+      "y1": -2.70119,
+      "y3": 10.3334,
+      "y5": 9.83479,
+      "inception": 13.1497
+     }
+    },
+    {
+     "name": "Baroda BNP Paribas Dividend Yield Growth Direct Plan",
+     "kuveraCode": "BPYFDG-GR",
+     "isin": "INF251K01TV5",
+     "schemeCode": 152810,
+     "fundHouse": "Baroda BNP Paribas Mutual Fund",
+     "launched": "2024-09-11",
+     "expenseRatio": 1.21,
+     "aumCr": 532.3,
+     "volatility": 12.6521,
+     "fundRating": null,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Rohan Korde",
+      "Himanshu Singh"
+     ],
+     "returns": {
+      "y1": 2.67604,
+      "y3": 0,
+      "y5": 0,
+      "inception": 0.6319
+     }
+    }
+   ]
+  },
+  {
+   "display": "ELSS (Tax Saver)",
+   "group": "Equity",
+   "sub": "ELSS",
+   "universe": 40,
+   "funds": [
+    {
+     "name": "Motilal Oswal ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "MOLTGD-GR",
+     "isin": "INF247L01569",
+     "schemeCode": 133386,
+     "fundHouse": "MOTILAL OSWAL Mutual Fund",
+     "launched": "2015-01-21",
+     "expenseRatio": 0.95,
+     "aumCr": 4889.6,
+     "volatility": 17.6613,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Varun Sharma",
+      "Ajay Khandelwal",
+      "Ankit Agarwal",
+      "Rakesh Shetty"
+     ],
+     "returns": {
+      "y1": 7.46343,
+      "y3": 19.1884,
+      "y5": 15.6465,
+      "inception": 17.0191
+     }
+    },
+    {
+     "name": "Whiteoak Capital ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "YED102G-GR",
+     "isin": "INF03VN01621",
+     "schemeCode": 150587,
+     "fundHouse": "WhiteOak Capital Mutual Fund",
+     "launched": "2022-10-14",
+     "expenseRatio": 0.87,
+     "aumCr": 481.2,
+     "volatility": 13.1819,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Piyush Baranwal",
+      "Ramesh Mantri",
+      "Trupti Agrawal",
+      "Dheeresh Pathak",
+      "Ashish Agrawal"
+     ],
+     "returns": {
+      "y1": 4.90358,
+      "y3": 16.9873,
+      "y5": 0,
+      "inception": 18.0317
+     }
+    },
+    {
+     "name": "HSBC ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "HSFTAGD-GR",
+     "isin": "INF917K01GP0",
+     "schemeCode": 151078,
+     "fundHouse": "HSBC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.22,
+     "aumCr": 3973.5,
+     "volatility": 16.0594,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Abhishek Gupta",
+      "Mayank Chaturvedi"
+     ],
+     "returns": {
+      "y1": 4.96895,
+      "y3": 16.4664,
+      "y5": 12.4528,
+      "inception": 14.5914
+     }
+    },
+    {
+     "name": "JM ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "TGDG-GR",
+     "isin": "INF192K01CE3",
+     "schemeCode": 120494,
+     "fundHouse": "JM FINANCIAL Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.35,
+     "aumCr": 239.9,
+     "volatility": 17.148,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Satish Ramanathan",
+      "Asit Bhandarkar",
+      "Ruchi Fozdar",
+      "Deepak Gupta"
+     ],
+     "returns": {
+      "y1": 5.74856,
+      "y3": 16.3071,
+      "y5": 12.5131,
+      "inception": 16.652
+     }
+    },
+    {
+     "name": "Baroda BNP Paribas ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "BPTADG-GR",
+     "isin": "INF251K01HF3",
+     "schemeCode": 150159,
+     "fundHouse": "Baroda BNP Paribas Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.08,
+     "aumCr": 857,
+     "volatility": 15.0089,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Silky Jain",
+      "Yash Mehta"
+     ],
+     "returns": {
+      "y1": 4.23975,
+      "y3": 15.6757,
+      "y5": 11.178,
+      "inception": 14.8699
+     }
+    },
+    {
+     "name": "Quant ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "QUTPDG-GR",
+     "isin": "INF966L01986",
+     "schemeCode": 120847,
      "fundHouse": "QUANT Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.92,
-     "aumCr": 850.2,
-     "volatility": 16.7049,
+     "expenseRatio": 1.21,
+     "aumCr": 13103.3,
+     "volatility": 16.9887,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Sanjeev Sharma",
+      "Ankit A. Pande",
+      "Sandeep Tandon",
+      "Varun Pattani",
+      "Sameer Kate",
+      "Ayusha Kumbhat",
+      "Yug Tibrewal"
+     ],
+     "returns": {
+      "y1": 12.8343,
+      "y3": 15.6032,
+      "y5": 14.2175,
+      "inception": 19.993
+     }
+    },
+    {
+     "name": "DSP ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "DS739-GR",
+     "isin": "INF740K01OK1",
+     "schemeCode": 119242,
+     "fundHouse": "DSP Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.92,
+     "aumCr": 15569.2,
+     "volatility": 15.8262,
      "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Rohit Singhania"
+     ],
+     "returns": {
+      "y1": 1.72318,
+      "y3": 15.1058,
+      "y5": 11.976,
+      "inception": 16.5721
+     }
+    },
+    {
+     "name": "SBI ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "SBD018G-GR",
+     "isin": "INF200K01UM9",
+     "schemeCode": 119723,
+     "fundHouse": "SBI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.25,
+     "aumCr": 30026.6,
+     "volatility": 15.2127,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Milind Agrawal"
+     ],
+     "returns": {
+      "y1": -1.10852,
+      "y3": 14.7912,
+      "y5": 13.8861,
+      "inception": 15.0946
+     }
+    },
+    {
+     "name": "Edelweiss ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "ESDG-GR",
+     "isin": "INF754K01CA8",
+     "schemeCode": 118620,
+     "fundHouse": "EDELWEISS Mutual Fund",
+     "launched": "2013-01-24",
+     "expenseRatio": 0.93,
+     "aumCr": 427.8,
+     "volatility": 15.6173,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Ashwani Agarwalla",
+      "Trideep Bhattacharya",
+      "Raj Koradia"
+     ],
+     "returns": {
+      "y1": 4.83619,
+      "y3": 14.7649,
+      "y5": 11.5701,
+      "inception": 14.5722
+     }
+    },
+    {
+     "name": "HDFC ELSS Tax Saver Growth Direct Plan",
+     "kuveraCode": "32T-GR",
+     "isin": "INF179K01YS4",
+     "schemeCode": 119060,
+     "fundHouse": "HDFC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.21,
+     "aumCr": 14948.7,
+     "volatility": 16.063,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Amar Kalkundrikar",
+      "Dhruv Muchhal"
+     ],
+     "returns": {
+      "y1": -1.38019,
+      "y3": 14.3146,
+      "y5": 13.9328,
+      "inception": 14.1287
+     }
+    }
+   ]
+  },
+  {
+   "display": "Aggressive Hybrid",
+   "group": "Hybrid",
+   "sub": "Aggressive Hybrid Fund",
+   "universe": 35,
+   "funds": [
+    {
+     "name": "Bandhan Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "IDD311-GR",
+     "isin": "INF194KA1U56",
+     "schemeCode": 140382,
+     "fundHouse": "BANDHAN Mutual Fund",
+     "launched": "2016-12-30",
+     "expenseRatio": 0.88,
+     "aumCr": 2662.9,
+     "volatility": 12.3835,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Harshal Joshi",
+      "Brijesh Shah",
+      "Prateek Poddar",
+      "Ritika Behera",
+      "Gaurav Satra"
+     ],
+     "returns": {
+      "y1": 9.09901,
+      "y3": 16.0314,
+      "y5": 11.8542,
+      "inception": 12.8935
+     }
+    },
+    {
+     "name": "Bank Of India Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "BAMCDG-GR",
+     "isin": "INF761K01DM6",
+     "schemeCode": 139527,
+     "fundHouse": "Bank of India Mutual Fund",
+     "launched": "2016-07-20",
+     "expenseRatio": 0.86,
+     "aumCr": 2195.6,
+     "volatility": 14.3279,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Alok Singh"
+     ],
+     "returns": {
+      "y1": 11.9568,
+      "y3": 15.3016,
+      "y5": 13.7272,
+      "inception": 16.1143
+     }
+    },
+    {
+     "name": "Quant Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "QUBFDG-GR",
+     "isin": "INF966L01556",
+     "schemeCode": 120819,
+     "fundHouse": "QUANT Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.44,
+     "aumCr": 2107.6,
+     "volatility": 14.001,
+     "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
       "Jignesh Shah",
@@ -1707,892 +2682,87 @@
       "Yug Tibrewal"
      ],
      "returns": {
-      "y1": 5.72394,
-      "y3": 13.229,
-      "y5": 12.3337,
-      "inception": 16.5203
+      "y1": 9.89958,
+      "y3": 14.6935,
+      "y5": 12.2053,
+      "inception": 16.5298
      }
     },
     {
-     "name": "DSP Focused Growth Direct Plan",
-     "kuveraCode": "DS730-GR",
-     "isin": "INF740K01OB0",
-     "schemeCode": 119096,
-     "fundHouse": "DSP Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.09,
-     "aumCr": 2671.2,
-     "volatility": 16.4076,
-     "fundRating": 3,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Bhavin Gandhi"
-     ],
-     "returns": {
-      "y1": -2.49852,
-      "y3": 12.0187,
-      "y5": 9.83987,
-      "inception": 12.8514
-     }
-    }
-   ]
-  },
-  {
-   "display": "Value",
-   "group": "Equity",
-   "sub": "Value Fund",
-   "universe": 21,
-   "funds": [
-    {
-     "name": "Quant Value Growth Direct Plan",
-     "kuveraCode": "QUVFDG-GR",
-     "isin": "INF966L01AN3",
-     "schemeCode": 149335,
-     "fundHouse": "QUANT Mutual Fund",
-     "launched": "2021-12-01",
-     "expenseRatio": 0.92,
-     "aumCr": 1977.5,
-     "volatility": 19.3954,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sanjeev Sharma",
-      "Ankit A. Pande",
-      "Sandeep Tandon",
-      "Varun Pattani",
-      "Sameer Kate",
-      "Ayusha Kumbhat",
-      "Yug Tibrewal"
-     ],
-     "returns": {
-      "y1": 10.2848,
-      "y3": 19.6248,
-      "y5": 0,
-      "inception": 18.4228
-     }
-    },
-    {
-     "name": "Axis Value Growth Direct Plan",
-     "kuveraCode": "AXVFDG-GR",
-     "isin": "INF846K010C0",
-     "schemeCode": 149166,
-     "fundHouse": "AXIS Mutual Fund",
-     "launched": "2021-09-22",
-     "expenseRatio": 1,
-     "aumCr": 1879.9,
-     "volatility": 14.532,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Nitin Arora",
-      "Krishnaa N"
-     ],
-     "returns": {
-      "y1": 4.08266,
-      "y3": 17.2224,
-      "y5": 14.8587,
-      "inception": 15.4547
-     }
-    },
-    {
-     "name": "LIC MF Value Growth Direct Plan",
-     "kuveraCode": "LCLVG1-GR",
-     "isin": "INF397L01KU5",
-     "schemeCode": 152018,
-     "fundHouse": "LIC Mutual Fund",
-     "launched": "2018-08-20",
-     "expenseRatio": 1.84,
-     "aumCr": 301.5,
-     "volatility": 17.0351,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Mahesh Bendre"
-     ],
-     "returns": {
-      "y1": 17.712,
-      "y3": 16.6111,
-      "y5": 12.4364,
-      "inception": 14.619
-     }
-    },
-    {
-     "name": "HDFC Value Growth Direct Plan",
-     "kuveraCode": "62T-GR",
-     "isin": "INF179K01VC4",
-     "schemeCode": 118935,
-     "fundHouse": "HDFC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.11,
-     "aumCr": 8265.9,
-     "volatility": 15.8127,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Anand Laddha",
-      "Dhruv Muchhal"
-     ],
-     "returns": {
-      "y1": 2.55959,
-      "y3": 14.903,
-      "y5": 12.4826,
-      "inception": 15.4743
-     }
-    },
-    {
-     "name": "DSP Value Growth Direct Plan",
-     "kuveraCode": "DS875-GR",
-     "isin": "INF740KA1PP3",
-     "schemeCode": 148595,
-     "fundHouse": "DSP Mutual Fund",
-     "launched": "2020-12-10",
-     "expenseRatio": null,
-     "aumCr": 2220.3,
-     "volatility": 10.7847,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Abhishek Singh",
-      "Kaivalya Nadkarni"
-     ],
-     "returns": {
-      "y1": 1.55898,
-      "y3": 14.8539,
-      "y5": 11.6718,
-      "inception": 15.7544
-     }
-    },
-    {
-     "name": "HSBC Value Growth Direct Plan",
-     "kuveraCode": "HSFIVGD-GR",
-     "isin": "INF917K01HD4",
-     "schemeCode": 151113,
+     "name": "HSBC Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "HSFCEGD-GR",
+     "isin": "INF917K01LE4",
+     "schemeCode": 151122,
      "fundHouse": "HSBC Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.9,
-     "aumCr": 15372.8,
-     "volatility": 17.1765,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Venugopal Manghat",
-      "Mayank Chaturvedi"
-     ],
-     "returns": {
-      "y1": -0.704,
-      "y3": 14.55,
-      "y5": 14.0173,
-      "inception": 18.1688
-     }
-    },
-    {
-     "name": "Aditya Birla Sun Life Value Growth Direct Plan",
-     "kuveraCode": "BS296GZ-GR",
-     "isin": "INF209K01WQ7",
-     "schemeCode": 119659,
-     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.2,
-     "aumCr": 6924.6,
-     "volatility": 18.1609,
-     "fundRating": 3,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Kunal Sangoi"
-     ],
-     "returns": {
-      "y1": 6.66004,
-      "y3": 13.1551,
-      "y5": 12.5972,
-      "inception": 16.383
-     }
-    },
-    {
-     "name": "Tata Value Growth Direct Plan",
-     "kuveraCode": "TAEPEGZ-GR",
-     "isin": "INF277K01ND1",
-     "schemeCode": 119231,
-     "fundHouse": "TATA Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.08,
-     "aumCr": 8655.6,
-     "volatility": 16.3214,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sonam Udasi"
-     ],
-     "returns": {
-      "y1": -3.16737,
-      "y3": 12.3769,
-      "y5": 12.023,
-      "inception": 15.8424
-     }
-    },
-    {
-     "name": "Nippon India Value Growth Direct Plan",
-     "kuveraCode": "SEAG-GR",
-     "isin": "INF204K01K49",
-     "schemeCode": 118784,
-     "fundHouse": "Nippon India Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.27,
-     "aumCr": 9042.9,
-     "volatility": 16.6691,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Meenakshi Dawar",
-      "Dhrumil Shah",
-      "Kinjal Desai",
-      "Amber Singhania"
-     ],
-     "returns": {
-      "y1": -7.60903,
-      "y3": 12.3348,
-      "y5": 11.5893,
-      "inception": 14.8548
-     }
-    },
-    {
-     "name": "Groww Value Growth Direct Plan",
-     "kuveraCode": "INVDDG-GR",
-     "isin": "INF666M01BE4",
-     "schemeCode": 135341,
-     "fundHouse": "Groww Mutual Fund",
-     "launched": "2015-09-07",
-     "expenseRatio": 1.45,
-     "aumCr": 74.4,
-     "volatility": 15.3438,
-     "fundRating": 3,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Anupam Tiwari",
-      "Hitesh Das",
-      "Saptarshee Chatterjee",
-      "Nikhil Satam"
-     ],
-     "returns": {
-      "y1": -2.13476,
-      "y3": 11.4126,
-      "y5": 10.2035,
-      "inception": 10.9484
-     }
-    }
-   ]
-  },
-  {
-   "display": "Contra",
-   "group": "Equity",
-   "sub": "Contra Fund",
-   "universe": 3,
-   "funds": [
-    {
-     "name": "Kotak Contra Growth Direct Plan",
-     "kuveraCode": "KO124D-GR",
-     "isin": "INF174K01KZ9",
-     "schemeCode": 119769,
-     "fundHouse": "Kotak Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.79,
-     "aumCr": 5510.9,
-     "volatility": 15.5933,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Shibani Kurian"
-     ],
-     "returns": {
-      "y1": -4.34544,
-      "y3": 13.9183,
-      "y5": 12.6217,
-      "inception": 15.6207
-     }
-    },
-    {
-     "name": "Invesco India Contra Growth Direct Plan",
-     "kuveraCode": "RGCFD1-GR",
-     "isin": "INF205K01LE4",
-     "schemeCode": 120348,
-     "fundHouse": "INVESCO Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.77,
-     "aumCr": 20643.5,
-     "volatility": 16.0057,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Deepak Gupta",
-      "Taher Badshah"
-     ],
-     "returns": {
-      "y1": -5.1335,
-      "y3": 13.1327,
-      "y5": 11.6597,
-      "inception": 16.9936
-     }
-    },
-    {
-     "name": "SBI Contra Growth Direct Plan",
-     "kuveraCode": "SBD036G-GR",
-     "isin": "INF200K01RA0",
-     "schemeCode": 119835,
-     "fundHouse": "SBI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.86,
-     "aumCr": 47589.3,
-     "volatility": 14.8624,
-     "fundRating": 2,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Dinesh Balachandran"
-     ],
-     "returns": {
-      "y1": -6.2815,
-      "y3": 9.80685,
-      "y5": 13.3087,
-      "inception": 14.7375
-     }
-    }
-   ]
-  },
-  {
-   "display": "Dividend Yield",
-   "group": "Equity",
-   "sub": "Dividend Yield Fund",
-   "universe": 11,
-   "funds": [
-    {
-     "name": "LIC Dividend Yield Growth Direct Plan",
-     "kuveraCode": "LCDYG1-GR",
-     "isin": "INF397L01LC1",
-     "schemeCode": 152022,
-     "fundHouse": "LIC Mutual Fund",
-     "launched": "2018-12-21",
      "expenseRatio": 0.95,
-     "aumCr": 759.2,
-     "volatility": 16.0634,
-     "fundRating": null,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sumit Bhatnagar",
-      "Dikshit Mittal"
-     ],
-     "returns": {
-      "y1": 2.58549,
-      "y3": 17.4984,
-      "y5": 13.7687,
-      "inception": 17.23
-     }
-    },
-    {
-     "name": "ICICI Prudential Dividend Yield Growth Direct Plan",
-     "kuveraCode": "8573-GR",
-     "isin": "INF109KA1UA0",
-     "schemeCode": 129312,
-     "fundHouse": "ICICI Prudential Mutual Fund",
-     "launched": "2014-05-16",
-     "expenseRatio": 0.75,
-     "aumCr": 6711.6,
-     "volatility": 14.7688,
+     "aumCr": 5651.5,
+     "volatility": 12.4171,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Mittul Kalawadia",
-      "Sharmila D'Silva"
-     ],
-     "returns": {
-      "y1": -6.49916,
-      "y3": 13.4772,
-      "y5": 14.5839,
-      "inception": 14.8752
-     }
-    },
-    {
-     "name": "Tata Dividend Yield Growth Direct Plan",
-     "kuveraCode": "TAYFGZ-GR",
-     "isin": "INF277K015Z8",
-     "schemeCode": 148947,
-     "fundHouse": "TATA Mutual Fund",
-     "launched": "2021-05-20",
-     "expenseRatio": 0.76,
-     "aumCr": 1156.4,
-     "volatility": 15.1689,
-     "fundRating": null,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Murthy Nagarajan",
-      "Sailesh Jain",
-      "Hasmukh Vishariya"
-     ],
-     "returns": {
-      "y1": 5.58719,
-      "y3": 13.1324,
-      "y5": 12.4929,
-      "inception": 14.4153
-     }
-    },
-    {
-     "name": "UTI Dividend Yield Growth Direct Plan",
-     "kuveraCode": "UTDYD2-GR",
-     "isin": "INF789F01SW4",
-     "schemeCode": 120749,
-     "fundHouse": "UTI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.45,
-     "aumCr": 3581.6,
-     "volatility": 14.4694,
-     "fundRating": 2,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Amit Premchandani"
-     ],
-     "returns": {
-      "y1": -5.77834,
-      "y3": 11.5637,
-      "y5": 9.27366,
-      "inception": 12.7182
-     }
-    },
-    {
-     "name": "Aditya Birla Sun Life Dividend Yield Growth Direct Plan",
-     "kuveraCode": "BS261GZ-GR",
-     "isin": "INF209K01WA1",
-     "schemeCode": 119507,
-     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 2.03,
-     "aumCr": 1474.7,
-     "volatility": 15.0407,
-     "fundRating": 2,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Pavas Pethia"
-     ],
-     "returns": {
-      "y1": -2.25544,
-      "y3": 10.8018,
-      "y5": 11.5466,
-      "inception": 12.3747
-     }
-    },
-    {
-     "name": "Franklin India Dividend Yield Growth Direct Plan",
-     "kuveraCode": "480-GR",
-     "isin": "INF090I01IT8",
-     "schemeCode": 118527,
-     "fundHouse": "Franklin Templeton Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.37,
-     "aumCr": 2279.8,
-     "volatility": 13.6027,
-     "fundRating": 2,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Ajay Argal",
-      "Sandeep Manam",
-      "Rajasa Kakulavarapu"
-     ],
-     "returns": {
-      "y1": -5.42747,
-      "y3": 10.5428,
-      "y5": 10.9565,
-      "inception": 14.0605
-     }
-    },
-    {
-     "name": "HDFC Dividend Yield Growth Direct Plan",
-     "kuveraCode": "HDDYDGR-GR",
-     "isin": "INF179KC1AO6",
-     "schemeCode": 148609,
-     "fundHouse": "HDFC Mutual Fund",
-     "launched": "2020-12-18",
-     "expenseRatio": 0.85,
-     "aumCr": 5587.4,
-     "volatility": 13.9071,
-     "fundRating": null,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Gopal Agrawal",
-      "Dhruv Muchhal"
-     ],
-     "returns": {
-      "y1": -4.18893,
-      "y3": 9.97281,
-      "y5": 11.8525,
-      "inception": 17.5908
-     }
-    },
-    {
-     "name": "SBI Dividend Yield Growth Direct Plan",
-     "kuveraCode": "SBD676G-GR",
-     "isin": "INF200KA14W3",
-     "schemeCode": 151478,
-     "fundHouse": "SBI Mutual Fund",
-     "launched": "2023-03-14",
-     "expenseRatio": 1.07,
-     "aumCr": 8554,
-     "volatility": 11.8408,
-     "fundRating": null,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Nidhi Chawla"
-     ],
-     "returns": {
-      "y1": -1.78799,
-      "y3": 9.59721,
-      "y5": 0,
-      "inception": 12.7369
-     }
-    },
-    {
-     "name": "Sundaram Dividend Yield Growth Direct Plan",
-     "kuveraCode": "SUDYZG-GR",
-     "isin": "INF173K01EV3",
-     "schemeCode": 149700,
-     "fundHouse": "SUNDARAM Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.24,
-     "aumCr": 806.5,
-     "volatility": 15.1478,
-     "fundRating": 3,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Siddarth Mohta",
-      "Shalav Saket"
-     ],
-     "returns": {
-      "y1": -8.22337,
-      "y3": 8.49618,
-      "y5": 8.27136,
-      "inception": 12.6684
-     }
-    },
-    {
-     "name": "Baroda BNP Paribas Dividend Yield Growth Direct Plan",
-     "kuveraCode": "BPYFDG-GR",
-     "isin": "INF251K01TV5",
-     "schemeCode": 152810,
-     "fundHouse": "Baroda BNP Paribas Mutual Fund",
-     "launched": "2024-09-11",
-     "expenseRatio": 1.21,
-     "aumCr": 585.1,
-     "volatility": 12.6014,
-     "fundRating": null,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Rohan Korde",
-      "Himanshu Singh"
-     ],
-     "returns": {
-      "y1": -3.13544,
-      "y3": 0,
-      "y5": 0,
-      "inception": -2.6876
-     }
-    }
-   ]
-  },
-  {
-   "display": "ELSS (Tax Saver)",
-   "group": "Equity",
-   "sub": "ELSS",
-   "universe": 43,
-   "funds": [
-    {
-     "name": "Motilal Oswal ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "MOLTGD-GR",
-     "isin": "INF247L01569",
-     "schemeCode": 133386,
-     "fundHouse": "MOTILAL OSWAL Mutual Fund",
-     "launched": "2015-01-21",
-     "expenseRatio": 0.96,
-     "aumCr": 5134.2,
-     "volatility": 17.6343,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Varun Sharma",
-      "Ajay Khandelwal",
-      "Ankit Agarwal",
-      "Rakesh Shetty"
-     ],
-     "returns": {
-      "y1": 6.16977,
-      "y3": 20.476,
-      "y5": 16.5927,
-      "inception": 17.1639
-     }
-    },
-    {
-     "name": "HSBC Tax Saver Equity Growth Direct Plan",
-     "kuveraCode": "HTSEG-GR",
-     "isin": "INF336L01EE0",
-     "schemeCode": 120079,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.8,
-     "aumCr": 243.6,
-     "volatility": 16.545,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
+      "Shriram Ramanathan",
       "Gautam Bhupal",
+      "Mohd Asif Rizwi",
       "Mayank Chaturvedi"
      ],
      "returns": {
-      "y1": 4.74745,
-      "y3": 18.466,
-      "y5": 16.7601,
-      "inception": 14.7797
+      "y1": 6.77112,
+      "y3": 14.083,
+      "y5": 10.5563,
+      "inception": 13.8002
      }
     },
     {
-     "name": "JM ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "TGDG-GR",
-     "isin": "INF192K01CE3",
-     "schemeCode": 120494,
-     "fundHouse": "JM FINANCIAL Mutual Fund",
+     "name": "Edelweiss Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "ENDG-GR",
+     "isin": "INF754K01CE0",
+     "schemeCode": 118624,
+     "fundHouse": "EDELWEISS Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.34,
-     "aumCr": 248.1,
-     "volatility": 17.1551,
+     "expenseRatio": 0.7,
+     "aumCr": 3874.9,
+     "volatility": 12.5281,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Satish Ramanathan",
-      "Asit Bhandarkar",
-      "Ruchi Fozdar",
-      "Deepak Gupta"
+      "Kedar Karnik",
+      "Bhavesh Jain",
+      "Bharat Lahoti",
+      "Rahul Dedhia"
      ],
      "returns": {
-      "y1": 3.08769,
-      "y3": 15.5025,
-      "y5": 12.5965,
-      "inception": 16.4764
+      "y1": 4.74271,
+      "y3": 13.9645,
+      "y5": 13.4232,
+      "inception": 13.9305
      }
     },
     {
-     "name": "Whiteoak Capital ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "YED102G-GR",
-     "isin": "INF03VN01621",
-     "schemeCode": 150587,
-     "fundHouse": "WhiteOak Capital Mutual Fund",
-     "launched": "2022-10-14",
-     "expenseRatio": 0.86,
-     "aumCr": 507.2,
-     "volatility": 13.1791,
+     "name": "ICICI Prudential Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "8017-GR",
+     "isin": "INF109K01Y07",
+     "schemeCode": 120251,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.07,
+     "aumCr": 50706.1,
+     "volatility": 11.8556,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Piyush Baranwal",
-      "Ramesh Mantri",
-      "Trupti Agrawal",
-      "Dheeresh Pathak",
-      "Ashish Agrawal"
+      "Sankaran Naren",
+      "Manish Banthia",
+      "Mittul Kalawadia",
+      "Akhil Kakkar",
+      "Sharmila D'Silva",
+      "Nitya Mishra"
      ],
      "returns": {
-      "y1": 0.5056,
-      "y3": 15.2613,
-      "y5": 0,
-      "inception": 16.6664
-     }
-    },
-    {
-     "name": "HSBC ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "HSFTAGD-GR",
-     "isin": "INF917K01GP0",
-     "schemeCode": 151078,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.2,
-     "aumCr": 4228.7,
-     "volatility": 16.0558,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Abhishek Gupta",
-      "Mayank Chaturvedi"
-     ],
-     "returns": {
-      "y1": 0.24429,
-      "y3": 15.1682,
-      "y5": 11.6905,
-      "inception": 14.3171
-     }
-    },
-    {
-     "name": "ITI ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "ITELG1-GR",
-     "isin": "INF00XX01390",
-     "schemeCode": 147541,
-     "fundHouse": "ITI Mutual Fund",
-     "launched": "2019-10-18",
-     "expenseRatio": 0.9,
-     "aumCr": 462.8,
-     "volatility": 18.0646,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Dhimant Shah",
-      "Alok Ranjan"
-     ],
-     "returns": {
-      "y1": 0.29964,
-      "y3": 15.1501,
-      "y5": 11.6037,
-      "inception": 15.5943
-     }
-    },
-    {
-     "name": "Quant ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "QUTPDG-GR",
-     "isin": "INF966L01986",
-     "schemeCode": 120847,
-     "fundHouse": "QUANT Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.21,
-     "aumCr": 13457.6,
-     "volatility": 16.9796,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sanjeev Sharma",
-      "Ankit A. Pande",
-      "Sandeep Tandon",
-      "Varun Pattani",
-      "Sameer Kate",
-      "Ayusha Kumbhat",
-      "Yug Tibrewal"
-     ],
-     "returns": {
-      "y1": 7.47682,
-      "y3": 14.3293,
-      "y5": 13.9148,
-      "inception": 19.5587
-     }
-    },
-    {
-     "name": "Baroda BNP Paribas ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "BPTADG-GR",
-     "isin": "INF251K01HF3",
-     "schemeCode": 150159,
-     "fundHouse": "Baroda BNP Paribas Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.09,
-     "aumCr": 929.7,
-     "volatility": 15.0081,
-     "fundRating": null,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Silky Jain",
-      "Yash Mehta"
-     ],
-     "returns": {
-      "y1": -0.05938,
-      "y3": 13.8788,
-      "y5": 10.2849,
-      "inception": 14.3926
-     }
-    },
-    {
-     "name": "Navi ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "PLLAGD-GR",
-     "isin": "INF959L01CD5",
-     "schemeCode": 135654,
-     "fundHouse": "Navi Mutual Fund",
-     "launched": "2015-12-30",
-     "expenseRatio": 0.4,
-     "aumCr": 49.6,
-     "volatility": 15.4659,
-     "fundRating": 2,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Ashutosh Shirwaikar"
-     ],
-     "returns": {
-      "y1": 6.40386,
-      "y3": 12.6875,
-      "y5": 11.4022,
-      "inception": 12.133
-     }
-    },
-    {
-     "name": "SBI ELSS Tax Saver Growth Direct Plan",
-     "kuveraCode": "SBD018G-GR",
-     "isin": "INF200K01UM9",
-     "schemeCode": 119723,
-     "fundHouse": "SBI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.26,
-     "aumCr": 31734.6,
-     "volatility": 15.2161,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Milind Agrawal"
-     ],
-     "returns": {
-      "y1": -6.75756,
-      "y3": 12.6437,
-      "y5": 13.2778,
-      "inception": 14.5986
-     }
-    }
-   ]
-  },
-  {
-   "display": "Aggressive Hybrid",
-   "group": "Hybrid",
-   "sub": "Aggressive Hybrid Fund",
-   "universe": 34,
-   "funds": [
-    {
-     "name": "Bank Of India Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "BAMCDG-GR",
-     "isin": "INF761K01DM6",
-     "schemeCode": 139527,
-     "fundHouse": "Bank of India Mutual Fund",
-     "launched": "2016-07-20",
-     "expenseRatio": 0.88,
-     "aumCr": 2050.5,
-     "volatility": 14.3167,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Alok Singh"
-     ],
-     "returns": {
-      "y1": 13.1573,
-      "y3": 16.9028,
-      "y5": 13.8403,
-      "inception": 16.3799
-     }
-    },
-    {
-     "name": "Bandhan Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "IDD311-GR",
-     "isin": "INF194KA1U56",
-     "schemeCode": 140382,
-     "fundHouse": "BANDHAN Mutual Fund",
-     "launched": "2016-12-30",
-     "expenseRatio": 0.87,
-     "aumCr": 2610.4,
-     "volatility": 12.3885,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Harshal Joshi",
-      "Brijesh Shah",
-      "Prateek Poddar",
-      "Ritika Behera",
-      "Gaurav Satra"
-     ],
-     "returns": {
-      "y1": 3.45518,
-      "y3": 13.8112,
-      "y5": 10.5695,
-      "inception": 12.2795
+      "y1": 2.08148,
+      "y3": 13.8677,
+      "y5": 13.5391,
+      "inception": 16.3742
      }
     },
     {
@@ -2619,57 +2789,26 @@
      }
     },
     {
-     "name": "HSBC Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "HSFCEGD-GR",
-     "isin": "INF917K01LE4",
-     "schemeCode": 151122,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.93,
-     "aumCr": 5869.7,
-     "volatility": 12.4044,
+     "name": "Kotak Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "KO04GD-GR",
+     "isin": "INF174K01F00",
+     "schemeCode": 133035,
+     "fundHouse": "Kotak Mutual Fund",
+     "launched": "2014-11-03",
+     "expenseRatio": 0.65,
+     "aumCr": 9040.2,
+     "volatility": 12.1547,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Shriram Ramanathan",
-      "Gautam Bhupal",
-      "Mohd Asif Rizwi",
-      "Mayank Chaturvedi"
+      "Abhishek Bisen",
+      "Atul Bhole"
      ],
      "returns": {
-      "y1": 3.1484,
-      "y3": 13.1118,
-      "y5": 10.2358,
-      "inception": 13.6621
-     }
-    },
-    {
-     "name": "Quant Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "QUBFDG-GR",
-     "isin": "INF966L01556",
-     "schemeCode": 120819,
-     "fundHouse": "QUANT Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.39,
-     "aumCr": 2158.2,
-     "volatility": 14.0057,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Jignesh Shah",
-      "Sanjeev Sharma",
-      "Ankit A. Pande",
-      "Sandeep Tandon",
-      "Varun Pattani",
-      "Sameer Kate",
-      "Ayusha Kumbhat",
-      "Yug Tibrewal"
-     ],
-     "returns": {
-      "y1": 4.47587,
-      "y3": 12.9,
-      "y5": 11.7276,
-      "inception": 16.1005
+      "y1": 4.06158,
+      "y3": 13.5209,
+      "y5": 11.4791,
+      "inception": 13.0212
      }
     },
     {
@@ -2679,9 +2818,9 @@
      "schemeCode": 143163,
      "fundHouse": "Navi Mutual Fund",
      "launched": "2018-04-30",
-     "expenseRatio": 0.67,
-     "aumCr": 118.1,
-     "volatility": 13.0303,
+     "expenseRatio": 0.71,
+     "aumCr": 115.2,
+     "volatility": 13.0289,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -2689,110 +2828,33 @@
       "Tanmay Sethi"
      ],
      "returns": {
-      "y1": 7.12412,
-      "y3": 12.3714,
-      "y5": 10.7787,
-      "inception": 11.6952
+      "y1": 9.664,
+      "y3": 13.4086,
+      "y5": 11.1029,
+      "inception": 12.024
      }
     },
     {
-     "name": "ICICI Prudential Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "8017-GR",
-     "isin": "INF109K01Y07",
-     "schemeCode": 120251,
-     "fundHouse": "ICICI Prudential Mutual Fund",
+     "name": "SBI Aggressive Hybrid Growth Direct Plan",
+     "kuveraCode": "SBD24G-GR",
+     "isin": "INF200K01RY0",
+     "schemeCode": 119609,
+     "fundHouse": "SBI Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.05,
-     "aumCr": 52432.5,
-     "volatility": 11.8594,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Sankaran Naren",
-      "Manish Banthia",
-      "Mittul Kalawadia",
-      "Akhil Kakkar",
-      "Sharmila D'Silva",
-      "Nitya Mishra"
-     ],
-     "returns": {
-      "y1": -2.78618,
-      "y3": 12.3549,
-      "y5": 13.0341,
-      "inception": 16.0104
-     }
-    },
-    {
-     "name": "Edelweiss Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "ENDG-GR",
-     "isin": "INF754K01CE0",
-     "schemeCode": 118624,
-     "fundHouse": "EDELWEISS Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.74,
-     "aumCr": 3997.7,
-     "volatility": 12.5363,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Kedar Karnik",
-      "Bhavesh Jain",
-      "Bharat Lahoti",
-      "Rahul Dedhia"
-     ],
-     "returns": {
-      "y1": -0.63471,
-      "y3": 12.3391,
-      "y5": 12.3309,
-      "inception": 13.5442
-     }
-    },
-    {
-     "name": "Kotak Aggressive Hybrid Growth Direct Plan",
-     "kuveraCode": "KO04GD-GR",
-     "isin": "INF174K01F00",
-     "schemeCode": 133035,
-     "fundHouse": "Kotak Mutual Fund",
-     "launched": "2014-11-03",
-     "expenseRatio": 0.61,
-     "aumCr": 9334.5,
-     "volatility": 12.1449,
+     "expenseRatio": 0.52,
+     "aumCr": 86162.8,
+     "volatility": 10.8085,
      "fundRating": 4,
      "riskLevel": "Very High Risk",
      "managers": [
-      "Abhishek Bisen",
-      "Atul Bhole"
+      "R. Srinivasan",
+      "Rajeev Radhakrishnan"
      ],
      "returns": {
-      "y1": -0.23674,
-      "y3": 12.3287,
-      "y5": 11.0927,
-      "inception": 12.7417
-     }
-    },
-    {
-     "name": "JM Aggressive Hybrid Annual Bonus Principal Units Growth Direct Plan",
-     "kuveraCode": "JMBFDA-GR",
-     "isin": "INF192K01HB8",
-     "schemeCode": 130904,
-     "fundHouse": "JM FINANCIAL Mutual Fund",
-     "launched": "2014-08-01",
-     "expenseRatio": 1.16,
-     "aumCr": 699.7,
-     "volatility": 14.1156,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Satish Ramanathan",
-      "Asit Bhandarkar",
-      "Ruchi Fozdar",
-      "Deepak Gupta"
-     ],
-     "returns": {
-      "y1": -3.01295,
-      "y3": 11.8621,
-      "y5": 11.9514,
-      "inception": 11.6815
+      "y1": 5.33111,
+      "y3": 13.3864,
+      "y5": 9.98287,
+      "inception": 14.2303
      }
     }
    ]
@@ -2801,7 +2863,7 @@
    "display": "Balanced Advantage",
    "group": "Hybrid",
    "sub": "Dynamic Asset Allocation or Balanced Advantage",
-   "universe": 38,
+   "universe": 39,
    "funds": [
     {
      "name": "Quant Dynamic Asset Allocation Growth Direct Plan",
@@ -2810,9 +2872,9 @@
      "schemeCode": 151713,
      "fundHouse": "QUANT Mutual Fund",
      "launched": "2023-04-13",
-     "expenseRatio": 1.56,
-     "aumCr": 852.3,
-     "volatility": 13.8431,
+     "expenseRatio": 1.59,
+     "aumCr": 810.1,
+     "volatility": 13.8178,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -2825,10 +2887,84 @@
       "Yug Tibrewal"
      ],
      "returns": {
-      "y1": -2.44217,
-      "y3": 13.0327,
+      "y1": 0.22734,
+      "y3": 13.4565,
       "y5": 0,
-      "inception": 15.5476
+      "inception": 16.5067
+     }
+    },
+    {
+     "name": "Aditya Birla Sun Life Balanced Advantage Growth Direct Plan",
+     "kuveraCode": "BSD105-GR",
+     "isin": "INF084M01DJ5",
+     "schemeCode": 131670,
+     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.89,
+     "aumCr": 9836.3,
+     "volatility": 10.1018,
+     "fundRating": 5,
+     "riskLevel": "Moderately High Risk",
+     "managers": [
+      "Harish Krishnan",
+      "Lovelish Solanki",
+      "Mohit Sharma",
+      "Rohit Karan"
+     ],
+     "returns": {
+      "y1": 8.56794,
+      "y3": 13.0749,
+      "y5": 10.5607,
+      "inception": 12.1143
+     }
+    },
+    {
+     "name": "Axis Balanced Advantage Growth Direct Plan",
+     "kuveraCode": "AXDEDG-GR",
+     "isin": "INF846K01A29",
+     "schemeCode": 141642,
+     "fundHouse": "AXIS Mutual Fund",
+     "launched": "2017-08-01",
+     "expenseRatio": 1.07,
+     "aumCr": 3651.1,
+     "volatility": 8.22005,
+     "fundRating": 4,
+     "riskLevel": "Moderately High Risk",
+     "managers": [
+      "Devang Shah",
+      "Hardik Shah",
+      "Jayesh Sundar"
+     ],
+     "returns": {
+      "y1": 4.42774,
+      "y3": 12.9918,
+      "y5": 10.0469,
+      "inception": 10.3858
+     }
+    },
+    {
+     "name": "Baroda BNP Paribas Balanced Advantage Growth Direct Plan",
+     "kuveraCode": "BPDED2-GR",
+     "isin": "INF955L01HF7",
+     "schemeCode": 145396,
+     "fundHouse": "Baroda BNP Paribas Mutual Fund",
+     "launched": "2018-11-14",
+     "expenseRatio": 0.73,
+     "aumCr": 5162.1,
+     "volatility": 10.9171,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Prashant Pimple",
+      "Jitendra Sriram",
+      "Neeraj Saxena",
+      "Kushant Arora"
+     ],
+     "returns": {
+      "y1": 6.00781,
+      "y3": 12.9351,
+      "y5": 11.0698,
+      "inception": 14.2645
      }
     },
     {
@@ -2838,9 +2974,9 @@
      "schemeCode": 151267,
      "fundHouse": "WhiteOak Capital Mutual Fund",
      "launched": "2023-02-10",
-     "expenseRatio": 0.86,
-     "aumCr": 2302.3,
-     "volatility": 7.87397,
+     "expenseRatio": 0.83,
+     "aumCr": 2256.3,
+     "volatility": 7.92513,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -2851,84 +2987,10 @@
       "Ashish Agrawal"
      ],
      "returns": {
-      "y1": 1.12792,
-      "y3": 11.2127,
+      "y1": 5.15349,
+      "y3": 12.6748,
       "y5": 0,
-      "inception": 12.203
-     }
-    },
-    {
-     "name": "Aditya Birla Sun Life Balanced Advantage Growth Direct Plan",
-     "kuveraCode": "BSD105-GR",
-     "isin": "INF084M01DJ5",
-     "schemeCode": 131670,
-     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.9,
-     "aumCr": 10125.4,
-     "volatility": 10.0953,
-     "fundRating": 5,
-     "riskLevel": "Moderately High Risk",
-     "managers": [
-      "Harish Krishnan",
-      "Lovelish Solanki",
-      "Mohit Sharma",
-      "Rohit Karan"
-     ],
-     "returns": {
-      "y1": 3.80038,
-      "y3": 11.2074,
-      "y5": 9.57948,
-      "inception": 11.757
-     }
-    },
-    {
-     "name": "Baroda BNP Paribas Balanced Advantage Growth Direct Plan",
-     "kuveraCode": "BPDED2-GR",
-     "isin": "INF955L01HF7",
-     "schemeCode": 145396,
-     "fundHouse": "Baroda BNP Paribas Mutual Fund",
-     "launched": "2018-11-14",
-     "expenseRatio": 0.74,
-     "aumCr": 5342.8,
-     "volatility": 10.9036,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Prashant Pimple",
-      "Jitendra Sriram",
-      "Neeraj Saxena",
-      "Kushant Arora"
-     ],
-     "returns": {
-      "y1": 1.36906,
-      "y3": 11.0233,
-      "y5": 9.81252,
-      "inception": 13.5649
-     }
-    },
-    {
-     "name": "Axis Balanced Advantage Growth Direct Plan",
-     "kuveraCode": "AXDEDG-GR",
-     "isin": "INF846K01A29",
-     "schemeCode": 141642,
-     "fundHouse": "AXIS Mutual Fund",
-     "launched": "2017-08-01",
-     "expenseRatio": 1.06,
-     "aumCr": 3835.9,
-     "volatility": 8.19549,
-     "fundRating": 4,
-     "riskLevel": "Moderately High Risk",
-     "managers": [
-      "Devang Shah",
-      "Hardik Shah",
-      "Jayesh Sundar"
-     ],
-     "returns": {
-      "y1": 0,
-      "y3": 10.8718,
-      "y5": 8.91444,
-      "inception": 9.75018
+      "inception": 13.3646
      }
     },
     {
@@ -2938,10 +3000,10 @@
      "schemeCode": 149406,
      "fundHouse": "MAHINDRA MUTUAL FUND",
      "launched": "2021-12-30",
-     "expenseRatio": 0.85,
-     "aumCr": 922.9,
-     "volatility": 9.54117,
-     "fundRating": 4,
+     "expenseRatio": 0.86,
+     "aumCr": 878.7,
+     "volatility": 9.5701,
+     "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
       "Rahul Pal",
@@ -2950,10 +3012,86 @@
       "Neelesh Dhamnaskar"
      ],
      "returns": {
-      "y1": 0.74745,
-      "y3": 10.5068,
+      "y1": 5.31954,
+      "y3": 12.2727,
       "y5": 0,
-      "inception": 9.7531
+      "inception": 10.9311
+     }
+    },
+    {
+     "name": "ICICI Prudential Balanced Advantage Growth Direct Plan",
+     "kuveraCode": "8180-GR",
+     "isin": "INF109K012B0",
+     "schemeCode": 120377,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.04,
+     "aumCr": 71913.4,
+     "volatility": 8.98611,
+     "fundRating": 5,
+     "riskLevel": "High Risk",
+     "managers": [
+      "Rajat Chandak",
+      "Manish Banthia",
+      "Akhil Kakkar",
+      "Sri Sharma",
+      "Sharmila D'Silva"
+     ],
+     "returns": {
+      "y1": 6.29847,
+      "y3": 12.0857,
+      "y5": 10.7795,
+      "inception": 12.6875
+     }
+    },
+    {
+     "name": "DSP Dynamic Asset Allocation Growth Direct Plan",
+     "kuveraCode": "DS812-GR",
+     "isin": "INF740K01K81",
+     "schemeCode": 126393,
+     "fundHouse": "DSP Mutual Fund",
+     "launched": "2014-02-06",
+     "expenseRatio": 1.04,
+     "aumCr": 3703.7,
+     "volatility": 6.98995,
+     "fundRating": 4,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Rohit Singhania",
+      "Preethi S",
+      "Shantanu Godambe",
+      "Kaivalya Nadkarni"
+     ],
+     "returns": {
+      "y1": 6.37187,
+      "y3": 12.0146,
+      "y5": 9.33097,
+      "inception": 10.176
+     }
+    },
+    {
+     "name": "Edelweiss Balanced Advantage Growth Direct Plan",
+     "kuveraCode": "ARDG-GR",
+     "isin": "INF754K01BS2",
+     "schemeCode": 118615,
+     "fundHouse": "EDELWEISS Mutual Fund",
+     "launched": "2013-01-22",
+     "expenseRatio": 0.81,
+     "aumCr": 12880.1,
+     "volatility": 8.96693,
+     "fundRating": 5,
+     "riskLevel": "Very High Risk",
+     "managers": [
+      "Kedar Karnik",
+      "Bhavesh Jain",
+      "Bharat Lahoti",
+      "Rahul Dedhia"
+     ],
+     "returns": {
+      "y1": 7.12227,
+      "y3": 11.9943,
+      "y5": 9.76792,
+      "inception": 12.3184
      }
     },
     {
@@ -2963,9 +3101,9 @@
      "schemeCode": 118968,
      "fundHouse": "HDFC Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.77,
-     "aumCr": 107295.7,
-     "volatility": 13.3673,
+     "expenseRatio": 0.78,
+     "aumCr": 102533.9,
+     "volatility": 13.3575,
      "fundRating": 5,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -2977,86 +3115,10 @@
       "Nandita Menezes"
      ],
      "returns": {
-      "y1": -3.46515,
-      "y3": 10.3329,
-      "y5": 12.9528,
-      "inception": 14.0755
-     }
-    },
-    {
-     "name": "ICICI Prudential Balanced Advantage Growth Direct Plan",
-     "kuveraCode": "8180-GR",
-     "isin": "INF109K012B0",
-     "schemeCode": 120377,
-     "fundHouse": "ICICI Prudential Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.04,
-     "aumCr": 75399.1,
-     "volatility": 8.97333,
-     "fundRating": 5,
-     "riskLevel": "High Risk",
-     "managers": [
-      "Rajat Chandak",
-      "Manish Banthia",
-      "Akhil Kakkar",
-      "Sri Sharma",
-      "Sharmila D'Silva"
-     ],
-     "returns": {
-      "y1": 0.74609,
-      "y3": 10.2503,
-      "y5": 9.78954,
-      "inception": 12.2685
-     }
-    },
-    {
-     "name": "Edelweiss Balanced Advantage Growth Direct Plan",
-     "kuveraCode": "ARDG-GR",
-     "isin": "INF754K01BS2",
-     "schemeCode": 118615,
-     "fundHouse": "EDELWEISS Mutual Fund",
-     "launched": "2013-01-22",
-     "expenseRatio": 0.96,
-     "aumCr": 13445,
-     "volatility": 8.95984,
-     "fundRating": 5,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Kedar Karnik",
-      "Bhavesh Jain",
-      "Bharat Lahoti",
-      "Rahul Dedhia"
-     ],
-     "returns": {
-      "y1": 1.58866,
-      "y3": 10.1074,
-      "y5": 8.65442,
-      "inception": 11.9055
-     }
-    },
-    {
-     "name": "DSP Dynamic Asset Allocation Growth Direct Plan",
-     "kuveraCode": "DS812-GR",
-     "isin": "INF740K01K81",
-     "schemeCode": 126393,
-     "fundHouse": "DSP Mutual Fund",
-     "launched": "2014-02-06",
-     "expenseRatio": 1.09,
-     "aumCr": 3821.1,
-     "volatility": 6.9598,
-     "fundRating": 4,
-     "riskLevel": "Very High Risk",
-     "managers": [
-      "Rohit Singhania",
-      "Preethi S",
-      "Shantanu Godambe",
-      "Kaivalya Nadkarni"
-     ],
-     "returns": {
-      "y1": 1.89028,
-      "y3": 9.96845,
-      "y5": 8.23588,
-      "inception": 9.74934
+      "y1": 1.41632,
+      "y3": 11.974,
+      "y5": 13.8102,
+      "inception": 14.4824
      }
     }
    ]
@@ -3065,7 +3127,7 @@
    "display": "Multi Asset",
    "group": "Hybrid",
    "sub": "Multi Asset Allocation",
-   "universe": 32,
+   "universe": 36,
    "funds": [
     {
      "name": "Quant Multi Asset Allocation Growth Direct Plan",
@@ -3074,9 +3136,9 @@
      "schemeCode": 120821,
      "fundHouse": "QUANT Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.13,
-     "aumCr": 6527.7,
-     "volatility": 10.5916,
+     "expenseRatio": 1.18,
+     "aumCr": 6608.2,
+     "volatility": 10.5857,
      "fundRating": 3,
      "riskLevel": "High Risk",
      "managers": [
@@ -3089,10 +3151,10 @@
       "Yug Tibrewal"
      ],
      "returns": {
-      "y1": 11.2247,
-      "y3": 22.266,
-      "y5": 18.4879,
-      "inception": 15.5105
+      "y1": 11.638,
+      "y3": 21.4216,
+      "y5": 17.8069,
+      "inception": 15.5705
      }
     },
     {
@@ -3102,9 +3164,9 @@
      "schemeCode": 148457,
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2020-08-28",
-     "expenseRatio": 0.46,
-     "aumCr": 17983.9,
-     "volatility": 9.49549,
+     "expenseRatio": 0.47,
+     "aumCr": 18044.3,
+     "volatility": 9.51865,
      "fundRating": null,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -3115,10 +3177,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": 5.69351,
-      "y3": 18.1182,
-      "y5": 14.3535,
-      "inception": 16.9581
+      "y1": 8.22979,
+      "y3": 18.5236,
+      "y5": 14.597,
+      "inception": 17.2655
      }
     },
     {
@@ -3128,9 +3190,9 @@
      "schemeCode": 152056,
      "fundHouse": "DSP Mutual Fund",
      "launched": "2023-09-29",
-     "expenseRatio": 0.64,
-     "aumCr": 10989.9,
-     "volatility": 8.86128,
+     "expenseRatio": 0.63,
+     "aumCr": 10819.8,
+     "volatility": 8.89303,
      "fundRating": null,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -3139,10 +3201,10 @@
       "Shantanu Godambe"
      ],
      "returns": {
-      "y1": 6.79287,
-      "y3": 17.4967,
+      "y1": 9.92335,
+      "y3": 18.3983,
       "y5": 0,
-      "inception": 17.3642
+      "inception": 18.0651
      }
     },
     {
@@ -3152,9 +3214,9 @@
      "schemeCode": 152064,
      "fundHouse": "Kotak Mutual Fund",
      "launched": "2023-09-22",
-     "expenseRatio": 0.61,
-     "aumCr": 15282.8,
-     "volatility": 12.2425,
+     "expenseRatio": 0.64,
+     "aumCr": 15235.7,
+     "volatility": 12.2986,
      "fundRating": null,
      "riskLevel": "High Risk",
      "managers": [
@@ -3164,36 +3226,10 @@
       "Jeetu Sonar"
      ],
      "returns": {
-      "y1": 7.44688,
-      "y3": 17.1815,
+      "y1": 10.2715,
+      "y3": 17.4873,
       "y5": 0,
-      "inception": 16.9897
-     }
-    },
-    {
-     "name": "Whiteoak Capital Multi Asset Allocation Growth Direct Plan",
-     "kuveraCode": "YED105G-GR",
-     "isin": "INF03VN01761",
-     "schemeCode": 151745,
-     "fundHouse": "WhiteOak Capital Mutual Fund",
-     "launched": "2023-05-19",
-     "expenseRatio": 0.65,
-     "aumCr": 8777.5,
-     "volatility": 5.5904,
-     "fundRating": null,
-     "riskLevel": "High Risk",
-     "managers": [
-      "Piyush Baranwal",
-      "Ramesh Mantri",
-      "Trupti Agrawal",
-      "Dheeresh Pathak",
-      "Ashish Agrawal"
-     ],
-     "returns": {
-      "y1": 7.77114,
-      "y3": 16.5033,
-      "y5": 0,
-      "inception": 15.7265
+      "inception": 16.9479
      }
     },
     {
@@ -3204,8 +3240,8 @@
      "fundHouse": "Aditya Birla Sun Life Mutual Fund",
      "launched": "2023-02-02",
      "expenseRatio": 0.67,
-     "aumCr": 7618.2,
-     "volatility": 9.81219,
+     "aumCr": 7477.7,
+     "volatility": 9.86799,
      "fundRating": null,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -3214,58 +3250,36 @@
       "Sachin Wankhede"
      ],
      "returns": {
-      "y1": 5.82674,
-      "y3": 15.4022,
+      "y1": 10.3823,
+      "y3": 16.8091,
       "y5": 0,
-      "inception": 15.8937
+      "inception": 16.6735
      }
     },
     {
-     "name": "UTI Multi Asset Allocation Growth Direct Plan",
-     "kuveraCode": "UTW2D2-GR",
-     "isin": "INF789F01VE6",
-     "schemeCode": 120760,
-     "fundHouse": "UTI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.73,
-     "aumCr": 6634.4,
-     "volatility": 10.3746,
-     "fundRating": 1,
+     "name": "Whiteoak Capital Multi Asset Allocation Growth Direct Plan",
+     "kuveraCode": "YED105G-GR",
+     "isin": "INF03VN01761",
+     "schemeCode": 151745,
+     "fundHouse": "WhiteOak Capital Mutual Fund",
+     "launched": "2023-05-19",
+     "expenseRatio": 0.64,
+     "aumCr": 9137.3,
+     "volatility": 5.62356,
+     "fundRating": null,
      "riskLevel": "High Risk",
      "managers": [
-      "Sharwan Goyal",
-      "Jaydeep Bhowal",
-      "Lokesh Kulthia"
+      "Piyush Baranwal",
+      "Ramesh Mantri",
+      "Trupti Agrawal",
+      "Dheeresh Pathak",
+      "Ashish Agrawal"
      ],
      "returns": {
-      "y1": 0.23167,
-      "y3": 14.6848,
-      "y5": 12.4556,
-      "inception": 9.76861
-     }
-    },
-    {
-     "name": "SBI Multi Asset Allocation Growth Direct Plan",
-     "kuveraCode": "SBD101G-GR",
-     "isin": "INF200K01TZ3",
-     "schemeCode": 119843,
-     "fundHouse": "SBI Mutual Fund",
-     "launched": "2013-03-19",
-     "expenseRatio": 0.71,
-     "aumCr": 20935,
-     "volatility": 6.58323,
-     "fundRating": 5,
-     "riskLevel": "High Risk",
-     "managers": [
-      "Dinesh Balachandran",
-      "Mansi Sajeja",
-      "Vandna Soni"
-     ],
-     "returns": {
-      "y1": 5.17798,
-      "y3": 14.3633,
-      "y5": 12.6515,
-      "inception": 12.0698
+      "y1": 8.92671,
+      "y3": 16.7065,
+      "y5": 0,
+      "inception": 15.9559
      }
     },
     {
@@ -3275,9 +3289,9 @@
      "schemeCode": 150865,
      "fundHouse": "Baroda BNP Paribas Mutual Fund",
      "launched": "2022-12-26",
-     "expenseRatio": 0.88,
-     "aumCr": 1486.4,
-     "volatility": 10.0721,
+     "expenseRatio": 0.87,
+     "aumCr": 1397.9,
+     "volatility": 10.1052,
      "fundRating": null,
      "riskLevel": "High Risk",
      "managers": [
@@ -3286,10 +3300,10 @@
       "Kushant Arora"
      ],
      "returns": {
-      "y1": 2.20811,
-      "y3": 13.7495,
+      "y1": 6.46482,
+      "y3": 15.0907,
       "y5": 0,
-      "inception": 13.9672
+      "inception": 14.9523
      }
     },
     {
@@ -3299,9 +3313,9 @@
      "schemeCode": 120524,
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.27,
-     "aumCr": 2611.1,
-     "volatility": 10.3852,
+     "expenseRatio": 1.23,
+     "aumCr": 2616.4,
+     "volatility": 10.3896,
      "fundRating": 1,
      "riskLevel": "Very High Risk",
      "managers": [
@@ -3313,10 +3327,58 @@
       "Krishnaa N"
      ],
      "returns": {
-      "y1": 3.90281,
-      "y3": 13.2293,
-      "y5": 8.28415,
-      "inception": 10.6868
+      "y1": 7.63769,
+      "y3": 14.6903,
+      "y5": 9.04779,
+      "inception": 10.8982
+     }
+    },
+    {
+     "name": "SBI Multi Asset Allocation Growth Direct Plan",
+     "kuveraCode": "SBD101G-GR",
+     "isin": "INF200K01TZ3",
+     "schemeCode": 119843,
+     "fundHouse": "SBI Mutual Fund",
+     "launched": "2013-03-19",
+     "expenseRatio": 0.69,
+     "aumCr": 21044.1,
+     "volatility": 6.60093,
+     "fundRating": 5,
+     "riskLevel": "High Risk",
+     "managers": [
+      "Dinesh Balachandran",
+      "Mansi Sajeja",
+      "Vandna Soni"
+     ],
+     "returns": {
+      "y1": 5.75526,
+      "y3": 14.6845,
+      "y5": 12.8277,
+      "inception": 12.1237
+     }
+    },
+    {
+     "name": "UTI Multi Asset Allocation Growth Direct Plan",
+     "kuveraCode": "UTW2D2-GR",
+     "isin": "INF789F01VE6",
+     "schemeCode": 120760,
+     "fundHouse": "UTI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.9,
+     "aumCr": 6634.4,
+     "volatility": 10.3789,
+     "fundRating": 1,
+     "riskLevel": "High Risk",
+     "managers": [
+      "Sharwan Goyal",
+      "Jaydeep Bhowal",
+      "Lokesh Kulthia"
+     ],
+     "returns": {
+      "y1": 3.00495,
+      "y3": 14.6338,
+      "y5": 13.1533,
+      "inception": 10.0024
      }
     }
    ]
@@ -3334,10 +3396,10 @@
      "schemeCode": 151060,
      "fundHouse": "HSBC Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.59,
-     "aumCr": 1475.3,
-     "volatility": 6.2976,
-     "fundRating": null,
+     "expenseRatio": 1.47,
+     "aumCr": 1557.9,
+     "volatility": 6.29629,
+     "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
       "Mahesh Chhabria",
@@ -3347,10 +3409,10 @@
       "Mayank Chaturvedi"
      ],
      "returns": {
-      "y1": 6.1119,
-      "y3": 12.4563,
-      "y5": 10.7061,
-      "inception": 9.92581
+      "y1": 9.54624,
+      "y3": 13.2677,
+      "y5": 11.1693,
+      "inception": 10.0679
      }
     },
     {
@@ -3360,9 +3422,9 @@
      "schemeCode": 140347,
      "fundHouse": "EDELWEISS Mutual Fund",
      "launched": "2014-10-13",
-     "expenseRatio": 1.15,
-     "aumCr": 1659.5,
-     "volatility": 4.76805,
+     "expenseRatio": 1.14,
+     "aumCr": 1490.4,
+     "volatility": 4.7668,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -3372,34 +3434,10 @@
       "Rahul Dedhia"
      ],
      "returns": {
-      "y1": 6.75227,
-      "y3": 11.0147,
-      "y5": 9.30741,
-      "inception": 9.70638
-     }
-    },
-    {
-     "name": "Tata Equity Saving Growth Direct Plan",
-     "kuveraCode": "TAIFMGZ-GR",
-     "isin": "INF277K01QH5",
-     "schemeCode": 119960,
-     "fundHouse": "TATA Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.58,
-     "aumCr": 284.6,
-     "volatility": 4.89877,
-     "fundRating": 3,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Murthy Nagarajan",
-      "Sailesh Jain",
-      "Tapan Patel"
-     ],
-     "returns": {
-      "y1": 7.53876,
-      "y3": 10.582,
-      "y5": 8.92139,
-      "inception": 8.58995
+      "y1": 7.91694,
+      "y3": 11.4123,
+      "y5": 9.63019,
+      "inception": 9.81129
      }
     },
     {
@@ -3409,9 +3447,9 @@
      "schemeCode": 145693,
      "fundHouse": "Mirae Asset Mutual Fund",
      "launched": "2018-12-17",
-     "expenseRatio": 0.72,
-     "aumCr": 2040.6,
-     "volatility": 7.31383,
+     "expenseRatio": 0.73,
+     "aumCr": 1994.2,
+     "volatility": 7.3036,
      "fundRating": 4,
      "riskLevel": "Moderately High Risk",
      "managers": [
@@ -3421,10 +3459,35 @@
       "Basant Bafna"
      ],
      "returns": {
-      "y1": 3.66626,
-      "y3": 9.74268,
-      "y5": 8.58011,
-      "inception": 11.1044
+      "y1": 6.29726,
+      "y3": 10.9167,
+      "y5": 9.11417,
+      "inception": 11.497
+     }
+    },
+    {
+     "name": "Axis Equity Saving Growth Direct Plan",
+     "kuveraCode": "AXESDG-GR",
+     "isin": "INF846K01VJ3",
+     "schemeCode": 135120,
+     "fundHouse": "AXIS Mutual Fund",
+     "launched": "2015-08-14",
+     "expenseRatio": 1.58,
+     "aumCr": 854.8,
+     "volatility": 6.84311,
+     "fundRating": 4,
+     "riskLevel": "Moderately High Risk",
+     "managers": [
+      "Devang Shah",
+      "Hardik Shah",
+      "Mayank Hyanki",
+      "Krishnaa N"
+     ],
+     "returns": {
+      "y1": 6.20125,
+      "y3": 10.1587,
+      "y5": 8.00266,
+      "inception": 9.3224
      }
     },
     {
@@ -3435,8 +3498,8 @@
      "fundHouse": "Kotak Mutual Fund",
      "launched": "2014-10-13",
      "expenseRatio": 1.07,
-     "aumCr": 10683.9,
-     "volatility": 5.66636,
+     "aumCr": 10442.5,
+     "volatility": 5.66691,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -3445,10 +3508,10 @@
       "Hiten Shah"
      ],
      "returns": {
-      "y1": 2.31286,
-      "y3": 9.73819,
-      "y5": 9.59995,
-      "inception": 9.66128
+      "y1": 4.06389,
+      "y3": 10.1008,
+      "y5": 9.56718,
+      "inception": 9.76639
      }
     },
     {
@@ -3458,9 +3521,9 @@
      "schemeCode": 140444,
      "fundHouse": "MAHINDRA MUTUAL FUND",
      "launched": "2017-02-01",
-     "expenseRatio": 1.25,
-     "aumCr": 530.3,
-     "volatility": 7.72201,
+     "expenseRatio": 1.24,
+     "aumCr": 519.2,
+     "volatility": 7.70409,
      "fundRating": 4,
      "riskLevel": "Moderately High Risk",
      "managers": [
@@ -3470,35 +3533,10 @@
       "Navin Matta"
      ],
      "returns": {
-      "y1": 3.80154,
-      "y3": 9.08999,
-      "y5": 8.17155,
-      "inception": 10.0307
-     }
-    },
-    {
-     "name": "Axis Equity Saving Growth Direct Plan",
-     "kuveraCode": "AXESDG-GR",
-     "isin": "INF846K01VJ3",
-     "schemeCode": 135120,
-     "fundHouse": "AXIS Mutual Fund",
-     "launched": "2015-08-14",
-     "expenseRatio": 1.55,
-     "aumCr": 885.9,
-     "volatility": 6.85119,
-     "fundRating": 4,
-     "riskLevel": "Moderately High Risk",
-     "managers": [
-      "Devang Shah",
-      "Hardik Shah",
-      "Mayank Hyanki",
-      "Krishnaa N"
-     ],
-     "returns": {
-      "y1": 2.91339,
-      "y3": 8.95481,
-      "y5": 7.32146,
-      "inception": 8.99663
+      "y1": 5.87176,
+      "y3": 9.93809,
+      "y5": 8.34977,
+      "inception": 10.2735
      }
     },
     {
@@ -3508,11 +3546,11 @@
      "schemeCode": 147496,
      "fundHouse": "Baroda BNP Paribas Mutual Fund",
      "launched": "2019-07-25",
-     "expenseRatio": 1.34,
-     "aumCr": 288.7,
-     "volatility": 5.4382,
+     "expenseRatio": 1.33,
+     "aumCr": 267.4,
+     "volatility": 5.43911,
      "fundRating": 4,
-     "riskLevel": "Moderately High Risk",
+     "riskLevel": "Moderate Risk",
      "managers": [
       "Jitendra Sriram",
       "Vikram Pamnani",
@@ -3520,34 +3558,10 @@
       "Kushant Arora"
      ],
      "returns": {
-      "y1": 2.94026,
-      "y3": 8.94906,
-      "y5": 7.86767,
-      "inception": 8.82083
-     }
-    },
-    {
-     "name": "Invesco India Equity Saving Growth Direct Plan",
-     "kuveraCode": "RGESD1-GR",
-     "isin": "INF205KA1049",
-     "schemeCode": 146457,
-     "fundHouse": "INVESCO Mutual Fund",
-     "launched": "2019-03-07",
-     "expenseRatio": 1.49,
-     "aumCr": 280,
-     "volatility": 6.12096,
-     "fundRating": 3,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Deepak Gupta",
-      "Krishna Cheemalapati",
-      "Amey Sathe"
-     ],
-     "returns": {
-      "y1": -1.01799,
-      "y3": 8.37678,
-      "y5": 7.12121,
-      "inception": 8.6221
+      "y1": 4.97343,
+      "y3": 9.83586,
+      "y5": 8.48199,
+      "inception": 9.2325
      }
     },
     {
@@ -3558,9 +3572,9 @@
      "fundHouse": "SUNDARAM Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.65,
-     "aumCr": 1002.4,
-     "volatility": 5.89545,
-     "fundRating": null,
+     "aumCr": 943,
+     "volatility": 5.89428,
+     "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
       "Kumaresh Ramakrishnan",
@@ -3568,10 +3582,60 @@
       "Clyton Fernandes"
      ],
      "returns": {
-      "y1": -0.76784,
-      "y3": 8.36259,
-      "y5": 8.56274,
-      "inception": 9.28658
+      "y1": 1.59346,
+      "y3": 9.28494,
+      "y5": 8.62061,
+      "inception": 9.47194
+     }
+    },
+    {
+     "name": "HDFC Equity Saving Growth Direct Plan",
+     "kuveraCode": "HDMULGT-GR",
+     "isin": "INF179K01XT4",
+     "schemeCode": 119128,
+     "fundHouse": "HDFC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.29,
+     "aumCr": 5532.4,
+     "volatility": 5.83904,
+     "fundRating": 5,
+     "riskLevel": "Moderately High Risk",
+     "managers": [
+      "Anil Bamboli",
+      "Arun Agarwal",
+      "Anand Laddha",
+      "Dhruv Muchhal",
+      "Nandita Menezes"
+     ],
+     "returns": {
+      "y1": 4.30005,
+      "y3": 9.08793,
+      "y5": 8.37657,
+      "inception": 9.96524
+     }
+    },
+    {
+     "name": "Invesco India Equity Saving Growth Direct Plan",
+     "kuveraCode": "RGESD1-GR",
+     "isin": "INF205KA1049",
+     "schemeCode": 146457,
+     "fundHouse": "INVESCO Mutual Fund",
+     "launched": "2019-03-07",
+     "expenseRatio": 1.51,
+     "aumCr": 268.2,
+     "volatility": 6.11761,
+     "fundRating": 3,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Deepak Gupta",
+      "Krishna Cheemalapati",
+      "Amey Sathe"
+     ],
+     "returns": {
+      "y1": 2.16455,
+      "y3": 9.07343,
+      "y5": 7.59345,
+      "inception": 8.97329
      }
     }
    ]
@@ -3580,55 +3644,8 @@
    "display": "Arbitrage",
    "group": "Hybrid",
    "sub": "Arbitrage Fund",
-   "universe": 39,
+   "universe": 42,
    "funds": [
-    {
-     "name": "Tata Arbitrage Growth Direct Plan",
-     "kuveraCode": "TAAFGZ-GR",
-     "isin": "INF277K017Q3",
-     "schemeCode": 145724,
-     "fundHouse": "TATA Mutual Fund",
-     "launched": "2018-12-18",
-     "expenseRatio": 1.7,
-     "aumCr": 24949.6,
-     "volatility": 1.01098,
-     "fundRating": null,
-     "riskLevel": "Low Risk",
-     "managers": [
-      "Sailesh Jain"
-     ],
-     "returns": {
-      "y1": 6.79229,
-      "y3": 7.44063,
-      "y5": 6.87755,
-      "inception": 6.54197
-     }
-    },
-    {
-     "name": "HDFC Arbitrage Retail Growth Direct Plan",
-     "kuveraCode": "AFGT-GR",
-     "isin": "INF179K01UU8",
-     "schemeCode": 118931,
-     "fundHouse": "HDFC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.4,
-     "aumCr": 24438.9,
-     "volatility": 1.0138,
-     "fundRating": null,
-     "riskLevel": "Low Risk",
-     "managers": [
-      "Anil Bamboli",
-      "Arun Agarwal",
-      "Dhruv Muchhal",
-      "Nandita Menezes"
-     ],
-     "returns": {
-      "y1": 6.39317,
-      "y3": 7.43982,
-      "y5": 6.52003,
-      "inception": 6.62691
-     }
-    },
     {
      "name": "Invesco India Arbitrage Growth Direct Plan",
      "kuveraCode": "RGAFD1-GR",
@@ -3636,20 +3653,20 @@
      "schemeCode": 120401,
      "fundHouse": "INVESCO Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 2.31,
-     "aumCr": 30617.5,
-     "volatility": 1.04449,
+     "expenseRatio": 2.25,
+     "aumCr": 30395.9,
+     "volatility": 1.05137,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
       "Deepak Gupta",
-      "Pradeep Sukte"
+      "Pranav Gupta"
      ],
      "returns": {
-      "y1": 6.85705,
-      "y3": 7.43195,
-      "y5": 7.0877,
-      "inception": 6.95776
+      "y1": 6.91689,
+      "y3": 7.47086,
+      "y5": 7.17157,
+      "inception": 6.96311
      }
     },
     {
@@ -3659,19 +3676,41 @@
      "schemeCode": 119771,
      "fundHouse": "Kotak Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 2.4,
-     "aumCr": 75712.3,
-     "volatility": 1.03425,
+     "expenseRatio": 2.32,
+     "aumCr": 75274.9,
+     "volatility": 1.04056,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
       "Hiten Shah"
      ],
      "returns": {
-      "y1": 6.74041,
-      "y3": 7.42646,
-      "y5": 6.95545,
-      "inception": 7.04041
+      "y1": 6.80209,
+      "y3": 7.44006,
+      "y5": 7.0123,
+      "inception": 7.04289
+     }
+    },
+    {
+     "name": "Tata Arbitrage Growth Direct Plan",
+     "kuveraCode": "TAAFGZ-GR",
+     "isin": "INF277K017Q3",
+     "schemeCode": 145724,
+     "fundHouse": "TATA Mutual Fund",
+     "launched": "2018-12-18",
+     "expenseRatio": 1.61,
+     "aumCr": 24539.3,
+     "volatility": 1.02211,
+     "fundRating": null,
+     "riskLevel": "Low Risk",
+     "managers": [
+      "Sailesh Jain"
+     ],
+     "returns": {
+      "y1": 6.81706,
+      "y3": 7.43814,
+      "y5": 6.93789,
+      "inception": 6.54701
      }
     },
     {
@@ -3681,9 +3720,9 @@
      "schemeCode": 119526,
      "fundHouse": "Aditya Birla Sun Life Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 1.26,
-     "aumCr": 27237.1,
-     "volatility": 1.10742,
+     "expenseRatio": 1.24,
+     "aumCr": 26933.2,
+     "volatility": 1.11197,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
@@ -3692,10 +3731,10 @@
       "Krina Mehta"
      ],
      "returns": {
-      "y1": 6.74921,
-      "y3": 7.38982,
-      "y5": 6.82572,
-      "inception": 6.98203
+      "y1": 6.78635,
+      "y3": 7.40884,
+      "y5": 6.88734,
+      "inception": 6.98375
      }
     },
     {
@@ -3705,22 +3744,23 @@
      "schemeCode": 130206,
      "fundHouse": "EDELWEISS Mutual Fund",
      "launched": "2014-06-27",
-     "expenseRatio": 1.67,
-     "aumCr": 14849.1,
-     "volatility": 0.998935,
+     "expenseRatio": 1.58,
+     "aumCr": 14250.1,
+     "volatility": 1.00558,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
       "Bhavesh Jain",
       "Rahul Dedhia",
       "Amit Vora",
-      "Hetul Raval"
+      "Hetul Raval",
+      "Rakesh Prajapati"
      ],
      "returns": {
-      "y1": 6.68475,
-      "y3": 7.36583,
-      "y5": 6.9114,
-      "inception": 6.83974
+      "y1": 6.69983,
+      "y3": 7.38883,
+      "y5": 6.95998,
+      "inception": 6.84243
      }
     },
     {
@@ -3730,9 +3770,9 @@
      "schemeCode": 148401,
      "fundHouse": "Mirae Asset Mutual Fund",
      "launched": "2020-06-19",
-     "expenseRatio": 2.69,
-     "aumCr": 3838.2,
-     "volatility": 1.02134,
+     "expenseRatio": 2.57,
+     "aumCr": 3571,
+     "volatility": 1.04172,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
@@ -3741,10 +3781,10 @@
       "Krishnpal Yadav"
      ],
      "returns": {
-      "y1": 6.75508,
-      "y3": 7.34146,
-      "y5": 6.78262,
-      "inception": 6.24327
+      "y1": 6.77917,
+      "y3": 7.36005,
+      "y5": 6.84303,
+      "inception": 6.26303
      }
     },
     {
@@ -3754,20 +3794,21 @@
      "schemeCode": 130773,
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2014-08-14",
-     "expenseRatio": 1.45,
-     "aumCr": 10594.1,
-     "volatility": 1.0265,
+     "expenseRatio": 1.41,
+     "aumCr": 10167.6,
+     "volatility": 1.03415,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
       "Devang Shah",
-      "Sachin Jain"
+      "Sachin Jain",
+      "Pawan Jhangiani"
      ],
      "returns": {
-      "y1": 6.68072,
-      "y3": 7.31621,
-      "y5": 6.83788,
-      "inception": 6.70573
+      "y1": 6.72108,
+      "y3": 7.3225,
+      "y5": 6.88582,
+      "inception": 6.70913
      }
     },
     {
@@ -3777,9 +3818,9 @@
      "schemeCode": 120795,
      "fundHouse": "UTI Mutual Fund",
      "launched": "2013-01-23",
-     "expenseRatio": 1.28,
-     "aumCr": 11131.5,
-     "volatility": 1.00974,
+     "expenseRatio": 1.25,
+     "aumCr": 10900.2,
+     "volatility": 1.01541,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
@@ -3788,36 +3829,62 @@
       "Monish Lotia"
      ],
      "returns": {
-      "y1": 6.62687,
-      "y3": 7.29188,
-      "y5": 6.73049,
-      "inception": 6.75975
+      "y1": 6.64877,
+      "y3": 7.31077,
+      "y5": 6.78818,
+      "inception": 6.76128
      }
     },
     {
-     "name": "Bandhan Arbitrage Growth Direct Plan",
-     "kuveraCode": "D209-GR",
-     "isin": "INF194K01Y60",
-     "schemeCode": 118474,
-     "fundHouse": "BANDHAN Mutual Fund",
-     "launched": "2013-01-17",
-     "expenseRatio": 1.67,
-     "aumCr": 7796.1,
-     "volatility": 0.995178,
+     "name": "Nippon India Arbitrage Growth Direct Plan",
+     "kuveraCode": "AFAG-GR",
+     "isin": "INF204K01XZ7",
+     "schemeCode": 118585,
+     "fundHouse": "Nippon India Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.34,
+     "aumCr": 17215.9,
+     "volatility": 1.08103,
      "fundRating": null,
      "riskLevel": "Low Risk",
      "managers": [
-      "Harshal Joshi",
-      "Brijesh Shah",
-      "Ritika Behera",
-      "Gaurav Satra",
-      "Kapil Kankonkar"
+      "Kinjal Desai",
+      "Vikash Agarwal",
+      "Nemish Sheth",
+      "Rohit Shah",
+      "Amber Singhania"
      ],
      "returns": {
-      "y1": 6.49703,
-      "y3": 7.27855,
-      "y5": 6.76336,
-      "inception": 6.91049
+      "y1": 6.773,
+      "y3": 7.29976,
+      "y5": 6.86667,
+      "inception": 7.07353
+     }
+    },
+    {
+     "name": "ICICI Prudential Arbitrage Growth Direct Plan",
+     "kuveraCode": "8178-GR",
+     "isin": "INF109K016O4",
+     "schemeCode": 120364,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.63,
+     "aumCr": 35576.3,
+     "volatility": 1.06565,
+     "fundRating": null,
+     "riskLevel": "Low Risk",
+     "managers": [
+      "Nikhil Kabra",
+      "Sharmila D'Silva",
+      "Darshil Dedhia",
+      "Ajaykumar Solanki",
+      "Archana Nair"
+     ],
+     "returns": {
+      "y1": 6.66771,
+      "y3": 7.2929,
+      "y5": 6.80076,
+      "inception": 7.01415
      }
     }
    ]
@@ -3829,15 +3896,40 @@
    "universe": 18,
    "funds": [
     {
+     "name": "ICICI Prudential Conservative Hybrid Growth Direct Plan",
+     "kuveraCode": "8188-GR",
+     "isin": "INF109K01S39",
+     "schemeCode": 120616,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1.04,
+     "aumCr": 3269.9,
+     "volatility": 4.22547,
+     "fundRating": 5,
+     "riskLevel": "High Risk",
+     "managers": [
+      "Manish Banthia",
+      "Akhil Kakkar",
+      "Roshan Chutkey",
+      "Sharmila D'Silva"
+     ],
+     "returns": {
+      "y1": 3.77331,
+      "y3": 9.09756,
+      "y5": 8.27703,
+      "inception": 10.2436
+     }
+    },
+    {
      "name": "Parag Parikh Conservative Hybrid Growth Direct Plan",
      "kuveraCode": "PPCHFGZ-GR",
      "isin": "INF879O01175",
      "schemeCode": 148958,
      "fundHouse": "PPFAS Mutual Fund",
      "launched": "2021-05-26",
-     "expenseRatio": 0.31,
-     "aumCr": 3481.4,
-     "volatility": 2.96619,
+     "expenseRatio": 0.32,
+     "aumCr": 3453.7,
+     "volatility": 2.9796,
      "fundRating": 5,
      "riskLevel": "Moderately High Risk",
      "managers": [
@@ -3849,10 +3941,10 @@
       "Mansi Kariya"
      ],
      "returns": {
-      "y1": 3.11185,
-      "y3": 9.15709,
-      "y5": 8.94419,
-      "inception": 9.11568
+      "y1": 3.6153,
+      "y3": 9.02679,
+      "y5": 9.04521,
+      "inception": 9.1536
      }
     },
     {
@@ -3862,9 +3954,9 @@
      "schemeCode": 120073,
      "fundHouse": "HSBC Mutual Fund",
      "launched": "2013-01-10",
-     "expenseRatio": 1.2,
-     "aumCr": 156.3,
-     "volatility": 4.94361,
+     "expenseRatio": 1.18,
+     "aumCr": 151.6,
+     "volatility": 4.94275,
      "fundRating": 4,
      "riskLevel": "Moderately High Risk",
      "managers": [
@@ -3875,107 +3967,10 @@
       "Mayank Chaturvedi"
      ],
      "returns": {
-      "y1": 1.09169,
-      "y3": 8.72961,
-      "y5": 7.27477,
-      "inception": 8.61044
-     }
-    },
-    {
-     "name": "ICICI Prudential Conservative Hybrid Growth Direct Plan",
-     "kuveraCode": "8188-GR",
-     "isin": "INF109K01S39",
-     "schemeCode": 120616,
-     "fundHouse": "ICICI Prudential Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 1.04,
-     "aumCr": 3329.1,
-     "volatility": 4.22397,
-     "fundRating": 5,
-     "riskLevel": "High Risk",
-     "managers": [
-      "Manish Banthia",
-      "Akhil Kakkar",
-      "Roshan Chutkey",
-      "Sharmila D'Silva"
-     ],
-     "returns": {
-      "y1": 2.07899,
-      "y3": 8.64322,
-      "y5": 8.05516,
-      "inception": 10.1377
-     }
-    },
-    {
-     "name": "DSP Conservative Hybrid Growth Direct Plan",
-     "kuveraCode": "DS717-GR",
-     "isin": "INF740K01NO5",
-     "schemeCode": 118994,
-     "fundHouse": "DSP Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.64,
-     "aumCr": 178.3,
-     "volatility": 4.35371,
-     "fundRating": 4,
-     "riskLevel": "Moderately High Risk",
-     "managers": [
-      "Abhishek Singh",
-      "Shantanu Godambe"
-     ],
-     "returns": {
-      "y1": 2.55005,
-      "y3": 8.59985,
-      "y5": 7.2277,
-      "inception": 8.28553
-     }
-    },
-    {
-     "name": "Nippon India Conservative Hybrid Growth Direct Plan",
-     "kuveraCode": "MIAG-GR",
-     "isin": "INF204K01YV4",
-     "schemeCode": 118726,
-     "fundHouse": "Nippon India Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.99,
-     "aumCr": 983.9,
-     "volatility": 3.68618,
-     "fundRating": 4,
-     "riskLevel": "High Risk",
-     "managers": [
-      "Dhrumil Shah",
-      "Kinjal Desai",
-      "Sushil Budhia",
-      "Akshay Sharma",
-      "Amber Singhania"
-     ],
-     "returns": {
-      "y1": 5.66241,
-      "y3": 8.49407,
-      "y5": 8.0631,
-      "inception": 7.52374
-     }
-    },
-    {
-     "name": "Kotak Conservative Hybrid Growth Direct Plan",
-     "kuveraCode": "KO41D-GR",
-     "isin": "INF174K01JZ1",
-     "schemeCode": 120154,
-     "fundHouse": "Kotak Mutual Fund",
-     "launched": "2013-01-30",
-     "expenseRatio": 0.61,
-     "aumCr": 2832.7,
-     "volatility": 4.83847,
-     "fundRating": 5,
-     "riskLevel": "Moderately High Risk",
-     "managers": [
-      "Abhishek Bisen",
-      "Shibani Kurian"
-     ],
-     "returns": {
-      "y1": 0.8341,
-      "y3": 8.48949,
-      "y5": 8.00536,
-      "inception": 10.1505
+      "y1": 3.29073,
+      "y3": 8.96203,
+      "y5": 7.39266,
+      "inception": 8.66363
      }
     },
     {
@@ -3986,19 +3981,19 @@
      "fundHouse": "Aditya Birla Sun Life Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.96,
-     "aumCr": 1501.5,
-     "volatility": 5.01431,
-     "fundRating": 4,
+     "aumCr": 1467,
+     "volatility": 5.00882,
+     "fundRating": 5,
      "riskLevel": "Moderately High Risk",
      "managers": [
       "Mohit Sharma",
       "Harshil Suvarnkar"
      ],
      "returns": {
-      "y1": 2.78929,
-      "y3": 8.43809,
-      "y5": 7.71418,
-      "inception": 10.044
+      "y1": 4.09679,
+      "y3": 8.89219,
+      "y5": 7.96733,
+      "inception": 10.1292
      }
     },
     {
@@ -4009,19 +4004,91 @@
      "fundHouse": "Aditya Birla Sun Life Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.96,
-     "aumCr": 1501.5,
-     "volatility": 5.01431,
-     "fundRating": 4,
+     "aumCr": 1467,
+     "volatility": 5.00882,
+     "fundRating": 5,
      "riskLevel": "Moderately High Risk",
      "managers": [
       "Mohit Sharma",
       "Harshil Suvarnkar"
      ],
      "returns": {
-      "y1": 2.78929,
-      "y3": 8.43809,
-      "y5": 7.71418,
-      "inception": 10.044
+      "y1": 4.09679,
+      "y3": 8.89219,
+      "y5": 7.96733,
+      "inception": 10.1292
+     }
+    },
+    {
+     "name": "Kotak Conservative Hybrid Growth Direct Plan",
+     "kuveraCode": "KO41D-GR",
+     "isin": "INF174K01JZ1",
+     "schemeCode": 120154,
+     "fundHouse": "Kotak Mutual Fund",
+     "launched": "2013-01-30",
+     "expenseRatio": 0.61,
+     "aumCr": 2732.8,
+     "volatility": 4.84361,
+     "fundRating": 5,
+     "riskLevel": "Moderately High Risk",
+     "managers": [
+      "Abhishek Bisen",
+      "Shibani Kurian"
+     ],
+     "returns": {
+      "y1": 3.22258,
+      "y3": 8.88352,
+      "y5": 8.19093,
+      "inception": 10.2753
+     }
+    },
+    {
+     "name": "Nippon India Conservative Hybrid Growth Direct Plan",
+     "kuveraCode": "MIAG-GR",
+     "isin": "INF204K01YV4",
+     "schemeCode": 118726,
+     "fundHouse": "Nippon India Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 1,
+     "aumCr": 977.1,
+     "volatility": 3.68165,
+     "fundRating": 4,
+     "riskLevel": "High Risk",
+     "managers": [
+      "Dhrumil Shah",
+      "Kinjal Desai",
+      "Sushil Budhia",
+      "Akshay Sharma",
+      "Amber Singhania"
+     ],
+     "returns": {
+      "y1": 6.41573,
+      "y3": 8.86985,
+      "y5": 8.20776,
+      "inception": 7.60085
+     }
+    },
+    {
+     "name": "DSP Conservative Hybrid Growth Direct Plan",
+     "kuveraCode": "DS717-GR",
+     "isin": "INF740K01NO5",
+     "schemeCode": 118994,
+     "fundHouse": "DSP Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.64,
+     "aumCr": 175.2,
+     "volatility": 4.3524,
+     "fundRating": 4,
+     "riskLevel": "Moderately High Risk",
+     "managers": [
+      "Abhishek Singh",
+      "Shantanu Godambe"
+     ],
+     "returns": {
+      "y1": 4.12544,
+      "y3": 8.75274,
+      "y5": 7.76211,
+      "inception": 8.40285
      }
     },
     {
@@ -4031,10 +4098,10 @@
      "schemeCode": 150206,
      "fundHouse": "Baroda BNP Paribas Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.49,
-     "aumCr": 943.9,
-     "volatility": 3.77132,
-     "fundRating": null,
+     "expenseRatio": 0.48,
+     "aumCr": 949.1,
+     "volatility": 3.77213,
+     "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
       "Prashant Pimple",
@@ -4043,10 +4110,10 @@
       "Ankeet Pandya"
      ],
      "returns": {
-      "y1": 3.81724,
-      "y3": 8.35118,
-      "y5": 7.29276,
-      "inception": 9.17222
+      "y1": 4.72129,
+      "y3": 8.56419,
+      "y5": 7.48278,
+      "inception": 9.23927
      }
     },
     {
@@ -4057,8 +4124,8 @@
      "fundHouse": "SBI Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.98,
-     "aumCr": 10226.2,
-     "volatility": 4.27242,
+     "aumCr": 10107.4,
+     "volatility": 4.2724,
      "fundRating": 5,
      "riskLevel": "Moderately High Risk",
      "managers": [
@@ -4066,10 +4133,10 @@
       "Mansi Sajeja"
      ],
      "returns": {
-      "y1": 3.99054,
-      "y3": 8.30101,
-      "y5": 8.22807,
-      "inception": 9.57935
+      "y1": 3.93599,
+      "y3": 8.405,
+      "y5": 8.02713,
+      "inception": 9.58283
      }
     }
    ]
@@ -4078,32 +4145,8 @@
    "display": "Liquid",
    "group": "Debt",
    "sub": "Liquid Fund",
-   "universe": 43,
+   "universe": 45,
    "funds": [
-    {
-     "name": "Aditya Birla Sun Life Liquid Growth Direct Plan",
-     "kuveraCode": "BS153GZ-GR",
-     "isin": "INF209K01VA3",
-     "schemeCode": 119568,
-     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.21,
-     "aumCr": 69830.1,
-     "volatility": 0.190411,
-     "fundRating": null,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Sunaina Cunha",
-      "Kaustubh Gupta",
-      "Sanjay Pawar"
-     ],
-     "returns": {
-      "y1": 6.60196,
-      "y3": 7.00732,
-      "y5": 6.45635,
-      "inception": 6.90172
-     }
-    },
     {
      "name": "Edelweiss Liquid Growth Direct Plan",
      "kuveraCode": "EDILD1-GR",
@@ -4112,8 +4155,8 @@
      "fundHouse": "EDELWEISS Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.1,
-     "aumCr": 13272.2,
-     "volatility": 0.191895,
+     "aumCr": 11740.8,
+     "volatility": 0.191692,
      "fundRating": null,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4121,10 +4164,10 @@
       "Hetul Raval"
      ],
      "returns": {
-      "y1": 6.56618,
-      "y3": 7.00555,
-      "y5": 6.43277,
-      "inception": 6.81181
+      "y1": 6.56036,
+      "y3": 6.97117,
+      "y5": 6.47401,
+      "inception": 6.80575
      }
     },
     {
@@ -4135,8 +4178,8 @@
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.13,
-     "aumCr": 56437.8,
-     "volatility": 0.143272,
+     "aumCr": 53470.1,
+     "volatility": 0.143639,
      "fundRating": null,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4145,34 +4188,34 @@
       "Sachin Jain"
      ],
      "returns": {
-      "y1": 6.60184,
-      "y3": 7.00204,
-      "y5": 6.4422,
-      "inception": 6.86453
+      "y1": 6.60193,
+      "y3": 6.96927,
+      "y5": 6.4856,
+      "inception": 6.85855
      }
     },
     {
-     "name": "Sundaram Liquid Growth Direct Plan",
-     "kuveraCode": "SULFZG-GR",
-     "isin": "INF173K01GU0",
-     "schemeCode": 149664,
-     "fundHouse": "SUNDARAM Mutual Fund",
+     "name": "Aditya Birla Sun Life Liquid Growth Direct Plan",
+     "kuveraCode": "BS153GZ-GR",
+     "isin": "INF209K01VA3",
+     "schemeCode": 119568,
+     "fundHouse": "Aditya Birla Sun Life Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.14,
-     "aumCr": 9094.4,
-     "volatility": 0.184611,
+     "expenseRatio": 0.21,
+     "aumCr": 61166.5,
+     "volatility": 0.190489,
      "fundRating": null,
      "riskLevel": "Moderate Risk",
      "managers": [
-      "Kumaresh Ramakrishnan",
-      "Sandeep Agarwal",
-      "Ronak Shah"
+      "Sunaina Cunha",
+      "Kaustubh Gupta",
+      "Sanjay Pawar"
      ],
      "returns": {
-      "y1": 6.59307,
-      "y3": 6.99194,
-      "y5": 6.42532,
-      "inception": 6.09837
+      "y1": 6.58166,
+      "y3": 6.96874,
+      "y5": 6.49649,
+      "inception": 6.89415
      }
     },
     {
@@ -4183,8 +4226,8 @@
      "fundHouse": "Franklin Templeton Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.14,
-     "aumCr": 6082.1,
-     "volatility": 0.197169,
+     "aumCr": 4810.5,
+     "volatility": 0.197026,
      "fundRating": null,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4192,58 +4235,34 @@
       "Rohan Maru"
      ],
      "returns": {
-      "y1": 6.54845,
-      "y3": 6.98259,
-      "y5": 6.40814,
-      "inception": 6.91156
+      "y1": 6.58048,
+      "y3": 6.96048,
+      "y5": 6.45793,
+      "inception": 6.90749
      }
     },
     {
-     "name": "DSP Liquid Growth Direct Plan",
-     "kuveraCode": "DS798-GR",
-     "isin": "INF740K01QL4",
-     "schemeCode": 119125,
-     "fundHouse": "DSP Mutual Fund",
+     "name": "Sundaram Liquid Growth Direct Plan",
+     "kuveraCode": "SULFZG-GR",
+     "isin": "INF173K01GU0",
+     "schemeCode": 149664,
+     "fundHouse": "SUNDARAM Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.12,
-     "aumCr": 27920.2,
-     "volatility": 0.181164,
-     "fundRating": null,
-     "riskLevel": "Low to Moderate Risk",
-     "managers": [
-      "Karan Mundhra",
-      "Shalini Vasanta",
-      "Kunal Khudania"
-     ],
-     "returns": {
-      "y1": 6.57182,
-      "y3": 6.98057,
-      "y5": 6.4112,
-      "inception": 6.82953
-     }
-    },
-    {
-     "name": "Nippon India Liquid Growth Direct Plan",
-     "kuveraCode": "LFAG-GR",
-     "isin": "INF204K01ZH0",
-     "schemeCode": 118701,
-     "fundHouse": "Nippon India Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.2,
-     "aumCr": 43124.9,
-     "volatility": 0.194047,
+     "expenseRatio": 0.14,
+     "aumCr": 6727.3,
+     "volatility": 0.184431,
      "fundRating": null,
      "riskLevel": "Moderate Risk",
      "managers": [
-      "Kinjal Desai",
-      "Vikash Agarwal",
-      "Amber Singhania"
+      "Kumaresh Ramakrishnan",
+      "Sandeep Agarwal",
+      "Ronak Shah"
      ],
      "returns": {
-      "y1": 6.57158,
-      "y3": 6.97852,
-      "y5": 6.42028,
-      "inception": 6.87398
+      "y1": 6.58541,
+      "y3": 6.95714,
+      "y5": 6.46879,
+      "inception": 6.09661
      }
     },
     {
@@ -4254,8 +4273,8 @@
      "fundHouse": "Groww Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.11,
-     "aumCr": 381.3,
-     "volatility": 0.164862,
+     "aumCr": 301.2,
+     "volatility": 0.164695,
      "fundRating": null,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4263,33 +4282,10 @@
       "Wilfred Gonsalves"
      ],
      "returns": {
-      "y1": 6.539,
-      "y3": 6.97653,
-      "y5": 6.30663,
-      "inception": 6.80722
-     }
-    },
-    {
-     "name": "Mahindra Manulife Liquid Growth Direct Plan",
-     "kuveraCode": "MHMLFDG-GR",
-     "isin": "INF174V01044",
-     "schemeCode": 139538,
-     "fundHouse": "MAHINDRA MUTUAL FUND",
-     "launched": "2016-07-04",
-     "expenseRatio": 0.15,
-     "aumCr": 1392.2,
-     "volatility": 0.151785,
-     "fundRating": null,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Rahul Pal",
-      "Amit Garg"
-     ],
-     "returns": {
-      "y1": 6.54584,
-      "y3": 6.9762,
-      "y5": 6.43921,
-      "inception": 6.22686
+      "y1": 6.544,
+      "y3": 6.94936,
+      "y5": 6.35781,
+      "inception": 6.80274
      }
     },
     {
@@ -4300,8 +4296,8 @@
      "fundHouse": "PGIM India Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.11,
-     "aumCr": 1030.9,
-     "volatility": 0.189852,
+     "aumCr": 1437.9,
+     "volatility": 0.18947,
      "fundRating": null,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4309,10 +4305,81 @@
       "Akhil Dhar"
      ],
      "returns": {
-      "y1": 6.53395,
-      "y3": 6.9738,
-      "y5": 6.42256,
-      "inception": 6.86378
+      "y1": 6.56025,
+      "y3": 6.94597,
+      "y5": 6.47103,
+      "inception": 6.85949
+     }
+    },
+    {
+     "name": "DSP Liquid Growth Direct Plan",
+     "kuveraCode": "DS798-GR",
+     "isin": "INF740K01QL4",
+     "schemeCode": 119125,
+     "fundHouse": "DSP Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.12,
+     "aumCr": 24725.5,
+     "volatility": 0.181119,
+     "fundRating": null,
+     "riskLevel": "Low to Moderate Risk",
+     "managers": [
+      "Karan Mundhra",
+      "Shalini Vasanta",
+      "Kunal Khudania"
+     ],
+     "returns": {
+      "y1": 6.55912,
+      "y3": 6.94587,
+      "y5": 6.45378,
+      "inception": 6.82327
+     }
+    },
+    {
+     "name": "Nippon India Liquid Growth Direct Plan",
+     "kuveraCode": "LFAG-GR",
+     "isin": "INF204K01ZH0",
+     "schemeCode": 118701,
+     "fundHouse": "Nippon India Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.2,
+     "aumCr": 40489.5,
+     "volatility": 0.1941,
+     "fundRating": null,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Kinjal Desai",
+      "Vikash Agarwal",
+      "Amber Singhania"
+     ],
+     "returns": {
+      "y1": 6.56805,
+      "y3": 6.94449,
+      "y5": 6.46251,
+      "inception": 6.86752
+     }
+    },
+    {
+     "name": "Mahindra Manulife Liquid Growth Direct Plan",
+     "kuveraCode": "MHMLFDG-GR",
+     "isin": "INF174V01044",
+     "schemeCode": 139538,
+     "fundHouse": "MAHINDRA MUTUAL FUND",
+     "launched": "2016-07-04",
+     "expenseRatio": 0.15,
+     "aumCr": 1041.4,
+     "volatility": 0.151846,
+     "fundRating": null,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Rahul Pal",
+      "Amit Garg"
+     ],
+     "returns": {
+      "y1": 6.54807,
+      "y3": 6.94339,
+      "y5": 6.48338,
+      "inception": 6.22488
      }
     }
    ]
@@ -4331,8 +4398,8 @@
      "fundHouse": "Franklin Templeton Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.26,
-     "aumCr": 1378.9,
-     "volatility": 2.28158,
+     "aumCr": 1408.6,
+     "volatility": 2.27589,
      "fundRating": 5,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4341,10 +4408,10 @@
       "Chandni Gupta"
      ],
      "returns": {
-      "y1": 5.79843,
-      "y3": 7.99693,
-      "y5": 6.77388,
-      "inception": 8.2929
+      "y1": 5.46859,
+      "y3": 7.82401,
+      "y5": 6.73604,
+      "inception": 8.25508
      }
     },
     {
@@ -4355,8 +4422,8 @@
      "fundHouse": "Baroda BNP Paribas Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.2,
-     "aumCr": 274.7,
-     "volatility": 2.07219,
+     "aumCr": 269.1,
+     "volatility": 2.06924,
      "fundRating": 4,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4364,10 +4431,10 @@
       "Vikram Pamnani"
      ],
      "returns": {
-      "y1": 5.32847,
-      "y3": 7.83228,
-      "y5": 6.27727,
-      "inception": 6.97836
+      "y1": 5.36681,
+      "y3": 7.7526,
+      "y5": 6.32192,
+      "inception": 6.97524
      }
     },
     {
@@ -4378,8 +4445,8 @@
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2017-07-13",
      "expenseRatio": 0.36,
-     "aumCr": 7768.1,
-     "volatility": 1.54424,
+     "aumCr": 7453.3,
+     "volatility": 1.54619,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4387,10 +4454,10 @@
       "Hardik Shah"
      ],
      "returns": {
-      "y1": 4.92174,
-      "y3": 7.69177,
-      "y5": 6.74737,
-      "inception": 7.42331
+      "y1": 4.8957,
+      "y3": 7.58964,
+      "y5": 6.7903,
+      "inception": 7.41537
      }
     },
     {
@@ -4401,8 +4468,8 @@
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.37,
-     "aumCr": 9051.1,
-     "volatility": 1.10731,
+     "aumCr": 8907.1,
+     "volatility": 1.11248,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4411,10 +4478,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": 4.67619,
-      "y3": 7.54921,
-      "y5": 6.76306,
-      "inception": 7.81463
+      "y1": 4.52023,
+      "y3": 7.41635,
+      "y5": 6.77216,
+      "inception": 7.79669
      }
     },
     {
@@ -4425,8 +4492,8 @@
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-10",
      "expenseRatio": 0.37,
-     "aumCr": 9051.1,
-     "volatility": 1.10868,
+     "aumCr": 8907.1,
+     "volatility": 1.11385,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4435,10 +4502,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": 4.67544,
-      "y3": 7.54869,
-      "y5": 6.76273,
-      "inception": 7.82414
+      "y1": 4.5192,
+      "y3": 7.41567,
+      "y5": 6.77184,
+      "inception": 7.80609
      }
     },
     {
@@ -4449,8 +4516,8 @@
      "fundHouse": "DSP Mutual Fund",
      "launched": "2018-09-10",
      "expenseRatio": 0.29,
-     "aumCr": 2816.2,
-     "volatility": 1.61639,
+     "aumCr": 2647.2,
+     "volatility": 1.60914,
      "fundRating": 4,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4458,33 +4525,10 @@
       "Shantanu Godambe"
      ],
      "returns": {
-      "y1": 5.94489,
-      "y3": 7.53237,
-      "y5": 6.08918,
-      "inception": 7.21677
-     }
-    },
-    {
-     "name": "HSBC Corporate Bond Growth Direct Plan",
-     "kuveraCode": "HS02D-GR",
-     "isin": "INF917K01HN3",
-     "schemeCode": 150996,
-     "fundHouse": "HSBC Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.33,
-     "aumCr": 6058,
-     "volatility": 3.1882,
-     "fundRating": 4,
-     "riskLevel": "Low to Moderate Risk",
-     "managers": [
-      "Shriram Ramanathan",
-      "Mohd Asif Rizwi"
-     ],
-     "returns": {
-      "y1": 4.76965,
-      "y3": 7.43067,
-      "y5": 6.12655,
-      "inception": 7.52629
+      "y1": 5.87571,
+      "y3": 7.37352,
+      "y5": 6.1045,
+      "inception": 7.18793
      }
     },
     {
@@ -4495,8 +4539,8 @@
      "fundHouse": "Kotak Mutual Fund",
      "launched": "2013-01-14",
      "expenseRatio": 0.36,
-     "aumCr": 15095.1,
-     "volatility": 1.47967,
+     "aumCr": 14791.2,
+     "volatility": 1.4823,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4504,10 +4548,33 @@
       "Manu Sharma"
      ],
      "returns": {
-      "y1": 4.46971,
-      "y3": 7.39181,
-      "y5": 6.42078,
-      "inception": 7.82019
+      "y1": 4.53571,
+      "y3": 7.2857,
+      "y5": 6.47361,
+      "inception": 7.81389
+     }
+    },
+    {
+     "name": "HSBC Corporate Bond Growth Direct Plan",
+     "kuveraCode": "HS02D-GR",
+     "isin": "INF917K01HN3",
+     "schemeCode": 150996,
+     "fundHouse": "HSBC Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.33,
+     "aumCr": 5978.8,
+     "volatility": 3.1806,
+     "fundRating": 4,
+     "riskLevel": "Low to Moderate Risk",
+     "managers": [
+      "Shriram Ramanathan",
+      "Mohd Asif Rizwi"
+     ],
+     "returns": {
+      "y1": 4.49219,
+      "y3": 7.2591,
+      "y5": 6.08971,
+      "inception": 7.50495
      }
     },
     {
@@ -4518,8 +4585,8 @@
      "fundHouse": "ICICI Prudential Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.37,
-     "aumCr": 29687.8,
-     "volatility": 1.18991,
+     "aumCr": 28384.9,
+     "volatility": 1.19865,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4527,10 +4594,10 @@
       "Ritesh Lunawat"
      ],
      "returns": {
-      "y1": 4.98364,
-      "y3": 7.3284,
-      "y5": 6.70665,
-      "inception": 8.00451
+      "y1": 5.01327,
+      "y3": 7.25189,
+      "y5": 6.7164,
+      "inception": 7.99634
      }
     },
     {
@@ -4541,18 +4608,18 @@
      "fundHouse": "UTI Mutual Fund",
      "launched": "2018-08-08",
      "expenseRatio": 0.32,
-     "aumCr": 4718.3,
-     "volatility": 1.68972,
+     "aumCr": 4569,
+     "volatility": 1.68769,
      "fundRating": 4,
      "riskLevel": "Moderate Risk",
      "managers": [
       "Anurag Mittal"
      ],
      "returns": {
-      "y1": 4.6476,
-      "y3": 7.27855,
-      "y5": 6.30943,
-      "inception": 7.38039
+      "y1": 4.53934,
+      "y3": 7.15639,
+      "y5": 6.33331,
+      "inception": 7.35532
      }
     }
    ]
@@ -4561,31 +4628,8 @@
    "display": "Short Duration",
    "group": "Debt",
    "sub": "Short Duration Fund",
-   "universe": 26,
+   "universe": 27,
    "funds": [
-    {
-     "name": "Bandhan Short Term Growth Direct Plan",
-     "kuveraCode": "DSTG-GR",
-     "isin": "INF194K01U07",
-     "schemeCode": 118407,
-     "fundHouse": "BANDHAN Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.36,
-     "aumCr": 8730.7,
-     "volatility": 1.44794,
-     "fundRating": 5,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Suyash Choudhary",
-      "Brijesh Shah"
-     ],
-     "returns": {
-      "y1": 5.81731,
-      "y3": 7.85663,
-      "y5": 6.52464,
-      "inception": 7.76441
-     }
-    },
     {
      "name": "Axis Short Term Growth Direct Plan",
      "kuveraCode": "AXSTDG-GR",
@@ -4594,8 +4638,8 @@
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.4,
-     "aumCr": 7501,
-     "volatility": 1.46167,
+     "aumCr": 7424.5,
+     "volatility": 1.4624,
      "fundRating": 5,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4603,56 +4647,10 @@
       "Aditya Pagaria"
      ],
      "returns": {
-      "y1": 5.36648,
-      "y3": 7.80013,
-      "y5": 6.77565,
-      "inception": 8.0411
-     }
-    },
-    {
-     "name": "Mahindra Manulife Short Term Growth Direct Plan",
-     "kuveraCode": "MHMSTDG-GR",
-     "isin": "INF174V01AM5",
-     "schemeCode": 148729,
-     "fundHouse": "MAHINDRA MUTUAL FUND",
-     "launched": "2021-02-23",
-     "expenseRatio": 0.33,
-     "aumCr": 81.2,
-     "volatility": 0.92955,
-     "fundRating": 4,
-     "riskLevel": "Low to Moderate Risk",
-     "managers": [
-      "Rahul Pal",
-      "Kush Sonigara"
-     ],
-     "returns": {
-      "y1": 5.41176,
-      "y3": 7.79649,
-      "y5": 6.62953,
-      "inception": 6.56232
-     }
-    },
-    {
-     "name": "ICICI Prudential Short Term Growth Direct Plan",
-     "kuveraCode": "8009-GR",
-     "isin": "INF109K013N3",
-     "schemeCode": 120754,
-     "fundHouse": "ICICI Prudential Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.45,
-     "aumCr": 19402.6,
-     "volatility": 1.59835,
-     "fundRating": 5,
-     "riskLevel": "Low to Moderate Risk",
-     "managers": [
-      "Manish Banthia",
-      "Nikhil Kabra"
-     ],
-     "returns": {
-      "y1": 5.57385,
-      "y3": 7.77256,
-      "y5": 7.09832,
-      "inception": 8.35749
+      "y1": 5.41154,
+      "y3": 7.71274,
+      "y5": 6.83592,
+      "inception": 8.03688
      }
     },
     {
@@ -4663,18 +4661,87 @@
      "fundHouse": "Bank of India Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.54,
-     "aumCr": 260.1,
-     "volatility": 3.4112,
+     "aumCr": 259.2,
+     "volatility": 3.40366,
      "fundRating": 4,
-     "riskLevel": "Low to Moderate Risk",
+     "riskLevel": "Moderate Risk",
      "managers": [
       "Mithraem Bharucha"
      ],
      "returns": {
-      "y1": 4.8324,
-      "y3": 7.70108,
-      "y5": 10.8076,
-      "inception": 6.8149
+      "y1": 4.99612,
+      "y3": 7.63367,
+      "y5": 10.8922,
+      "inception": 6.82304
+     }
+    },
+    {
+     "name": "Mahindra Manulife Short Term Growth Direct Plan",
+     "kuveraCode": "MHMSTDG-GR",
+     "isin": "INF174V01AM5",
+     "schemeCode": 148729,
+     "fundHouse": "MAHINDRA MUTUAL FUND",
+     "launched": "2021-02-23",
+     "expenseRatio": 0.35,
+     "aumCr": 78.6,
+     "volatility": 0.949468,
+     "fundRating": 4,
+     "riskLevel": "Low to Moderate Risk",
+     "managers": [
+      "Rahul Pal",
+      "Kush Sonigara"
+     ],
+     "returns": {
+      "y1": 5.44798,
+      "y3": 7.62623,
+      "y5": 6.65112,
+      "inception": 6.55346
+     }
+    },
+    {
+     "name": "Bandhan Short Term Growth Direct Plan",
+     "kuveraCode": "DSTG-GR",
+     "isin": "INF194K01U07",
+     "schemeCode": 118407,
+     "fundHouse": "BANDHAN Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.39,
+     "aumCr": 8680.2,
+     "volatility": 1.44518,
+     "fundRating": 5,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Suyash Choudhary",
+      "Brijesh Shah"
+     ],
+     "returns": {
+      "y1": 5.74484,
+      "y3": 7.62564,
+      "y5": 6.50584,
+      "inception": 7.74394
+     }
+    },
+    {
+     "name": "ICICI Prudential Short Term Growth Direct Plan",
+     "kuveraCode": "8009-GR",
+     "isin": "INF109K013N3",
+     "schemeCode": 120754,
+     "fundHouse": "ICICI Prudential Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.45,
+     "aumCr": 18889.7,
+     "volatility": 1.59961,
+     "fundRating": 5,
+     "riskLevel": "Low to Moderate Risk",
+     "managers": [
+      "Manish Banthia",
+      "Nikhil Kabra"
+     ],
+     "returns": {
+      "y1": 5.55598,
+      "y3": 7.62036,
+      "y5": 7.12076,
+      "inception": 8.34452
      }
     },
     {
@@ -4684,9 +4751,9 @@
      "schemeCode": 118796,
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.39,
-     "aumCr": 6556.8,
-     "volatility": 1.42575,
+     "expenseRatio": 0.4,
+     "aumCr": 6363.7,
+     "volatility": 1.42755,
      "fundRating": 5,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4696,10 +4763,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": 5.09291,
-      "y3": 7.69317,
-      "y5": 6.68232,
-      "inception": 7.97564
+      "y1": 4.9869,
+      "y3": 7.56609,
+      "y5": 6.71956,
+      "inception": 7.9647
      }
     },
     {
@@ -4710,8 +4777,8 @@
      "fundHouse": "Aditya Birla Sun Life Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.36,
-     "aumCr": 5782,
-     "volatility": 1.59916,
+     "aumCr": 5966.1,
+     "volatility": 1.59835,
      "fundRating": 5,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4719,10 +4786,10 @@
       "Mohit Sharma"
      ],
      "returns": {
-      "y1": 5.15079,
-      "y3": 7.6577,
-      "y5": 6.82905,
-      "inception": 8.40033
+      "y1": 5.04439,
+      "y3": 7.52376,
+      "y5": 6.86154,
+      "inception": 8.386
      }
     },
     {
@@ -4733,8 +4800,8 @@
      "fundHouse": "Groww Mutual Fund",
      "launched": "2013-09-13",
      "expenseRatio": 0.32,
-     "aumCr": 95.1,
-     "volatility": 1.02301,
+     "aumCr": 93.3,
+     "volatility": 1.02499,
      "fundRating": 4,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4742,10 +4809,33 @@
       "Wilfred Gonsalves"
      ],
      "returns": {
-      "y1": 5.17327,
-      "y3": 7.5597,
-      "y5": 6.19255,
-      "inception": 7.47581
+      "y1": 5.44929,
+      "y3": 7.5091,
+      "y5": 6.27972,
+      "inception": 7.48698
+     }
+    },
+    {
+     "name": "Baroda BNP Paribas Short Term Growth Direct Plan",
+     "kuveraCode": "BPSID2-GR",
+     "isin": "INF955L01BD5",
+     "schemeCode": 119400,
+     "fundHouse": "Baroda BNP Paribas Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.43,
+     "aumCr": 419.2,
+     "volatility": 1.20943,
+     "fundRating": 5,
+     "riskLevel": "Low to Moderate Risk",
+     "managers": [
+      "Prashant Pimple",
+      "Vikram Pamnani"
+     ],
+     "returns": {
+      "y1": 5.03971,
+      "y3": 7.38918,
+      "y5": 6.57903,
+      "inception": 7.85889
      }
     },
     {
@@ -4755,9 +4845,9 @@
      "schemeCode": 145954,
      "fundHouse": "LIC Mutual Fund",
      "launched": "2019-02-01",
-     "expenseRatio": 0.37,
-     "aumCr": 124,
-     "volatility": 1.34672,
+     "expenseRatio": 0.36,
+     "aumCr": 121.6,
+     "volatility": 1.34766,
      "fundRating": 4,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4765,34 +4855,10 @@
       "Pratik Shroff"
      ],
      "returns": {
-      "y1": 5.09743,
-      "y3": 7.5472,
-      "y5": 6.29441,
-      "inception": 6.89059
-     }
-    },
-    {
-     "name": "Sundaram Short Term Growth Direct Plan",
-     "kuveraCode": "SUISZG-GR",
-     "isin": "INF173K01GP0",
-     "schemeCode": 149587,
-     "fundHouse": "SUNDARAM Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.28,
-     "aumCr": 178.2,
-     "volatility": 1.3466,
-     "fundRating": null,
-     "riskLevel": "Low to Moderate Risk",
-     "managers": [
-      "Kumaresh Ramakrishnan",
-      "Sandeep Agarwal",
-      "Ronak Shah"
-     ],
-     "returns": {
-      "y1": 5.17674,
-      "y3": 7.48936,
-      "y5": 6.5869,
-      "inception": 7.00809
+      "y1": 4.95696,
+      "y3": 7.38063,
+      "y5": 6.32639,
+      "inception": 6.86767
      }
     }
    ]
@@ -4810,9 +4876,9 @@
      "schemeCode": 118464,
      "fundHouse": "BANDHAN Mutual Fund",
      "launched": "2013-01-01",
-     "expenseRatio": 0.56,
-     "aumCr": 1713.2,
-     "volatility": 4.11011,
+     "expenseRatio": 0.55,
+     "aumCr": 1686.1,
+     "volatility": 4.09741,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4820,10 +4886,10 @@
       "Brijesh Shah"
      ],
      "returns": {
-      "y1": 7.26911,
-      "y3": 8.49643,
-      "y5": 6.44884,
-      "inception": 8.59549
+      "y1": 7.3253,
+      "y3": 8.12213,
+      "y5": 6.41642,
+      "inception": 8.57828
      }
     },
     {
@@ -4834,8 +4900,8 @@
      "fundHouse": "AXIS Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.46,
-     "aumCr": 340.5,
-     "volatility": 4.10123,
+     "aumCr": 336.4,
+     "volatility": 4.10001,
      "fundRating": 5,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4843,10 +4909,10 @@
       "Sachin Jain"
      ],
      "returns": {
-      "y1": 2.8814,
-      "y3": 7.23148,
-      "y5": 5.89357,
-      "inception": 7.33274
+      "y1": 4.45763,
+      "y3": 7.23435,
+      "y5": 6.09136,
+      "inception": 7.38855
      }
     },
     {
@@ -4857,41 +4923,18 @@
      "fundHouse": "MOTILAL OSWAL Mutual Fund",
      "launched": "2021-10-06",
      "expenseRatio": 0.41,
-     "aumCr": 61.4,
-     "volatility": 6.44367,
+     "aumCr": 61.6,
+     "volatility": 6.50108,
      "fundRating": 4,
      "riskLevel": "Moderate Risk",
      "managers": [
       "Rakesh Shetty"
      ],
      "returns": {
-      "y1": 2.86369,
-      "y3": 7.0742,
-      "y5": 5.70488,
-      "inception": 5.69606
-     }
-    },
-    {
-     "name": "DSP Gilt Growth Direct Plan",
-     "kuveraCode": "DS707-GR",
-     "isin": "INF740K01NF3",
-     "schemeCode": 119099,
-     "fundHouse": "DSP Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.59,
-     "aumCr": 1213,
-     "volatility": 3.90079,
-     "fundRating": 4,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Sandeep Yadav",
-      "Shantanu Godambe"
-     ],
-     "returns": {
-      "y1": 1.87804,
-      "y3": 6.89618,
-      "y5": 5.8633,
-      "inception": 7.75097
+      "y1": 4.03998,
+      "y3": 6.95918,
+      "y5": 5.78608,
+      "inception": 5.7658
      }
     },
     {
@@ -4902,8 +4945,8 @@
      "fundHouse": "ICICI Prudential Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.58,
-     "aumCr": 7950.4,
-     "volatility": 4.41264,
+     "aumCr": 9117.7,
+     "volatility": 4.41874,
      "fundRating": 5,
      "riskLevel": "Low to Moderate Risk",
      "managers": [
@@ -4911,54 +4954,10 @@
       "Raunak Surana"
      ],
      "returns": {
-      "y1": 2.69475,
-      "y3": 6.73845,
-      "y5": 6.3444,
-      "inception": 8.20474
-     }
-    },
-    {
-     "name": "SBI Gilt Growth Direct Plan",
-     "kuveraCode": "SBD040A-GR",
-     "isin": "INF200K01SH3",
-     "schemeCode": 119707,
-     "fundHouse": "SBI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.5,
-     "aumCr": 8215.2,
-     "volatility": 4.01005,
-     "fundRating": 5,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Sudhir Agarwal"
-     ],
-     "returns": {
-      "y1": 3.03959,
-      "y3": 6.7208,
-      "y5": 6.23648,
-      "inception": 8.67083
-     }
-    },
-    {
-     "name": "UTI Gilt Growth Direct Plan",
-     "kuveraCode": "UTGLD2-GR",
-     "isin": "INF789F01TL5",
-     "schemeCode": 120792,
-     "fundHouse": "UTI Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.69,
-     "aumCr": 414.8,
-     "volatility": 3.77709,
-     "fundRating": 4,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Pankaj Pathak"
-     ],
-     "returns": {
-      "y1": 4.00306,
-      "y3": 6.70839,
-      "y5": 5.58824,
-      "inception": 7.89784
+      "y1": 3.63171,
+      "y3": 6.74449,
+      "y5": 6.31823,
+      "inception": 8.22601
      }
     },
     {
@@ -4969,8 +4968,8 @@
      "fundHouse": "Baroda BNP Paribas Mutual Fund",
      "launched": "2013-01-01",
      "expenseRatio": 0.14,
-     "aumCr": 574.9,
-     "volatility": 3.63068,
+     "aumCr": 515.3,
+     "volatility": 3.62815,
      "fundRating": 4,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -4978,10 +4977,100 @@
       "Vikram Pamnani"
      ],
      "returns": {
-      "y1": 2.05424,
-      "y3": 6.67316,
-      "y5": 5.57532,
-      "inception": 7.40122
+      "y1": 3.16901,
+      "y3": 6.66539,
+      "y5": 5.69624,
+      "inception": 7.43125
+     }
+    },
+    {
+     "name": "UTI Gilt Growth Direct Plan",
+     "kuveraCode": "UTGLD2-GR",
+     "isin": "INF789F01TL5",
+     "schemeCode": 120792,
+     "fundHouse": "UTI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.47,
+     "aumCr": 414.8,
+     "volatility": 3.78819,
+     "fundRating": 4,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Pankaj Pathak"
+     ],
+     "returns": {
+      "y1": 4.39735,
+      "y3": 6.64945,
+      "y5": 5.69069,
+      "inception": 7.90538
+     }
+    },
+    {
+     "name": "SBI Gilt Growth Direct Plan",
+     "kuveraCode": "SBD040A-GR",
+     "isin": "INF200K01SH3",
+     "schemeCode": 119707,
+     "fundHouse": "SBI Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.5,
+     "aumCr": 8067.4,
+     "volatility": 4.00424,
+     "fundRating": 5,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Sudhir Agarwal"
+     ],
+     "returns": {
+      "y1": 3.99166,
+      "y3": 6.58805,
+      "y5": 6.334,
+      "inception": 8.68561
+     }
+    },
+    {
+     "name": "Invesco India Gilt Growth Direct Plan",
+     "kuveraCode": "RGGLD1-GR",
+     "isin": "INF205K01SN0",
+     "schemeCode": 120520,
+     "fundHouse": "INVESCO Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.48,
+     "aumCr": 105,
+     "volatility": 4.18449,
+     "fundRating": 3,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Krishna Cheemalapati",
+      "Vikas Garg"
+     ],
+     "returns": {
+      "y1": 2.83956,
+      "y3": 6.47238,
+      "y5": 5.65453,
+      "inception": 7.12899
+     }
+    },
+    {
+     "name": "Tata Gilt Growth Direct Plan",
+     "kuveraCode": "TAGFGZ-GR",
+     "isin": "INF277K01OX7",
+     "schemeCode": 119953,
+     "fundHouse": "TATA Mutual Fund",
+     "launched": "2013-01-01",
+     "expenseRatio": 0.3,
+     "aumCr": 769,
+     "volatility": 4.09628,
+     "fundRating": 4,
+     "riskLevel": "Moderate Risk",
+     "managers": [
+      "Akhil Mittal",
+      "Puja Kasat"
+     ],
+     "returns": {
+      "y1": 2.92177,
+      "y3": 6.40735,
+      "y5": 5.83249,
+      "inception": 15.5209
      }
     },
     {
@@ -4992,8 +5081,8 @@
      "fundHouse": "Nippon India Mutual Fund",
      "launched": "2013-07-23",
      "expenseRatio": 0.52,
-     "aumCr": 1517.2,
-     "volatility": 4.02515,
+     "aumCr": 1486.6,
+     "volatility": 4.0241,
      "fundRating": 4,
      "riskLevel": "Moderate Risk",
      "managers": [
@@ -5002,34 +5091,10 @@
       "Amber Singhania"
      ],
      "returns": {
-      "y1": 2.49437,
-      "y3": 6.55328,
-      "y5": 5.56799,
-      "inception": 8.62688
-     }
-    },
-    {
-     "name": "Nippon India Gilt Growth Direct Plan",
-     "kuveraCode": "GLAG-GR",
-     "isin": "INF204K01XP8",
-     "schemeCode": 118672,
-     "fundHouse": "Nippon India Mutual Fund",
-     "launched": "2013-01-01",
-     "expenseRatio": 0.52,
-     "aumCr": 1517.2,
-     "volatility": 4.14794,
-     "fundRating": 4,
-     "riskLevel": "Moderate Risk",
-     "managers": [
-      "Pranay Sinha",
-      "Kinjal Desai",
-      "Amber Singhania"
-     ],
-     "returns": {
-      "y1": 2.49438,
-      "y3": 6.55327,
-      "y5": 5.568,
-      "inception": 8.48746
+      "y1": 3.70218,
+      "y3": 6.39787,
+      "y5": 5.62471,
+      "inception": 8.64222
      }
     }
    ]

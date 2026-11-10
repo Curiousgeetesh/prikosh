@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-10-10T10:00:37.390Z",
+  "generatedAt": "2026-11-10T11:27:07.077Z",
   "categories": [
     {
       "display": "Small Cap",
       "group": "Equity",
-      "universe": 36
+      "universe": 38
     },
     {
       "display": "Mid Cap",
       "group": "Equity",
-      "universe": 34
+      "universe": 35
     },
     {
       "display": "Large Cap",
@@ -19,17 +19,17 @@
     {
       "display": "Large & Mid Cap",
       "group": "Equity",
-      "universe": 36
+      "universe": 39
     },
     {
       "display": "Flexi Cap",
       "group": "Equity",
-      "universe": 46
+      "universe": 47
     },
     {
       "display": "Multi Cap",
       "group": "Equity",
-      "universe": 33
+      "universe": 34
     },
     {
       "display": "Focused",
@@ -39,37 +39,37 @@
     {
       "display": "Value",
       "group": "Equity",
-      "universe": 21
+      "universe": 24
     },
     {
       "display": "Contra",
       "group": "Equity",
-      "universe": 3
+      "universe": 6
     },
     {
       "display": "Dividend Yield",
       "group": "Equity",
-      "universe": 11
+      "universe": 12
     },
     {
       "display": "ELSS (Tax Saver)",
       "group": "Equity",
-      "universe": 43
+      "universe": 40
     },
     {
       "display": "Aggressive Hybrid",
       "group": "Hybrid",
-      "universe": 34
+      "universe": 35
     },
     {
       "display": "Balanced Advantage",
       "group": "Hybrid",
-      "universe": 38
+      "universe": 39
     },
     {
       "display": "Multi Asset",
       "group": "Hybrid",
-      "universe": 32
+      "universe": 36
     },
     {
       "display": "Equity Savings",
@@ -79,7 +79,7 @@
     {
       "display": "Arbitrage",
       "group": "Hybrid",
-      "universe": 39
+      "universe": 42
     },
     {
       "display": "Conservative Hybrid",
@@ -89,7 +89,7 @@
     {
       "display": "Liquid",
       "group": "Debt",
-      "universe": 43
+      "universe": 45
     },
     {
       "display": "Corporate Bond",
@@ -99,7 +99,7 @@
     {
       "display": "Short Duration",
       "group": "Debt",
-      "universe": 26
+      "universe": 27
     },
     {
       "display": "Gilt",
