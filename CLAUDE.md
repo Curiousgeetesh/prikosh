@@ -1,6 +1,6 @@
 # PriKosh — project notes for Claude Code
 
-Live at **https://prikosh.netlify.app** (Netlify site "prikosh", account arorageetesh5@gmail.com).
+Live at **https://prikosh.netlify.app** (Netlify site "prikosh", owner's account).
 React 19 + TypeScript + Vite SPA; all analysis computed client-side from live NAV data.
 Read docs/ARCHITECTURE.md, docs/DATA.md and docs/METRICS.md before touching data or math.
 

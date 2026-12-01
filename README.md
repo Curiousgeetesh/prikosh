@@ -24,6 +24,10 @@ portfolios into static JSON.
 
 ## Run it
 
+**Prerequisites:** Node 20.19+ (or 22.12+) and npm. There are **no API keys, `.env`
+files, or secrets** to set up — every data source is a public endpoint, so there's
+nothing to configure after cloning.
+
 ```bash
 npm install
 npm run dev        # http://localhost:5173
