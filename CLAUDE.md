@@ -7,11 +7,12 @@ Read docs/ARCHITECTURE.md, docs/DATA.md and docs/METRICS.md before touching data
 ## Commands
 
 - `npm run dev` — local preview at http://localhost:5173
-- `npm test` — 20 golden tests for the analytics engine (must pass before deploy)
+- `npm test` — golden tests for analytics, exposure map and holdings import (must pass before deploy)
 - `npm run validate` — cross-checks computed returns vs Kuvera's published numbers (network)
 - `npm run build` — typecheck + production build to dist/
 - `node scripts/smoke.mjs` — drives every page in headless Chrome (needs dev server running)
-- `npm run build:data && npm run build:data:factsheets` — monthly data refresh (~6 min)
+- `npm run build:data && npm run build:data:factsheets && npm run build:data:search && npm run build:data:stocks` — monthly data refresh (~6 min)
+- `SMOKE_BASE=http://localhost:4173 node scripts/smoke.mjs` — smoke against `npm run preview` (dev mode's first search load is slow)
 - `npx netlify-cli deploy --prod --dir dist` — deploy to prikosh.netlify.app
 
 ## Release checklist
@@ -28,3 +29,6 @@ Read docs/ARCHITECTURE.md, docs/DATA.md and docs/METRICS.md before touching data
 - Groww holdings have no CORS — build-time pipeline only
 - Explain-mode copy lives in src/lib/explain.ts — one plain-language line per metric; keep that voice
 - No disclaimer/source-caveat text in the UI (user's explicit call) — sourcing lives in docs/
+- Exposure map: sectors use Groww's 10-sector taxonomy everywhere; `nameKey()` (analytics.ts) must match `build-stocks.mjs`
+- OCR: ₹ comes back as ¥ / % / a stray leading 3 — `repairRupees()` undoes it via Indian digit grouping; Kite's "Invested" is never current value; new OCR quirks → add the raw Tesseract text as a test fixture in holdingsImport.test.ts
+- MFAPI sometimes drops CORS headers (seen 2026-12-01); api.ts falls back to CORS proxies

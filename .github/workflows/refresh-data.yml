@@ -37,6 +37,9 @@ jobs:
       - name: Rebuild search & metadata indices
         run: npm run build:data:search
 
+      - name: Rebuild stock master & market sector weights
+        run: npm run build:data:stocks
+
       - name: Guard — verify the refreshed data is sane
         run: |
           node -e "

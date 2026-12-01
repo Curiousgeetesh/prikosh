@@ -40,4 +40,8 @@ export const EXPLAIN: Record<string, string> = {
   fundRating: 'A third-party score of past risk-adjusted performance. Use it as a starting point, not a verdict.',
   riskLevel: 'SEBI’s riskometer label for the scheme. It shows where the fund sits between low and very high risk.',
   goalSip: 'Works backwards from your target: how much you must invest monthly to reach that amount in time.',
+  lookThrough: 'Your funds are opened up into the companies they own, then added to your own stocks, so you see where every rupee really sits.',
+  sectorVsMarket: 'Your share in each sector next to the whole market’s. Far above the market means one industry’s bad year hits you harder.',
+  stockConcentration: 'How much of your money rides on one company, counting both your shares and what your funds hold.',
+  exploreSector: 'Sectors where you hold much less than the market does. Adding some spreads your risk across more of the economy.',
 };

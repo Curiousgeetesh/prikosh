@@ -54,6 +54,25 @@ these are public, unauthenticated endpoints and they do evolve.
 | `leaders.json` | 21 categories × top 10 direct-growth funds, ranked by 3y return (fallback 1y, inception), with returns/ER/AUM(₹Cr)/volatility/rating/managers/schemeCode | ~120 KB |
 | `holdings.json` | Portfolios for every ranked leader (~160 funds, ~15k rows): name, weight, sector, stock id, nature, disclosure date | ~1.5 MB (lazy chunk) |
 | `categories.json` | The category menu + universe counts | ~2 KB |
+| `stocks.json` | Every NSE-listed equity `[symbol, name, ISIN, sectorId]` (~2.8k, ~1.2k with a sector), brand aliases, and the Nifty 500 sector mix | ~160 KB (lazy chunk, 56 KB gz) |
+
+## Stock master (`npm run build:data:stocks`, after `build:data`)
+
+- `GET https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv` — every
+  NSE-listed equity: `SYMBOL, NAME OF COMPANY, SERIES, …, ISIN NUMBER`. Needs a
+  browser-like User-Agent.
+- `GET https://niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv`
+  and `…/ind_niftymicrocap250_list.csv` — `Company Name, Industry, Symbol,
+  Series, ISIN Code` for ~1,000 stocks.
+- **Sector precedence:** the sector Groww tags the stock with inside fund
+  portfolios (`holdings.json`), so direct and fund exposure share buckets; else
+  NSE's index Industry mapped to that taxonomy (`NSE_INDUSTRY` in the script,
+  derived by majority vote over ~570 stocks in both sources, Nov 2026); else
+  none, and the user picks one.
+- **Market mix:** the Groww page of a plain Nifty 500 index fund (Motilal
+  Oswal first; momentum/value/equal-weight variants skipped), equity rows
+  summed by sector. The script refuses to write if < 900 stocks have a sector
+  or the weights don't add up.
 
 ## Refresh policy
 

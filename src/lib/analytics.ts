@@ -768,11 +768,16 @@ export interface OverlapResult {
   tier: 'none' | 'low' | 'moderate' | 'significant' | 'extreme';
 }
 
-/** Cross-source stock-name key: "HDFC Bank Ltd" ≡ "HDFC Bank Limited". */
-function nameKey(name: string): string {
+/**
+ * Cross-source stock-name key: "HDFC Bank Ltd" ≡ "HDFC Bank Limited",
+ * "Larsen & Toubro" ≡ "Larsen and Toubro". Keep in sync with
+ * scripts/pipeline/build-stocks.mjs.
+ */
+export function nameKey(name: string): string {
   return name
     .toUpperCase()
-    .replace(/\b(LTD|LIMITED|CO|CORP|CORPORATION|INC)\b\.?/g, '')
+    .replace(/&/g, ' AND ')
+    .replace(/\b(LTD|LIMITED|CO|CORP|CORPORATION|INC|THE)\b\.?/g, '')
     .replace(/[^A-Z0-9]/g, '');
 }
 

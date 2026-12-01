@@ -304,7 +304,7 @@ export async function getKuveraMeta(schemeName: string): Promise<KuveraMeta | nu
 
 /* ---------------- Holdings ---------------- */
 
-interface BundledHoldingsFile {
+export interface BundledHoldingsFile {
   generatedAt: string;
   source: string;
   funds: Record<

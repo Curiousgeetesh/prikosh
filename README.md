@@ -17,7 +17,7 @@ portfolios into static JSON.
 | **Fund page** | NAV chart (log toggle), trailing/calendar/rolling returns, risk panel (volatility, Sharpe, Sortino, drawdown, beta/alpha/capture vs an index proxy), monthly heatmap, disclosed holdings |
 | **Category leaders** | Top 5 (of every ranked fund) per SEBI category — small cap, mid cap, multi asset, 21 categories in all — with returns, expense, AUM, volatility |
 | **Compare funds** | Up to 4 funds: rebased ₹100 chart, returns table, risk & consistency table |
-| **Portfolio overlap** | Any two funds: % of money in common (Σ min weight over shared stocks), shared-stock table, sector-by-sector split, unique bets |
+| **Portfolio overlap** | Any two funds: % of money in common (Σ min weight over shared stocks), shared-stock table, sector-by-sector split, unique bets. **My exposure map:** add your funds and stocks (typed, CSV/Excel export, or a holdings screenshot read on your device) and see combined company and sector weightage against the Nifty 500, concentration flags, and sectors you're light in with funds that lean into them |
 | **SIP & SWP lab** | Backtests on actual NAV history between any two dates: SIP, step-up SIP, SWP, lumpsum, plus a goal planner with three scenarios |
 | **Tax reckoner** | FY 2025-26 capital-gains treatment by category, dividends, SIP/SWP/switch rules |
 | **Plain-words guide** | Every metric explained in one line, with context |
@@ -48,6 +48,7 @@ pipeline (see [docs/DATA.md](docs/DATA.md) for sources and caveats):
 ```bash
 npm run build:data              # rankings + portfolios → src/data/{leaders,holdings,categories}.json
 npm run build:data:factsheets   # benchmarks, exit loads, minimums → src/data/factsheets.json
+npm run build:data:stocks       # NSE stock master + Nifty 500 sector mix → src/data/stocks.json
 ```
 
 Portfolios change once a month (SEBI disclosure cycle). **This is automated**:

@@ -1,0 +1,466 @@
+/* My exposure map (Overlap page): inputs, import & review, report.
+   Built only from tokens.css so both themes work. */
+
+.xray-h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.xray-h3-sub {
+  font-weight: 500;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.xray-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.xray-grow {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+.xray-picked {
+  flex: 1 1 220px;
+  min-width: 160px;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.xray-picked > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xray-amount {
+  flex: 0 1 120px;
+  width: 120px;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.xray-amount.is-guessed {
+  border-color: var(--marigold);
+  box-shadow: 0 0 0 2px var(--marigold-wash);
+}
+
+.xray-select {
+  flex: 0 1 170px;
+  width: 170px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.xray-select.is-missing {
+  border-color: var(--marigold);
+  color: var(--marigold-ink);
+}
+
+/* typeahead */
+.xray-pop {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 260px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-pop);
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+.xray-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.xray-opt.is-active {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.xray-opt-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xray-opt-sym {
+  font-size: 11px;
+}
+
+.xray-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* import drop zone */
+.xray-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 112px;
+  padding: 18px;
+  text-align: center;
+  border: 1.5px dashed var(--hairline-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.xray-drop:hover:not(:disabled),
+.xray-drop.is-drag {
+  border-color: var(--indigo);
+  background: var(--indigo-wash);
+}
+
+.xray-drop:disabled {
+  cursor: progress;
+}
+
+.xray-drop-icons {
+  display: flex;
+  gap: 6px;
+  color: var(--indigo);
+}
+
+.xray-drop-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.xray-drop-sub {
+  font-size: 12.5px;
+  max-width: 420px;
+  line-height: 1.45;
+}
+
+.xray-progress {
+  width: min(260px, 80%);
+  height: 4px;
+  border-radius: 99px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.xray-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--indigo);
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.xray-spin {
+  color: var(--indigo);
+  animation: live-spin 0.9s linear infinite;
+}
+
+.xray-error {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--loss);
+}
+
+/* review */
+.xray-review {
+  padding: 14px;
+  border-color: var(--indigo);
+}
+
+.xray-review-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+
+.xray-review-head .muted {
+  font-size: 12.5px;
+}
+
+.xray-review-table td {
+  vertical-align: middle;
+}
+
+.xray-review-table tr.is-off td {
+  opacity: 0.45;
+}
+
+.xray-review-table .xray-amount {
+  width: 110px;
+}
+
+.xray-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--marigold-ink);
+  margin-bottom: 4px;
+}
+
+.xray-review-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* report */
+.xray-verdict {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.xray-verdict p + p {
+  margin-top: 6px;
+}
+
+.xray-verdict > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.xray-verdict.is-ok {
+  background: var(--gain-wash);
+  color: var(--ink);
+}
+
+.xray-verdict.is-ok > svg {
+  color: var(--gain);
+}
+
+.xray-verdict.is-watch {
+  background: var(--marigold-wash);
+}
+
+.xray-verdict.is-watch > svg {
+  color: var(--marigold-ink);
+}
+
+.xray-verdict.is-risk {
+  background: var(--loss-wash);
+}
+
+.xray-verdict.is-risk > svg {
+  color: var(--loss);
+}
+
+.xray-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+}
+
+.xray-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xray-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--indigo);
+}
+
+.xray-swatch.is-watch {
+  background: var(--marigold);
+}
+
+.xray-swatch.is-risk {
+  background: var(--loss);
+  margin-left: -4px;
+}
+
+.xray-swatch.is-market {
+  width: 3px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+.xray-bars {
+  display: grid;
+  gap: 9px;
+}
+
+.xray-bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 92px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.xray-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xray-bar-track {
+  position: relative;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--surface-sunken);
+}
+
+.xray-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.xray-bar-market {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+.xray-bar-val {
+  text-align: right;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.xray-level {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+
+.xray-via {
+  white-space: nowrap;
+  margin-left: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--indigo);
+  background: var(--indigo-wash);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.xray-explore {
+  padding: 14px;
+}
+
+.xray-explore-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.xray-explore-head .mono {
+  font-size: 11.5px;
+}
+
+.xray-explore ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.xray-explore li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13px;
+}
+
+.xray-explore li a {
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.xray-explore li .muted {
+  font-size: 11.5px;
+}
+
+@media (max-width: 560px) {
+  .xray-bar-row {
+    grid-template-columns: 92px minmax(40px, 1fr) auto;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .xray-bar-val {
+    font-size: 11px;
+  }
+  .xray-select,
+  .xray-amount {
+    flex: 1 1 120px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xray-spin {
+    animation: none;
+  }
+  .xray-bar-fill,
+  .xray-progress > span {
+    transition: none;
+  }
+}

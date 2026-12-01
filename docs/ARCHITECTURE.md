@@ -1,8 +1,10 @@
 # Architecture
 
-PriKosh is a client-side React SPA plus a build-time data pipeline. There is no
-backend of our own: the browser talks to two public, CORS-open APIs, and
-everything that can't be fetched from a browser is pre-baked to static JSON.
+PriKosh is a client-side React SPA plus a build-time data pipeline and one
+small Netlify Function. The browser talks to two public, CORS-open APIs;
+everything that can't be fetched from a browser is pre-baked to static JSON;
+`netlify/functions/market-indices.mjs` relays NSE index levels (Yahoo as
+fallback) for the Market Pulse and Sector pulse widgets.
 
 ```
 scripts/pipeline/build-data.mjs      ← Node, run monthly
@@ -32,6 +34,13 @@ src/
     api.ts            fetchers + response parsing for MFAPI/Kuvera/holdings
     benchmarks.ts     index-fund proxies used for beta/alpha/capture
     explain.ts        the Explain-mode one-liners (single source of truth)
+    exposure.ts       "My exposure map": stock master lookup (symbol/ISIN/name/
+                      typo-tolerant), fund look-through, sector-vs-market
+                      concentration, sectors to explore. Pure functions.
+    holdingsImport.ts broker CSV/XLSX (zip+XML read in-browser, no library)
+                      and screenshot-text parsing into rows to review
+    ocr.ts            on-device screenshot reader (Tesseract.js, lazy-loaded);
+                      a swappable ScreenshotReader interface
     format.ts         ₹, lakh/crore, %, dates — Indian conventions
     storage.ts        localStorage: watchlist, theme, explain, recents
   hooks/
@@ -41,6 +50,9 @@ src/
     charts.tsx        Recharts wrappers with one shared visual grammar
     ui.tsx            MetricTile, Section, Explain, empty/error/skeleton states
     FundSearchBox.tsx typeahead over the full scheme universe
+    exposure/         My exposure map (Overlap page): ExposureMap (inputs),
+                      ImportHoldings (drop/paste/choose → review table),
+                      StockPicker (typeahead over every NSE stock), ExposureReport
   pages/
     Home, FundDetail, Leaders, Compare, Overlap, Calculators, Tax, Guide
 ```
@@ -73,6 +85,29 @@ which proxy fund is in use.
 
 **Route-level code splitting.** Recharts and the holdings bundle stay out of
 the initial load; the first paint is the Home page at ~107 KB gzipped.
+
+**My exposure map looks through funds and compares with the market.** Each
+fund the user holds is opened up into its disclosed stocks (× amount held) and
+added to their direct stocks, merged per company by a normalised name key, so
+"HDFC Bank" held directly and inside two funds is one row. Sector shares are
+taken over looked-through equity and compared with the Nifty 500's sector mix,
+read from a Nifty 500 index fund's portfolio in the same 10-sector taxonomy
+the fund holdings use. Levels are relative to the market, with absolute caps
+(`sectorLevel` in exposure.ts), so 33% in Financials (market ≈ 30%) is "in
+line" while 12% in Real Estate (≈ 1%) is "high". "Sectors to explore" are
+those under 60% of their market weight; suggested funds come from the bundled
+portfolios and skip any fund heavier than the market in the user's most
+over-weight sector.
+
+**Imports never leave the device.** CSV/XLSX are parsed in the browser.
+Screenshots are read by Tesseract.js in a web worker after a contrast/dark-mode
+pass; its engine and English model (~4 MB) download from jsDelivr on first use.
+OCR quirks are handled in `holdingsImport.ts`: a misread ₹ (as ¥, %, or a
+stray leading 3/2) is undone using Indian digit grouping; values come from a
+"Current" label, else qty × LTP, else invested + P&L, else the largest
+unlabelled figure; and of two page-segmentation readings the one whose values
+agree with qty × avg price wins. Every row then goes through a review table
+before it is used.
 
 ## Design system
 

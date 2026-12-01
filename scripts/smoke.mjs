@@ -5,7 +5,7 @@
 import { chromium } from 'playwright-core';
 import { mkdir } from 'node:fs/promises';
 
-const BASE = 'http://localhost:5173';
+const BASE = process.env.SMOKE_BASE ?? 'http://localhost:5173';
 const OUT = process.argv[2] ?? 'scripts/.smoke';
 
 const errors = [];
