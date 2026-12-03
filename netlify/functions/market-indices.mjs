@@ -93,10 +93,17 @@ function rangeAnchors(symbol, points) {
   };
 }
 
+/** Rows keyed by index name, plus the raw daily series for the NSE-down fallback. */
 async function getYahooRangeAnchors(names) {
+  const { anchors } = await getYahooSpark(names);
+  return anchors;
+}
+
+async function getYahooSpark(names) {
   const symbolToName = new Map(names.map((name) => [YAHOO_SYMBOLS[name], name]).filter(([symbol]) => symbol));
   const symbols = [...symbolToName.keys()];
-  if (symbols.length === 0) return new Map();
+  const empty = { anchors: new Map(), series: new Map() };
+  if (symbols.length === 0) return empty;
   try {
     const res = await fetch(`${YAHOO_SPARK}?symbols=${symbols.map(encodeURIComponent).join(',')}&range=5y&interval=1d`, {
       headers: {
@@ -106,18 +113,95 @@ async function getYahooRangeAnchors(names) {
           'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
       },
     });
-    if (!res.ok) return new Map();
+    if (!res.ok) return empty;
     const raw = await res.json();
-    const entries = [];
+    const anchors = new Map();
+    const series = new Map();
     for (const item of raw.spark?.result ?? []) {
       const name = symbolToName.get(item.symbol);
       const result = item.response?.[0];
       if (!name || !result) continue;
-      entries.push([name, rangeAnchors(item.symbol, pointsFromChart(result))]);
+      const points = pointsFromChart(result);
+      anchors.set(name, rangeAnchors(item.symbol, points));
+      series.set(name, { meta: result.meta ?? {}, points });
     }
-    return new Map(entries);
+    return { anchors, series };
   } catch {
-    return new Map();
+    return empty;
+  }
+}
+
+// NSE's own date style, e.g. "03-Dec-2026", so labels read the same either way.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function istDay(ms) {
+  const d = new Date(ms + 5.5 * 60 * 60 * 1000);
+  return `${String(d.getUTCDate()).padStart(2, '0')}-${MONTHS[d.getUTCMonth()]}-${d.getUTCFullYear()}`;
+}
+
+/**
+ * NSE refuses data-centre IPs at times (HTTP 403 from Netlify). Rebuild the
+ * same row shape from Yahoo daily closes so the desk keeps working; breadth,
+ * valuation and intraday open/high/low are simply absent.
+ */
+function rowFromYahoo(name, { meta, points }) {
+  if (points.length < 2) return null;
+  const latest = points.at(-1);
+  const last = num(meta.regularMarketPrice) ?? latest.value;
+  const today = istDay(num(meta.regularMarketTime) ? meta.regularMarketTime * 1000 : latest.t);
+  // the previous session is the last close dated before today's session
+  const prior = points.filter((p) => istDay(p.t) !== today);
+  const prev = prior.at(-1) ?? null;
+  const back = (n) => prior.at(-n) ?? null;
+  const latestDate = new Date(latest.t);
+  const month = anchorOnOrBefore(points, addMonths(latestDate, -1));
+  const year = anchorOnOrBefore(points, addMonths(latestDate, -12));
+  const week = back(5);
+  const change = prev ? last - prev.value : null;
+  return {
+    index: name,
+    indexSymbol: name,
+    last,
+    variation: change,
+    percentChange: prev && change !== null ? (change / prev.value) * 100 : null,
+    open: null,
+    high: num(meta.regularMarketDayHigh),
+    low: num(meta.regularMarketDayLow),
+    previousClose: prev?.value ?? null,
+    previousDay: prev ? istDay(prev.t) : null,
+    oneWeekAgo: week ? istDay(week.t) : null,
+    date30dAgo: month ? istDay(month.t) : null,
+    date365dAgo: year ? istDay(year.t) : null,
+    previousDayVal: prev?.value ?? null,
+    oneWeekAgoVal: week?.value ?? null,
+    oneMonthAgoVal: month?.value ?? null,
+    oneYearAgoVal: year?.value ?? null,
+  };
+}
+
+const BROWSER_HEADERS = {
+  accept: 'application/json,text/plain,*/*',
+  'accept-language': 'en-US,en;q=0.9',
+  referer: 'https://www.nseindia.com/',
+  'user-agent':
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+};
+
+/** NSE allIndices; on a refusal, pick up session cookies from the home page and retry once. */
+async function fetchNse() {
+  const opts = (extra = {}) => ({ headers: { ...BROWSER_HEADERS, ...extra }, signal: AbortSignal.timeout(8000) });
+  try {
+    let res = await fetch(NSE_ALL_INDICES, opts());
+    if (res.status === 401 || res.status === 403) {
+      const home = await fetch('https://www.nseindia.com/', opts({ accept: 'text/html' }));
+      const cookie = (home.headers.getSetCookie?.() ?? [])
+        .map((c) => c.split(';')[0])
+        .join('; ');
+      if (cookie) res = await fetch(NSE_ALL_INDICES, opts({ cookie }));
+    }
+    if (!res.ok) return { error: `NSE allIndices returned HTTP ${res.status}` };
+    return { raw: await res.json() };
+  } catch (err) {
+    return { error: `NSE allIndices unreachable: ${err?.name ?? 'error'}` };
   }
 }
 
@@ -159,8 +243,8 @@ async function getYahooMaxAnchor(indexName) {
   }
 }
 
-async function getHistoryAnchors(names) {
-  const ranges = await getYahooRangeAnchors(names);
+async function getHistoryAnchors(names, prefetched) {
+  const ranges = prefetched ?? (await getYahooRangeAnchors(names));
   const entries = [];
   const concurrency = 1;
   for (let i = 0; i < names.length; i += concurrency) {
@@ -225,35 +309,35 @@ export default async (request) => {
     return new Response(null, { status: 204, headers });
   }
 
-  const res = await fetch(NSE_ALL_INDICES, {
-    headers: {
-      accept: 'application/json,text/plain,*/*',
-      'accept-language': 'en-US,en;q=0.9',
-      referer: 'https://www.nseindia.com/',
-      'user-agent':
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
-    },
-  });
+  const [nse, spark] = await Promise.all([fetchNse(), getYahooSpark(WANTED)]);
+  const anchors = await getHistoryAnchors(WANTED, spark.anchors);
 
-  if (!res.ok) {
+  let rows;
+  let source;
+  if (nse.raw) {
+    const byName = new Map((nse.raw.data ?? []).map((row) => [row.index, row]));
+    rows = WANTED.map((name) => byName.get(name)).filter(Boolean);
+    source = 'NSE allIndices';
+  } else {
+    rows = WANTED.map((name) => spark.series.get(name) && rowFromYahoo(name, spark.series.get(name))).filter(Boolean);
+    source = 'Yahoo Finance daily closes (NSE unavailable)';
+  }
+
+  if (rows.length === 0) {
     return Response.json(
-      { error: `NSE allIndices returned HTTP ${res.status}`, indices: [] },
+      { error: nse.error ?? 'No index data', indices: [] },
       { status: 502, headers: { ...headers, 'cache-control': 'no-store' } },
     );
   }
 
-  const raw = await res.json();
-  const byName = new Map((raw.data ?? []).map((row) => [row.index, row]));
-  const anchors = await getHistoryAnchors(WANTED);
-  const indices = WANTED.map((name) => byName.get(name))
-    .filter(Boolean)
-    .map((row) => cleanRow(row, anchors.get(row.index)));
+  const indices = rows.map((row) => cleanRow(row, anchors.get(row.index)));
 
   return Response.json(
     {
-      source: 'NSE allIndices',
+      source,
       historySource: 'Yahoo Finance chart API where available',
-      timestamp: raw.timestamp ?? null,
+      ...(nse.error ? { nseError: nse.error } : {}),
+      timestamp: nse.raw?.timestamp ?? null,
       fetchedAt: new Date().toISOString(),
       indices,
     },
