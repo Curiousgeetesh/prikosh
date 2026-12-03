@@ -31,5 +31,6 @@ Read docs/ARCHITECTURE.md, docs/DATA.md and docs/METRICS.md before touching data
 - No disclaimer/source-caveat text in the UI (user's explicit call) — sourcing lives in docs/
 - Exposure map: sectors use Groww's 10-sector taxonomy everywhere; `nameKey()` (analytics.ts) must match `build-stocks.mjs`
 - OCR: ₹ comes back as ¥ / % / a stray leading 3 — `repairRupees()` undoes it via Indian digit grouping; Kite's "Invested" is never current value; new OCR quirks → add the raw Tesseract text as a test fixture in holdingsImport.test.ts
+- CAS import: funds and shares are keyed by ISIN; isin-map.json comes from AMFI NAVAll (`build:data:search`). Test PDFs: scripts/.smoke/sample-cas.pdf is a dummy encrypted CAS (gitignored); new statement layouts → add their extracted text lines as a fixture in casImport.test.ts
 - MFAPI sometimes drops CORS headers (seen 2026-12-01); api.ts then reads via our relay netlify/functions/mfapi.mjs, then public CORS proxies (local dev uses the deployed relay)
 - Market pulse (netlify/functions/market-indices.mjs): NSE returns 403 to Netlify and Yahoo returns 429 to any Node client, so live rows usually come from Google Finance quote pages (13 of 15 indices; no Midcap 150 or Healthcare; only 1D/5D/1M ranges). The parser is pinned by src/lib/marketIndicesFunction.test.ts

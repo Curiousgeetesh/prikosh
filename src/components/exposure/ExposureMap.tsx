@@ -15,7 +15,7 @@ import { useStockIndex } from '../../hooks/useStockIndex';
 import { FundSearchBox } from '../FundSearchBox';
 import { Explain, Section, Skeleton } from '../ui';
 import { StockPicker } from './StockPicker';
-import { ImportHoldings, type ImportedStock } from './ImportHoldings';
+import { ImportHoldings, type ImportedFund, type ImportedStock } from './ImportHoldings';
 import { ExposureReport } from './ExposureReport';
 import '../../styles/exposure.css';
 
@@ -140,6 +140,18 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
       return next.filter((s) => s.name.trim() || s.amount > 0);
     });
 
+  const addImportedFunds = (rows: ImportedFund[]) =>
+    setFunds((prev) => {
+      // drop empty "search a fund" rows, and let a re-import replace amounts
+      const next = prev.filter((f) => f.code !== null);
+      for (const r of rows) {
+        const existing = next.findIndex((f) => f.code === r.code);
+        if (existing >= 0) next[existing] = { ...next[existing], amount: r.amount };
+        else next.push({ id: makeId('fund'), code: r.code, name: r.name, amount: r.amount });
+      }
+      return next;
+    });
+
   const sectors = index?.sectors ?? [];
   const heldFundCodes = useMemo(() => new Set(funds.map((f) => f.code).filter((c): c is number => c !== null)), [funds]);
   const stockTotal = stocks.reduce((a, s) => a + (s.amount > 0 ? s.amount : 0), 0);
@@ -158,7 +170,7 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
     >
       <Explain k="lookThrough" />
       <div style={{ marginTop: 12 }}>
-        <ImportHoldings sectors={sectors} onAdd={addImported} />
+        <ImportHoldings sectors={sectors} onAdd={addImported} onAddFunds={addImportedFunds} />
       </div>
       <div className="grid-2" style={{ alignItems: 'start', marginTop: 18 }}>
         <div>

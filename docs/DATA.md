@@ -54,6 +54,7 @@ these are public, unauthenticated endpoints and they do evolve.
 | `leaders.json` | 21 categories × top 10 direct-growth funds, ranked by 3y return (fallback 1y, inception), with returns/ER/AUM(₹Cr)/volatility/rating/managers/schemeCode | ~120 KB |
 | `holdings.json` | Portfolios for every ranked leader (~160 funds, ~15k rows): name, weight, sector, stock id, nature, disclosure date | ~1.5 MB (lazy chunk) |
 | `categories.json` | The category menu + universe counts | ~2 KB |
+| `isin-map.json` | Fund ISIN → MFAPI scheme code (~18.6k; AMFI NAVAll first, MFAPI list fills older schemes) for reading CAS statements | ~410 KB (lazy chunk, ~110 KB gz) |
 | `stocks.json` | Every NSE-listed equity `[symbol, name, ISIN, sectorId]` (~2.8k, ~1.2k with a sector), brand aliases, and the Nifty 500 sector mix | ~160 KB (lazy chunk, 56 KB gz) |
 
 ## Stock master (`npm run build:data:stocks`, after `build:data`)

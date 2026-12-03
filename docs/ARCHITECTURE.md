@@ -39,6 +39,10 @@ src/
                       concentration, sectors to explore. Pure functions.
     holdingsImport.ts broker CSV/XLSX (zip+XML read in-browser, no library)
                       and screenshot-text parsing into rows to review
+    casImport.ts      CAS statement text → funds (INF ISIN → scheme code)
+                      and shares (INE ISIN → stock master), with values
+    pdfText.ts        on-device PDF → text lines (pdf.js, lazy-loaded),
+                      password-protected statements included
     ocr.ts            on-device screenshot reader (Tesseract.js, lazy-loaded);
                       a swappable ScreenshotReader interface
     format.ts         ₹, lakh/crore, %, dates — Indian conventions
@@ -108,6 +112,15 @@ stray leading 3/2) is undone using Indian digit grouping; values come from a
 unlabelled figure; and of two page-segmentation readings the one whose values
 agree with qty × avg price wins. Every row then goes through a review table
 before it is used.
+
+**CAS statements fill the fund list in one drop.** A CAMS/KFintech CAS (or an
+NSDL/CDSL depository CAS, which also carries shares) is opened with pdf.js on
+the device; the password (PAN, or PAN + DOB) is used only to decrypt and is
+never stored. Text runs are rebuilt into lines by baseline. Every holding is
+found by its ISIN; the value is the labelled "Market Value on…" / "Valuation
+on…" figure (folios of one scheme add up), else a table row where units ×
+NAV ≈ value. ISINs map to scheme codes through `src/data/isin-map.json`
+(AMFI NAVAll + MFAPI, built by `build:data:search`).
 
 ## Design system
 

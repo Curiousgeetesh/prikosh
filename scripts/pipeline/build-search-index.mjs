@@ -62,6 +62,32 @@ async function main() {
     JSON.stringify({ generatedAt: new Date().toISOString(), map }),
   );
   console.log(`  ${Object.keys(map).length} Kuvera name mappings baked`);
+
+  // ISIN → scheme code, for reading CAS statements (they name funds by ISIN).
+  // AMFI's daily NAV file covers every live scheme; MFAPI fills older gaps.
+  console.log('▸ ISIN map (AMFI NAVAll + MFAPI)…');
+  const isins = {};
+  const add = (isin, code) => {
+    if (typeof isin === 'string' && /^INF[A-Z0-9]{9}$/.test(isin) && Number.isFinite(code)) isins[isin] ??= code;
+  };
+  const navAll = await (await fetch('https://www.amfiindia.com/spages/NAVAll.txt')).text();
+  for (const line of navAll.split(/\r?\n/)) {
+    const [code, isinA, isinB] = line.split(';');
+    if (!/^\d+$/.test(code ?? '')) continue;
+    add(isinA?.trim(), Number(code));
+    add(isinB?.trim(), Number(code));
+  }
+  const fromAmfi = Object.keys(isins).length;
+  for (const s of mfapi) {
+    add(s.isinGrowth, s.schemeCode);
+    add(s.isinDivReinvestment, s.schemeCode);
+  }
+  if (fromAmfi < 10000) throw new Error(`AMFI NAVAll gave only ${fromAmfi} ISINs - format changed?`);
+  await writeFile(
+    path.join(OUT, 'isin-map.json'),
+    JSON.stringify({ generatedAt: new Date().toISOString(), map: isins }),
+  );
+  console.log(`  ${Object.keys(isins).length} ISINs mapped (${fromAmfi} from AMFI)`);
 }
 
 main().catch((e) => {
