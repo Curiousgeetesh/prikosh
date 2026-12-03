@@ -1,7 +1,10 @@
 /**
  * Data sources (verified July 2026 - see docs/DATA.md):
  *
- * - api.mfapi.in       NAV history + search. Open CORS, called directly.
+ * - api.mfapi.in       NAV history + search. Called directly; when the browser
+ *                      read fails (MFAPI dropped CORS, 2026-12) it goes through
+ *                      our own relay, netlify/functions/mfapi.mjs, then the
+ *                      public CORS proxies.
  * - mf.captnemo.in     Kuvera metadata proxy, keyed by ISIN (expense ratio,
  *                      AUM, manager, rating). Open CORS; treated as optional -
  *                      the dashboard degrades gracefully without it.
@@ -111,11 +114,47 @@ const CORS_PROXIES = [
 
 /* ---------------- MFAPI ---------------- */
 
+const onLocalhost =
+  typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+// Vite has no functions, so local runs borrow the deployed relay.
+const MFAPI_RELAY = `${onLocalhost ? 'https://prikosh.netlify.app' : ''}/.netlify/functions/mfapi`;
+// Once a direct read fails in this tab, skip straight to the relay.
+let mfapiDirectBroken = false;
+
+/**
+ * Read MFAPI: direct → own relay → public proxies. Outside a browser
+ * (tests, scripts) there is no CORS, so only the direct read is tried.
+ */
+async function getMfapi<T>(path: string, relayQuery: string): Promise<T> {
+  if (typeof window === 'undefined') return getJSON<T>(`${MFAPI}${path}`);
+  let firstError: unknown = null;
+  if (!mfapiDirectBroken) {
+    try {
+      return await getJSON<T>(`${MFAPI}${path}`);
+    } catch (e) {
+      firstError = e;
+      mfapiDirectBroken = true;
+    }
+  }
+  const fallbacks = [`${MFAPI_RELAY}?${relayQuery}`, ...CORS_PROXIES.map((wrap) => wrap(`${MFAPI}${path}`))];
+  for (const url of fallbacks) {
+    try {
+      return await getJSON<T>(url);
+    } catch (e) {
+      firstError ??= e;
+    }
+  }
+  throw firstError;
+}
+
 export async function searchFunds(query: string): Promise<SearchResult[]> {
   const q = query.trim();
   if (q.length < 2) return [];
-  return getJSON<SearchResult[]>(`${MFAPI}/mf/search?q=${encodeURIComponent(q)}`);
+  return getMfapi<SearchResult[]>(`/mf/search?q=${encodeURIComponent(q)}`, `q=${encodeURIComponent(q)}`);
 }
+
+const getScheme = (schemeCode: number | string) =>
+  getMfapi<MfapiScheme>(`/mf/${schemeCode}`, `code=${encodeURIComponent(String(schemeCode))}`);
 
 interface MfapiScheme {
   meta: {
@@ -137,7 +176,7 @@ function parseMfapiDate(s: string): Date {
 }
 
 export async function getFund(schemeCode: number | string): Promise<FundNavData> {
-  const raw = await getJSON<MfapiScheme>(`${MFAPI}/mf/${schemeCode}`);
+  const raw = await getScheme(schemeCode);
   if (raw.status !== 'SUCCESS' || !raw.data?.length) {
     throw new Error('This fund has no NAV history available.');
   }
@@ -167,7 +206,7 @@ export async function getFund(schemeCode: number | string): Promise<FundNavData>
 
 /** Latest/previous NAV only. Keeps ticker-style widgets from parsing years of history. */
 export async function getFundSnapshot(schemeCode: number | string): Promise<FundSnapshot> {
-  const raw = await getJSON<MfapiScheme>(`${MFAPI}/mf/${schemeCode}`);
+  const raw = await getScheme(schemeCode);
   if (raw.status !== 'SUCCESS' || !raw.data?.length) {
     throw new Error('This fund has no NAV history available.');
   }

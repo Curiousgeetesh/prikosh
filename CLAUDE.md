@@ -31,4 +31,4 @@ Read docs/ARCHITECTURE.md, docs/DATA.md and docs/METRICS.md before touching data
 - No disclaimer/source-caveat text in the UI (user's explicit call) — sourcing lives in docs/
 - Exposure map: sectors use Groww's 10-sector taxonomy everywhere; `nameKey()` (analytics.ts) must match `build-stocks.mjs`
 - OCR: ₹ comes back as ¥ / % / a stray leading 3 — `repairRupees()` undoes it via Indian digit grouping; Kite's "Invested" is never current value; new OCR quirks → add the raw Tesseract text as a test fixture in holdingsImport.test.ts
-- MFAPI sometimes drops CORS headers (seen 2026-12-01); api.ts falls back to CORS proxies
+- MFAPI sometimes drops CORS headers (seen 2026-12-01); api.ts then reads via our relay netlify/functions/mfapi.mjs, then public CORS proxies (local dev uses the deployed relay)
