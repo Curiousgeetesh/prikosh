@@ -178,6 +178,109 @@ function rowFromYahoo(name, { meta, points }) {
   };
 }
 
+/*
+ * Google Finance quote pages: reachable from Netlify when NSE and Yahoo are
+ * not. Each page embeds its data as JSON-ish arrays (AF_initDataCallback):
+ *   ["NIFTY_50","INDEXNSE"],"NIFTY 50",1,null,[last,change,pct,..],null,prevClose
+ * and a month of daily closes:
+ *   ["NIFTY_50","INDEXNSE"],"/m/..",null,[[[1],[[[y,m,d,15,30,..]],[close,..]],..
+ * Midcap 150 and Healthcare are not listed there, so they drop out.
+ */
+const GOOGLE_SYMBOLS = {
+  'NIFTY 50': 'NIFTY_50',
+  'NIFTY NEXT 50': 'NIFTY_NEXT_50',
+  'NIFTY 500': 'NIFTY_500',
+  'NIFTY BANK': 'NIFTY_BANK',
+  'NIFTY FINANCIAL SERVICES': 'NIFTY_FIN_SERVICE',
+  'NIFTY AUTO': 'NIFTY_AUTO',
+  'NIFTY FMCG': 'NIFTY_FMCG',
+  'NIFTY IT': 'NIFTY_IT',
+  'NIFTY METAL': 'NIFTY_METAL',
+  'NIFTY PHARMA': 'NIFTY_PHARMA',
+  'NIFTY REALTY': 'NIFTY_REALTY',
+  'NIFTY ENERGY': 'NIFTY_ENERGY',
+  'NIFTY INFRASTRUCTURE': 'NIFTY_INFRA',
+};
+const GOOGLE_TTL_MS = 60 * 1000;
+let googleCache = null;
+
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const NUM = String.raw`(-?[\d.]+(?:e-?\d+)?)`;
+
+/** Exported for tests: one Google Finance page → an NSE-shaped row, or null. */
+export function rowFromGooglePage(name, symbol, html) {
+  const sym = String.raw`\["${reEscape(symbol)}","INDEXNSE"\]`;
+  const quote = html.match(
+    new RegExp(String.raw`${sym},"[^"]*",\d+,null,\[${NUM},${NUM},${NUM}[^\]]*\],null,${NUM}(?:,null)*,\[(\d+)\]`),
+  );
+  if (!quote) return null;
+  const last = num(quote[1]);
+  const change = num(quote[2]);
+  const prevClose = num(quote[4]);
+  if (last === null || prevClose === null) return null;
+
+  // day open/low/high sit in the ds:8 summary: [[null,[SYM,EXCH]],null,open,"/m/..",low,high,last,..
+  const day = html.match(new RegExp(String.raw`\[\[null,${sym}\],null,${NUM},"[^"]*",${NUM},${NUM},`));
+
+  const points = [];
+  const daily = html.match(new RegExp(String.raw`${sym},"[^"]*",null,\[\[\[1\],([\s\S]*?)\]\]\]\]`));
+  if (daily) {
+    const re = new RegExp(String.raw`\[\[(\d{4}),(\d{1,2}),(\d{1,2}),15,30[^\]]*\]\],\[${NUM}`, 'g');
+    for (const m of daily[1].matchAll(re)) {
+      // 15:30 IST = 10:00 UTC
+      points.push({ t: Date.UTC(+m[1], +m[2] - 1, +m[3], 10, 0), value: Number(m[4]) });
+    }
+  }
+  // the quote's own session date, so late-night reads don't mistake it for "yesterday"
+  const session = istDay(Number(quote[5]) * 1000);
+  const prior = points.filter((p) => istDay(p.t) !== session);
+  const prev = prior.at(-1) ?? null;
+  const week = prior.at(-5) ?? null;
+  const month = points[0] ?? null;
+
+  return {
+    index: name,
+    indexSymbol: name,
+    last,
+    variation: change,
+    percentChange: num(quote[3]), // already a percentage
+    open: day ? num(day[1]) : null,
+    high: day ? num(day[3]) : null,
+    low: day ? num(day[2]) : null,
+    previousClose: prevClose,
+    previousDay: prev ? istDay(prev.t) : null,
+    oneWeekAgo: week ? istDay(week.t) : null,
+    date30dAgo: month ? istDay(month.t) : null,
+    date365dAgo: null,
+    previousDayVal: prevClose,
+    oneWeekAgoVal: week?.value ?? null,
+    oneMonthAgoVal: month?.value ?? null,
+    oneYearAgoVal: null,
+  };
+}
+
+async function getGoogleRows(names) {
+  if (googleCache && Date.now() - googleCache.storedAt < GOOGLE_TTL_MS) return googleCache.rows;
+  const rows = await Promise.all(
+    names.map(async (name) => {
+      const symbol = GOOGLE_SYMBOLS[name];
+      if (!symbol) return null;
+      try {
+        const res = await fetch(`https://www.google.com/finance/quote/${symbol}:INDEXNSE?hl=en`, {
+          headers: { 'user-agent': BROWSER_HEADERS['user-agent'], 'accept-language': 'en-US,en;q=0.9' },
+          signal: AbortSignal.timeout(8000),
+        });
+        return res.ok ? rowFromGooglePage(name, symbol, await res.text()) : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  const found = rows.filter(Boolean);
+  if (found.length) googleCache = { storedAt: Date.now(), rows: found };
+  return found;
+}
+
 const BROWSER_HEADERS = {
   accept: 'application/json,text/plain,*/*',
   'accept-language': 'en-US,en;q=0.9',
@@ -319,8 +422,12 @@ export default async (request) => {
     rows = WANTED.map((name) => byName.get(name)).filter(Boolean);
     source = 'NSE allIndices';
   } else {
-    rows = WANTED.map((name) => spark.series.get(name) && rowFromYahoo(name, spark.series.get(name))).filter(Boolean);
-    source = 'Yahoo Finance daily closes (NSE unavailable)';
+    rows = await getGoogleRows(WANTED);
+    source = 'Google Finance (NSE unavailable)';
+    if (rows.length === 0) {
+      rows = WANTED.map((name) => spark.series.get(name) && rowFromYahoo(name, spark.series.get(name))).filter(Boolean);
+      source = 'Yahoo Finance daily closes (NSE unavailable)';
+    }
   }
 
   if (rows.length === 0) {
@@ -345,6 +452,8 @@ export default async (request) => {
       headers: {
         ...headers,
         'cache-control': 'public, max-age=30, stale-while-revalidate=90',
+        // one shared CDN copy a minute keeps the upstream page fetches light
+        'netlify-cdn-cache-control': 'public, s-maxage=60, stale-while-revalidate=120',
       },
     },
   );
