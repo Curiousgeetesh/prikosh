@@ -113,6 +113,8 @@ unlabelled figure; and of two page-segmentation readings the one whose values
 agree with qty × avg price wins. Every row then goes through a review table
 before it is used.
 
+**"What if I switch?"** (SwitchSimulator.tsx) re-runs computeExposure with money moved from one held fund into another (any fund with a portfolio, or a "Try switching into this" pick from the explore cards) and shows before/after per sector against the market; it calls out any sector the move would push to "high". Apply rewrites the fund list; nothing changes before that.
+
 **CAS statements fill the fund list in one drop.** A CAMS/KFintech CAS (or an
 NSDL/CDSL depository CAS, which also carries shares) is opened with pdf.js on
 the device; the password (PAN, or PAN + DOB) is used only to decrypt and is

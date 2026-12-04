@@ -44,4 +44,5 @@ export const EXPLAIN: Record<string, string> = {
   sectorVsMarket: 'Your share in each sector next to the whole market’s. Far above the market means one industry’s bad year hits you harder.',
   stockConcentration: 'How much of your money rides on one company, counting both your shares and what your funds hold.',
   exploreSector: 'Sectors where you hold much less than the market does. Adding some spreads your risk across more of the economy.',
+  switchSim: 'A preview using each fund’s latest disclosed portfolio. Selling a fund can mean exit load and capital-gains tax, so check those before you switch.',
 };

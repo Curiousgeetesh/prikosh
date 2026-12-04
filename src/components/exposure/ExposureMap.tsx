@@ -5,7 +5,7 @@
  * Inputs persist in localStorage (same key as the first version, so anything
  * a visitor already entered carries over).
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { getHoldings } from '../../lib/api';
@@ -17,6 +17,7 @@ import { Explain, Section, Skeleton } from '../ui';
 import { StockPicker } from './StockPicker';
 import { ImportHoldings, type ImportedFund, type ImportedStock } from './ImportHoldings';
 import { ExposureReport } from './ExposureReport';
+import { SwitchSimulator, type SimFund, type SwitchTarget } from './SwitchSimulator';
 import '../../styles/exposure.css';
 
 const STORAGE_KEY = 'prikosh.overlap.portfolio.v1';
@@ -107,21 +108,40 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
   });
   const fundsLoading = funds.some((f, i) => f.code !== null && holdings[i]?.isLoading);
 
-  const result = useMemo(
+  const fundInputs: SimFund[] = useMemo(
     () =>
-      computeExposure(
-        funds
-          .filter((f) => f.code !== null)
-          .map((f) => ({
-            label: f.name ? tidySchemeName(f.name) : `Fund ${f.code}`,
-            amount: f.amount,
-            holdings: holdings[funds.indexOf(f)]?.data?.holdings ?? null,
-          })),
-        stocks,
-      ),
+      funds
+        .filter((f) => f.code !== null && f.amount > 0)
+        .map((f) => ({
+          id: f.id,
+          code: f.code!,
+          label: f.name ? tidySchemeName(f.name) : `Fund ${f.code}`,
+          amount: f.amount,
+          holdings: holdings[funds.indexOf(f)]?.data?.holdings ?? null,
+        })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [funds, stocks, ...holdings.map((h) => h.data)],
+    [funds, ...holdings.map((h) => h.data)],
   );
+  const result = useMemo(() => computeExposure(fundInputs, stocks), [fundInputs, stocks]);
+
+  const [switchTarget, setSwitchTarget] = useState<SwitchTarget | null>(null);
+  const simRef = useRef<HTMLDivElement>(null);
+  const tryFund = (code: number, name: string) => {
+    setSwitchTarget({ code, name });
+    window.requestAnimationFrame(() => simRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  };
+  const applySwitch = (fromId: string, to: SwitchTarget, amount: number) => {
+    setFunds((rows) => {
+      const next = rows
+        .map((r) => (r.id === fromId ? { ...r, amount: r.amount - amount } : r))
+        .filter((r) => r.id !== fromId || r.amount > 0);
+      const existing = next.findIndex((r) => r.code === to.code);
+      if (existing >= 0) next[existing] = { ...next[existing], amount: next[existing].amount + amount };
+      else next.push({ id: makeId('fund'), code: to.code, name: to.name, amount });
+      return next;
+    });
+    setSwitchTarget(null);
+  };
 
   const updateFund = (id: string, patch: Partial<PortfolioFund>) =>
     setFunds((rows) => rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -306,7 +326,19 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
               <Skeleton h={220} />
             </div>
           ) : (
-            <ExposureReport result={result} index={index} heldFundCodes={heldFundCodes} />
+            <>
+              <ExposureReport result={result} index={index} heldFundCodes={heldFundCodes} onTry={tryFund} />
+              <SwitchSimulator
+                ref={simRef}
+                funds={fundInputs}
+                stocks={stocks}
+                current={result}
+                index={index}
+                target={switchTarget}
+                onTarget={setSwitchTarget}
+                onApply={applySwitch}
+              />
+            </>
           )}
         </div>
       )}

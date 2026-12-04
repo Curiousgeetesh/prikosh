@@ -6,7 +6,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { AlertTriangle, Compass, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Compass, Repeat, ShieldCheck } from 'lucide-react';
 import {
   assessConcentration,
   fundsLeaningInto,
@@ -47,10 +47,13 @@ export function ExposureReport({
   result,
   index,
   heldFundCodes,
+  onTry,
 }: {
   result: ExposureResult;
   index: StockIndex;
   heldFundCodes: Set<number>;
+  /** preview moving money into this fund in the switch simulator */
+  onTry?: (code: number, name: string) => void;
 }) {
   const report = useMemo(() => assessConcentration(result, index.market.weights), [result, index]);
   const { data: bundle } = useQuery({
@@ -204,6 +207,11 @@ export function ExposureReport({
                           {avoid && f.heavyWeight !== undefined &&
                             `, ${formatNumber(f.heavyWeight, 0)}% in ${avoid.sector.toLowerCase()}`}
                         </span>
+                        {onTry && heldFundCodes.size > 0 && (
+                          <button className="xray-try" onClick={() => onTry(f.code, f.name)}>
+                            <Repeat size={11} /> Try switching into this
+                          </button>
+                        )}
                       </li>
                     ))}
                     {bundle && funds.length === 0 && <li className="muted">No bundled fund leans into this sector.</li>}
