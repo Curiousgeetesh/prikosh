@@ -22,6 +22,23 @@ export interface CasFund {
   units?: number;
   nav?: number;
   value?: number;
+  /** "Total Cost Value" printed by CAMS/KFintech, when present */
+  costValue?: number;
+  /** read from the scheme name; null when the statement doesn't say */
+  plan: 'direct' | 'regular' | null;
+  /** purchases and redemptions, oldest first (detailed CAS only) */
+  transactions: CasTransaction[];
+}
+
+export interface CasTransaction {
+  /** YYYY-MM-DD */
+  date: string;
+  description: string;
+  /** rupees; negative for money paid out to the investor */
+  amount: number;
+  /** negative for units redeemed or switched out */
+  units: number;
+  nav: number;
 }
 
 export interface CasResult {
@@ -80,6 +97,58 @@ function cleanLabel(before: string, after: string): string {
   return s.replace(/\s+/g, ' ');
 }
 
+const MONTH_NUM: Record<string, string> = {
+  jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+  jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
+};
+
+/** "(1,234.50)" or "-1,234.50" → -1234.5 */
+const signed = (s: string) => {
+  const neg = /^\(.*\)$/.test(s) || s.startsWith('-');
+  const n = Number(s.replace(/[(),\-]/g, ''));
+  return neg ? -n : n;
+};
+
+/**
+ * CAMS/KFintech transaction rows:
+ *   05-Jun-2026  Systematic Investment (1)  10,000.00  112.360  89.0000  1,112.360
+ *   12-Aug-2026  Redemption                 (5,000.00) (52.123) 95.9200  1,060.237
+ * date, description, then amount, units, NAV and the running unit balance.
+ * Stamp-duty and tax rows carry only an amount and are skipped.
+ */
+export function parseTransactions(block: string): CasTransaction[] {
+  const out: CasTransaction[] = [];
+  const NUM = String.raw`\(?-?[\d,]+\.\d+\)?`;
+  const row = new RegExp(
+    String.raw`^\s*(\d{2})-([A-Za-z]{3})-(\d{4})\s+(.+?)\s+(${NUM})\s+(${NUM})\s+([\d,]+\.\d+)\s+([\d,]+\.\d+)\s*$`,
+  );
+  for (const line of block.split('\n')) {
+    const m = line.match(row);
+    if (!m) continue;
+    const month = MONTH_NUM[m[2].toLowerCase()];
+    if (!month) continue;
+    const amount = signed(m[5]);
+    const units = signed(m[6]);
+    const nav = Number(m[7].replace(/,/g, ''));
+    if (!Number.isFinite(amount) || !Number.isFinite(units) || !(nav > 0)) continue;
+    // a redemption is printed with negative units; its cash flows to the investor
+    out.push({
+      date: `${m[3]}-${month}-${m[1]}`,
+      description: m[4].trim(),
+      amount: units < 0 ? -Math.abs(amount) : Math.abs(amount),
+      units,
+      nav,
+    });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function planOf(name: string): 'direct' | 'regular' | null {
+  if (/\bdirect\b/i.test(name)) return 'direct';
+  if (/\bregular\b/i.test(name)) return 'regular';
+  return null;
+}
+
 export function parseCasText(lines: string[], isinToCode: Record<string, number>): CasResult {
   const text = lines.join('\n');
   const asOf =
@@ -87,7 +156,16 @@ export function parseCasText(lines: string[], isinToCode: Record<string, number>
 
   // every ISIN mention, with the text that belongs to it (up to the next ISIN)
   const hits = [...text.matchAll(ISIN)];
-  type Entry = { isin: string; label: string; units?: number; nav?: number; value?: number; labelled: boolean };
+  type Entry = {
+    isin: string;
+    label: string;
+    units?: number;
+    nav?: number;
+    value?: number;
+    costValue?: number;
+    transactions?: CasTransaction[];
+    labelled: boolean;
+  };
   const entries: Entry[] = [];
   hits.forEach((m, n) => {
     const start = m.index!;
@@ -108,6 +186,8 @@ export function parseCasText(lines: string[], isinToCode: Record<string, number>
         units: labelledFigure(block, /Closing\s+Unit\s+Balance\s*:?\s*([\d,]+(?:\.\d+)?)/i),
         nav: labelledFigure(block, /NAV\s+on[^:]*:\s*INR\s*([\d,]+(?:\.\d+)?)/i),
         value,
+        costValue: labelledFigure(block, /Total\s+Cost\s+Value\s*:?\s*(?:INR\s*)?([\d,]+(?:\.\d+)?)/i),
+        transactions: parseTransactions(block),
         labelled: true,
       });
       return;
@@ -141,7 +221,18 @@ export function parseCasText(lines: string[], isinToCode: Record<string, number>
     const nav = valued.find((e) => e.nav !== undefined)?.nav;
 
     if (isin.startsWith('INF')) {
-      funds.push({ isin, code: isinToCode[isin] ?? null, label, units, nav, value });
+      const costs = valued.map((e) => e.costValue).filter((c): c is number => c !== undefined);
+      funds.push({
+        isin,
+        code: isinToCode[isin] ?? null,
+        label,
+        units,
+        nav,
+        value,
+        costValue: costs.length === valued.length && costs.length ? round2(costs.reduce((a, b) => a + b, 0)) : undefined,
+        plan: planOf(label),
+        transactions: valued.flatMap((e) => e.transactions ?? []).sort((a, b) => a.date.localeCompare(b.date)),
+      });
     } else {
       stocks.push({
         label,

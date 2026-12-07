@@ -17,6 +17,7 @@ const Calculators = lazy(() => import('./pages/Calculators'));
 const Overlap = lazy(() => import('./pages/Overlap'));
 const Tax = lazy(() => import('./pages/Tax'));
 const Guide = lazy(() => import('./pages/Guide'));
+const MyPortfolio = lazy(() => import('./pages/MyPortfolio'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -58,6 +59,7 @@ const router = createBrowserRouter([
       { path: 'overlap', element: page(<Overlap />) },
       { path: 'tax', element: page(<Tax />) },
       { path: 'guide', element: page(<Guide />) },
+      { path: 'portfolio', element: page(<MyPortfolio />) },
       { path: '*', element: page(<NotFound />) },
     ],
   },

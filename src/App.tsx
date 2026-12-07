@@ -12,6 +12,7 @@ import {
   Sparkles,
   Sun,
   Trophy,
+  Wallet,
 } from 'lucide-react';
 import { FundSearchBox } from './components/FundSearchBox';
 import { LiveStatus } from './components/LiveStatus';
@@ -19,6 +20,7 @@ import { useAppState } from './hooks/useAppState';
 
 const NAV = [
   { to: '/', label: 'My desk', icon: Sparkles, end: true },
+  { to: '/portfolio', label: 'My portfolio', icon: Wallet },
   { to: '/leaders', label: 'Category leaders', icon: Trophy },
   { to: '/compare', label: 'Compare funds', icon: Scale },
   { to: '/overlap', label: 'Portfolio overlap', icon: Layers },
@@ -27,7 +29,7 @@ const NAV = [
   { to: '/guide', label: 'Plain-words guide', icon: BookOpenText },
 ];
 
-const MOBILE_NAV = [NAV[0], NAV[1], NAV[3], NAV[4], NAV[6]];
+const MOBILE_NAV = [NAV[0], NAV[1], NAV[2], NAV[4], NAV[5]];
 
 /** the active highlight glides to the page you picked */
 const NAV_SLIDE = { type: 'spring', stiffness: 520, damping: 42, mass: 0.8 } as const;
@@ -45,7 +47,7 @@ function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; i
     </NavLink>
   );
 }
-const MOBILE_LABELS = ['Desk', 'Leaders', 'Overlap', 'SIP lab', 'Guide'];
+const MOBILE_LABELS = ['Desk', 'Portfolio', 'Leaders', 'Overlap', 'SIP lab'];
 
 export default function App() {
   const navigate = useNavigate();
@@ -72,12 +74,12 @@ export default function App() {
         </button>
 
         <div className="nav-section">Analyse</div>
-        {NAV.slice(0, 4).map((item) => (
+        {NAV.slice(0, 5).map((item) => (
           <SideLink key={item.to} {...item} />
         ))}
 
         <div className="nav-section">Plan & learn</div>
-        {NAV.slice(4).map((item) => (
+        {NAV.slice(5).map((item) => (
           <SideLink key={item.to} {...item} />
         ))}
 

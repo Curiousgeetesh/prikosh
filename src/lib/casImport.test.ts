@@ -81,6 +81,35 @@ describe('parseCasText', () => {
   });
 });
 
+describe('transactions, cost and plan', () => {
+  it('reads purchases with units and NAV, oldest first, and the plan type', () => {
+    const r = parseCasText(CAMS, ISIN_MAP);
+    const f = r.funds[0];
+    expect(f.plan).toBe('direct');
+    expect(f.transactions).toEqual([
+      { date: '2026-06-05', description: 'Systematic Investment (1)', amount: 10000, units: 112.36, nav: 89 },
+      { date: '2026-07-05', description: 'Systematic Investment (2)', amount: 10000, units: 110.011, nav: 90.9 },
+    ]);
+    // the second folio prints no cost, so a total would be wrong: leave it out
+    expect(f.costValue).toBeUndefined();
+  });
+
+  it('reads redemptions as money out, and a cost when every folio prints one', () => {
+    const lines = `Folio No: 777   PAN: ABCDE1234F
+Q12-Quant Small Cap Fund - Regular Plan Growth - ISIN: INF966L01580(Advisor: ARN-1234) Registrar : KFINTECH
+10-Jan-2025   Purchase   50,000.00   250.000   200.0000   250.000
+*** Stamp Duty ***   2.50
+12-Aug-2026   Redemption   (13,000.00)   (50.000)   260.0000   200.000
+Closing Unit Balance: 200.000   NAV on 30-Nov-2026: INR 270.0000   Total Cost Value: 40,000.00   Market Value on 30-Nov-2026: INR 54,000.00`.split('\n');
+    const f = parseCasText(lines, { INF966L01580: 120847 }).funds[0];
+    expect(f).toMatchObject({ code: 120847, plan: 'regular', costValue: 40000, value: 54000, units: 200 });
+    expect(f.transactions.map((t) => [t.date, t.amount, t.units])).toEqual([
+      ['2025-01-10', 50000, 250],
+      ['2026-08-12', -13000, -50],
+    ]);
+  });
+});
+
 describe('itemsToLines', () => {
   it('groups text runs into lines by baseline, top to bottom, left to right', () => {
     const at = (s: string, x: number, y: number, width = s.length * 5) => ({ str: s, transform: [1, 0, 0, 1, x, y], width });
