@@ -226,3 +226,117 @@
   font-size: 9.5pt;
   color: var(--ink-secondary);
 }
+
+/* the answer first */
+.pv {
+  margin-bottom: 22px;
+}
+
+.pv-sentence {
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: 46ch;
+  margin-bottom: 14px;
+}
+
+.pv-sentence strong {
+  font-weight: 650;
+}
+
+.pv-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pv-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  border-top: 3px solid var(--hairline-strong);
+  font-size: 14.5px;
+}
+
+.pv-card.is-good {
+  border-top-color: var(--gain);
+}
+
+.pv-card.is-look {
+  border-top-color: var(--marigold);
+}
+
+.pv-card.is-plan {
+  border-top-color: var(--indigo);
+}
+
+.pv-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pv-card p {
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.pv-more {
+  font-size: 13px;
+  font-weight: 560;
+}
+
+@media (max-width: 820px) {
+  .pv-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* first visit */
+.pf-start {
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-m);
+  background: var(--indigo-wash);
+  border: 1px solid color-mix(in srgb, var(--indigo) 25%, transparent);
+}
+
+.pf-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-m);
+  background: var(--marigold-wash);
+  border: 1px solid var(--marigold);
+  font-size: 14px;
+}
+
+.howto {
+  margin-bottom: 16px;
+}
+
+.howto-steps {
+  margin: 14px 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.howto-steps li::marker {
+  font-weight: 650;
+  color: var(--indigo);
+}

@@ -63,8 +63,9 @@ export function CasDrop({ onLoaded, compact = false }: { onLoaded: (p: Portfolio
             <KeyRound size={14} style={{ verticalAlign: -2 }} /> {locked.file.name} is password-protected
           </strong>
           <span className="muted">
-            CAMS and KFintech: your PAN in capitals. NSDL and CDSL: PAN followed by your date of birth (DDMMYYYY). It is
-            used only to open the file on this device.
+            Requested from CAMS or KFintech: the password you made up on their form. Monthly CAS from NSDL or CDSL: your
+            PAN in capitals followed by your date of birth (ABCDE1234F01011990). It is used only to open the file on this
+            device and isn’t stored.
           </span>
         </div>
         <div className="xray-input-row">
@@ -87,7 +88,7 @@ export function CasDrop({ onLoaded, compact = false }: { onLoaded: (p: Portfolio
         </div>
         {locked.wrong && (
           <p className="xray-error" role="alert">
-            <AlertTriangle size={14} /> That password didn’t open it. Check capitals and the date format.
+            <AlertTriangle size={14} /> That password didn’t open it. Check capital letters, and for NSDL or CDSL the date format.
           </p>
         )}
       </form>

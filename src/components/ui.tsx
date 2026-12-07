@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { EXPLAIN } from '../lib/explain';
 import { EXPLAIN_HI } from '../lib/explain.hi';
 import { useAppState } from '../hooks/useAppState';
+import { Term } from './Term';
 
 /** One-line plain-language caption, shown when Explain mode is on. */
 export function Explain({ k, text }: { k?: string; text?: string }) {
@@ -34,9 +35,10 @@ export function MetricTile({
   explainKey?: string;
   big?: boolean;
 }) {
+  const { explainMode } = useAppState();
   return (
     <div className="metric-tile">
-      <div className="metric-label">{label}</div>
+      <div className="metric-label">{explainKey && !explainMode ? <Term k={explainKey}>{label}</Term> : label}</div>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={typeof value === 'string' || typeof value === 'number' ? String(value) : 'node'}
@@ -95,6 +97,7 @@ export function Section({
   children: ReactNode;
   explainKey?: string;
 }) {
+  const { explainMode } = useAppState();
   return (
     <section className="card card-pad" style={{ marginBottom: 20 }}>
       <div
@@ -106,7 +109,9 @@ export function Section({
           flexWrap: 'wrap',
         }}
       >
-        <h2 style={{ fontSize: 19, fontWeight: 600, letterSpacing: '-0.015em' }}>{title}</h2>
+        <h2 style={{ fontSize: 19, fontWeight: 600, letterSpacing: '-0.015em' }}>
+          {explainKey && !explainMode ? <Term k={explainKey}>{title}</Term> : title}
+        </h2>
         <div style={{ marginLeft: 'auto' }}>{right}</div>
       </div>
       {sub && (

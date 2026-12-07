@@ -22,7 +22,8 @@ import { Explain, MetricTile } from '../ui';
 
 const SOON_DAYS = 60;
 
-export function TaxPlanner({ live }: { live: PortfolioLive }) {
+/** This year's tax picture, shared by this section and the page's summary. */
+export function taxSummary(live: PortfolioLive) {
   const today = new Date();
   const fy = financialYear(today);
   const inFy = (iso: string) => {
@@ -109,9 +110,14 @@ export function TaxPlanner({ live }: { live: PortfolioLive }) {
       return { name: h.name, units, gain, amount: units * h.nav };
     })
     .filter((p) => p.gain > 1);
+  return { fy, room, bookedLT, bookedST, heldLT, lossLT, lossST, plan, soon, elss, skipped };
+}
+
+export function TaxPlanner({ live }: { live: PortfolioLive }) {
+  const { fy, room, bookedLT, bookedST, heldLT, lossLT, lossST, plan, soon, elss, skipped } = taxSummary(live);
 
   return (
-    <section className="card card-pad" style={{ marginBottom: 20 }}>
+    <section id="pf-tax" className="card card-pad" style={{ marginBottom: 20 }}>
       <h2 style={{ fontSize: 19 }}>Tax this year ({fy.label})</h2>
       <p style={{ marginTop: 6, color: 'var(--ink-secondary)', maxWidth: '72ch', fontSize: 14 }}>
         For equity funds, the first {formatINRCompact(LTCG_EXEMPTION)} of long-term gains (units held over a year) is

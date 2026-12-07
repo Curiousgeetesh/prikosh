@@ -25,7 +25,8 @@ function cagrFor(series: { date: Date; nav: number }[] | undefined): { pct: numb
   return pick ? { pct: pick.value, label: pick.label === '3Y' ? '3 years' : '1 year' } : null;
 }
 
-export function CommissionCheck({ live }: { live: PortfolioLive }) {
+/** The commission numbers, shared by this section and the page's summary. */
+export function useCommission(live: PortfolioLive) {
   const regular = live.positions.filter((x) => x.fund.plan === 'regular');
   const { data: schemes } = useQuery({
     queryKey: ['scheme-index'],
@@ -33,7 +34,6 @@ export function CommissionCheck({ live }: { live: PortfolioLive }) {
     enabled: regular.length > 0,
     staleTime: Infinity,
   });
-
   const pairs = regular.map((x) => {
     const official = schemes?.find((s) => s.schemeCode === x.fund.code)?.schemeName ?? x.fund.name;
     return { x, twin: schemes ? findDirectTwin(official, schemes) : null };
@@ -49,20 +49,6 @@ export function CommissionCheck({ live }: { live: PortfolioLive }) {
       },
     ]),
   });
-
-  if (regular.length === 0) {
-    return (
-      <section className="card card-pad pf-ok" style={{ marginBottom: 20 }}>
-        <h2 style={{ fontSize: 19, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <CheckCircle2 size={18} className="gain" /> No hidden commissions
-        </h2>
-        <p className="muted" style={{ marginTop: 6 }}>
-          Every fund here is a direct plan, so no distributor commission is taken out of your returns.
-        </p>
-      </section>
-    );
-  }
-
   const rows = pairs.map(({ x, twin }, i) => {
     const reg = cagrFor(histories[i * 2]?.data?.series);
     const dir = cagrFor(histories[i * 2 + 1]?.data?.series);
@@ -75,9 +61,27 @@ export function CommissionCheck({ live }: { live: PortfolioLive }) {
     const g = ASSUMED_GROWTH / 100;
     return a + r.x.value * ((1 + g) ** 10 - (1 + g - r.gap / 100) ** 10);
   }, 0);
+  return { regular, schemes, rows, yearly, tenYears, loading: rows.some((r) => r.loading) };
+}
+
+export function CommissionCheck({ live }: { live: PortfolioLive }) {
+  const { regular, schemes, rows, yearly, tenYears } = useCommission(live);
+
+  if (regular.length === 0) {
+    return (
+      <section id="pf-commission" className="card card-pad pf-ok" style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 19, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <CheckCircle2 size={18} className="gain" /> No hidden commissions
+        </h2>
+        <p className="muted" style={{ marginTop: 6 }}>
+          Every fund here is a direct plan, so no distributor commission is taken out of your returns.
+        </p>
+      </section>
+    );
+  }
 
   return (
-    <section className="card card-pad pf-alert" style={{ marginBottom: 20 }}>
+    <section id="pf-commission" className="card card-pad pf-alert" style={{ marginBottom: 20 }}>
       <h2 style={{ fontSize: 19 }}>
         {regular.length} regular plan{regular.length === 1 ? '' : 's'}: commission is coming out of your returns
       </h2>

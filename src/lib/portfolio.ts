@@ -26,6 +26,8 @@ export interface PortfolioFund {
 }
 
 export interface Portfolio {
+  /** the built-in example, not the visitor's own money */
+  sample?: boolean;
   importedAt: string;
   /** statement date, when the CAS printed one */
   asOf: string | null;
@@ -50,6 +52,12 @@ export function portfolioFromCas(funds: CasFund[], asOf: string | null): Portfol
         transactions: f.transactions,
       })),
   };
+}
+
+/** A realistic example (three funds, dummy statement on real NAVs) to explore before importing. */
+export async function samplePortfolio(): Promise<Portfolio> {
+  const m = await import('../data/sample-portfolio.json');
+  return m.default as unknown as Portfolio;
 }
 
 export function loadPortfolio(): Portfolio | null {

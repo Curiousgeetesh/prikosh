@@ -25,6 +25,7 @@ import {
 import { storage } from '../lib/storage';
 import { BENCHMARKS, benchmarkForFund } from '../lib/benchmarks';
 import { useFactsheet, useFund, useHoldings, useKuveraMeta } from '../hooks/useFundData';
+import { FundVerdict } from '../components/FundVerdict';
 import { useTitle } from '../hooks/useTitle';
 import { useAppState } from '../hooks/useAppState';
 import {
@@ -196,6 +197,15 @@ export default function FundDetail() {
           {kuvera?.fundManagers.length ? ` · Managed by ${kuvera.fundManagers.join(', ')}` : ''}
         </p>
       </motion.header>
+
+      <FundVerdict
+        category={fund.meta.schemeCategory}
+        schemeName={fund.meta.schemeName}
+        trailing={trailing}
+        categoryAvg={factsheet?.categoryAvg ?? null}
+        worstFall={risk?.maxDrawdown ?? null}
+        expenseRatio={kuvera?.expenseRatio ?? null}
+      />
 
       {/* ---------- KPI tiles ---------- */}
       <div className="grid-4" style={{ marginBottom: 20 }}>

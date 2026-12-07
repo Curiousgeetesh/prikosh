@@ -1248,3 +1248,72 @@ html {
     background: none !important;
   }
 }
+
+/* fund page: the answer before the charts */
+.fund-verdict {
+  max-width: 70ch;
+  margin: -6px 0 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--indigo);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* tap a term to see what it means */
+.term {
+  position: relative;
+  display: inline;
+}
+
+.term-btn {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--ink-muted);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.term-btn:hover,
+.term-btn[aria-expanded='true'] {
+  text-decoration-color: var(--indigo);
+  color: var(--ink);
+}
+
+.term-pop {
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  top: calc(100% + 6px);
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 9px 11px;
+  border-radius: var(--radius-s);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  box-shadow: var(--shadow-pop);
+  animation: term-in 140ms var(--ease-out);
+}
+
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-pop {
+    animation: none;
+  }
+}

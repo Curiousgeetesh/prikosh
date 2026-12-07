@@ -8,7 +8,7 @@
  */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileDown, Layers, Trash2 } from 'lucide-react';
+import { FileDown, Layers, Sparkles, Trash2 } from 'lucide-react';
 import { PageHeader, Explain, MetricTile, Signed } from '../components/ui';
 import { CasDrop } from '../components/portfolio/CasDrop';
 import { Holdings } from '../components/portfolio/Holdings';
@@ -17,10 +17,12 @@ import { ReportCard } from '../components/portfolio/ReportCard';
 import { TaxPlanner } from '../components/portfolio/TaxPlanner';
 import { WhatIf } from '../components/portfolio/WhatIf';
 import { Goals } from '../components/portfolio/Goals';
+import { CasHowTo } from '../components/portfolio/CasHowTo';
+import { PortfolioVerdict } from '../components/portfolio/PortfolioVerdict';
 import { LiveNumber } from '../components/LiveNumber';
 import { usePortfolioLive } from '../hooks/usePortfolioLive';
 import { useTitle } from '../hooks/useTitle';
-import { loadPortfolio, savePortfolio, type Portfolio } from '../lib/portfolio';
+import { loadPortfolio, samplePortfolio, savePortfolio, type Portfolio } from '../lib/portfolio';
 import { formatDate, formatINR, formatINRCompact, formatPercent } from '../lib/format';
 import '../styles/exposure.css';
 import '../styles/portfolio.css';
@@ -58,13 +60,22 @@ export default function MyPortfolio() {
       <div className="page" style={{ maxWidth: 900 }}>
         <PageHeader
           title="My portfolio"
-          sub="Import your CAS statement once and see your mutual funds valued with today’s NAVs: what you’ve gained, what commissions are costing you, how each fund compares with its category, and how much long-term gain you can book tax-free this year."
+          sub="See all your mutual funds in one place, valued with today’s prices: how much you’ve made, what fees are quietly costing you, how each fund compares with similar funds, and how much profit you can take this year without tax."
         />
+        <div className="pf-start">
+          <div>
+            <h2 style={{ fontSize: 17 }}>New here? Look around first</h2>
+            <p className="muted" style={{ fontSize: 14, margin: '4px 0 12px' }}>
+              Open a ready-made example with three funds to see what this page tells you, before you get your own
+              statement.
+            </p>
+            <button className="btn btn-primary" onClick={async () => setPortfolio(await samplePortfolio())}>
+              <Sparkles size={15} /> Try a sample portfolio
+            </button>
+          </div>
+        </div>
+        <CasHowTo />
         <CasDrop onLoaded={replace} />
-        <p className="muted" style={{ fontSize: 13, marginTop: 14 }}>
-          A detailed statement (with transactions) unlocks your personal return and the tax planner. A summary statement
-          still gives value, commissions and the report card.
-        </p>
       </div>
     );
   }
@@ -73,6 +84,16 @@ export default function MyPortfolio() {
 
   return (
     <div className="page">
+      {portfolio.sample && (
+        <div className="pf-sample no-print" role="status">
+          <span>
+            <strong>This is a sample portfolio</strong>, made up to show what this page does. Nothing here is your money.
+          </span>
+          <button className="btn btn-primary" onClick={() => setPortfolio(null)}>
+            Use my own statement
+          </button>
+        </div>
+      )}
       <div className="print-only pf-print-head">
         <strong>PriKosh portfolio report</strong>
         <span>
@@ -103,6 +124,8 @@ export default function MyPortfolio() {
           </button>
         </div>
       </PageHeader>
+
+      <PortfolioVerdict live={live} />
 
       <div className="grid-4" style={{ marginBottom: 20 }}>
         <MetricTile

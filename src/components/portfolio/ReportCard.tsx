@@ -11,8 +11,9 @@ import { riskMetrics, trailingReturns } from '../../lib/analytics';
 import { formatNumber, tidySchemeName } from '../../lib/format';
 import type { PortfolioLive } from '../../hooks/usePortfolioLive';
 import { Explain, Skeleton } from '../ui';
+import { Term } from '../Term';
 
-type Mark = 'good' | 'watch' | 'poor' | 'info';
+export type Mark = 'good' | 'watch' | 'poor' | 'info';
 
 /** within 2 points of the category average counts as "in line" */
 function versus(fund: number | null, avg: number | null | undefined): Mark {
@@ -25,7 +26,22 @@ function Cell({ mark, children }: { mark: Mark; children: React.ReactNode }) {
   return <td className={`r mono rc-${mark}`}>{children}</td>;
 }
 
-export function ReportCard({ live }: { live: PortfolioLive }) {
+export interface FundGrade {
+  x: PortfolioLive['positions'][number];
+  ready: boolean;
+  y3: number | null;
+  y5: number | null;
+  avg3: number | null;
+  avg5: number | null;
+  mark3: Mark;
+  mark5: Mark;
+  worstFall: number | null;
+  expenseRatio: number | null;
+  rating: number | null;
+}
+
+/** Each fund's facts and marks, shared by this section and the page's summary. */
+export function useReportCard(live: PortfolioLive): FundGrade[] {
   const funds = live.positions;
   const histories = useQueries({
     queries: funds.map((x) => ({ queryKey: ['fund', x.fund.code], queryFn: () => getFund(x.fund.code), staleTime: 30 * 60 * 1000 })),
@@ -41,9 +57,35 @@ export function ReportCard({ live }: { live: PortfolioLive }) {
       staleTime: 24 * 60 * 60 * 1000,
     })),
   });
+  return funds.map((x, i) => {
+    const h = histories[i]?.data;
+    const avg = sheets[i]?.data?.categoryAvg ?? null;
+    const meta = metas[i]?.data ?? null;
+    const t = h ? trailingReturns(h.series) : [];
+    const y3 = t.find((r) => r.label === '3Y')?.value ?? null;
+    const y5 = t.find((r) => r.label === '5Y')?.value ?? null;
+    const risk = h ? riskMetrics(h.series, 3) : null;
+    return {
+      x,
+      ready: !!h,
+      y3,
+      y5,
+      avg3: avg?.y3 ?? null,
+      avg5: avg?.y5 ?? null,
+      mark3: versus(y3, avg?.y3),
+      mark5: versus(y5, avg?.y5),
+      worstFall: risk?.maxDrawdown ?? null,
+      expenseRatio: meta?.expenseRatio ?? null,
+      rating: meta?.fundRating ?? null,
+    };
+  });
+}
+
+export function ReportCard({ live }: { live: PortfolioLive }) {
+  const grades = useReportCard(live);
 
   return (
-    <section className="card card-pad" style={{ marginBottom: 20 }}>
+    <section id="pf-report" className="card card-pad" style={{ marginBottom: 20 }}>
       <h2 style={{ fontSize: 19 }}>Report card</h2>
       <p style={{ marginTop: 6, color: 'var(--ink-secondary)', maxWidth: '72ch', fontSize: 14 }}>
         How each fund has done against the average fund in its category, how far it has fallen at its worst, and what it
@@ -56,17 +98,21 @@ export function ReportCard({ live }: { live: PortfolioLive }) {
               <th>Fund</th>
               <th className="r">3 years, a year</th>
               <th className="r">5 years, a year</th>
-              <th className="r">Biggest fall (3y)</th>
-              <th className="r">Cost a year</th>
-              <th className="r">Rating</th>
+              <th className="r">
+                <Term k="maxDrawdown">Biggest fall (3y)</Term>
+              </th>
+              <th className="r">
+                <Term k="expenseRatio">Cost a year</Term>
+              </th>
+              <th className="r">
+                <Term k="fundRating">Rating</Term>
+              </th>
             </tr>
           </thead>
           <tbody>
-            {funds.map((x, i) => {
-              const h = histories[i]?.data;
-              const avg = sheets[i]?.data?.categoryAvg;
-              const meta = metas[i]?.data;
-              if (!h) {
+            {grades.map((g) => {
+              const x = g.x;
+              if (!g.ready) {
                 return (
                   <tr key={x.fund.isin}>
                     <td>{tidySchemeName(x.fund.name)}</td>
@@ -76,28 +122,24 @@ export function ReportCard({ live }: { live: PortfolioLive }) {
                   </tr>
                 );
               }
-              const t = trailingReturns(h.series);
-              const y3 = t.find((r) => r.label === '3Y')?.value ?? null;
-              const y5 = t.find((r) => r.label === '5Y')?.value ?? null;
-              const risk = riskMetrics(h.series, 3);
               return (
                 <tr key={x.fund.isin}>
                   <td style={{ minWidth: 200 }}>
                     <Link to={`/fund/${x.fund.code}`}>{tidySchemeName(x.fund.name)}</Link>
                   </td>
-                  <Cell mark={versus(y3, avg?.y3)}>
-                    {y3 !== null ? `${formatNumber(y3, 1)}%` : '-'}
-                    {avg?.y3 != null && <div className="pf-sub">category {formatNumber(avg.y3, 1)}%</div>}
+                  <Cell mark={g.mark3}>
+                    {g.y3 !== null ? `${formatNumber(g.y3, 1)}%` : '-'}
+                    {g.avg3 !== null && <div className="pf-sub">category {formatNumber(g.avg3, 1)}%</div>}
                   </Cell>
-                  <Cell mark={versus(y5, avg?.y5)}>
-                    {y5 !== null ? `${formatNumber(y5, 1)}%` : '-'}
-                    {avg?.y5 != null && <div className="pf-sub">category {formatNumber(avg.y5, 1)}%</div>}
+                  <Cell mark={g.mark5}>
+                    {g.y5 !== null ? `${formatNumber(g.y5, 1)}%` : '-'}
+                    {g.avg5 !== null && <div className="pf-sub">category {formatNumber(g.avg5, 1)}%</div>}
                   </Cell>
-                  <Cell mark="info">{risk ? `${formatNumber(risk.maxDrawdown, 1)}%` : '-'}</Cell>
+                  <Cell mark="info">{g.worstFall !== null ? `${formatNumber(g.worstFall, 1)}%` : '-'}</Cell>
                   <Cell mark={x.fund.plan === 'regular' ? 'watch' : 'info'}>
-                    {meta?.expenseRatio != null ? `${formatNumber(meta.expenseRatio, 2)}%` : x.fund.plan === 'regular' ? 'includes commission' : '-'}
+                    {g.expenseRatio !== null ? `${formatNumber(g.expenseRatio, 2)}%` : x.fund.plan === 'regular' ? 'includes commission' : '-'}
                   </Cell>
-                  <Cell mark="info">{meta?.fundRating ? '★'.repeat(meta.fundRating) : '-'}</Cell>
+                  <Cell mark="info">{g.rating ? '★'.repeat(g.rating) : '-'}</Cell>
                 </tr>
               );
             })}
