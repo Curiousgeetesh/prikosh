@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs Netlify Function, no types
-import { rowFromGooglePage } from '../../netlify/functions/market-indices.mjs';
+import { num, rowFromGooglePage } from '../../netlify/functions/market-indices.mjs';
 
 // Fragments copied from https://www.google.com/finance/quote/NIFTY_50:INDEXNSE
 // (2026-12-04). If Google changes its page, this is the test that should fail.
@@ -46,5 +46,15 @@ describe('market-indices: Google Finance fallback', () => {
 
   it('returns null when the quote is missing', () => {
     expect(rowFromGooglePage('NIFTY 50', 'NIFTY_50', '<html>consent page</html>')).toBeNull();
+  });
+
+  it('keeps a missing anchor missing instead of turning it into 0', () => {
+    // a page without the month of daily closes: 5D/1M must stay unknown,
+    // or the desk would show a change measured against zero
+    const quoteOnly = PAGE.split('\n').slice(0, 2).join('\n');
+    const row = rowFromGooglePage('NIFTY 50', 'NIFTY_50', quoteOnly);
+    expect(row.oneWeekAgoVal).toBeNull();
+    expect(row.oneMonthAgoVal).toBeNull();
+    expect([num(null), num(undefined), num(''), num('-'), num('1,234.5'), num(0)]).toEqual([null, null, null, null, 1234.5, 0]);
   });
 });

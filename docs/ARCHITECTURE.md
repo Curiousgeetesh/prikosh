@@ -147,6 +147,16 @@ active nav items and range tabs that slide to the choice (framer
 `layoutId`), sparklines that draw in when data lands, and bars that grow
 from their baseline on first render.
 
+**The desk is live.** Everything below reads the one `['market-indices']`
+query (refetched every 60 s, CDN-cached 60 s): the market state beside the
+ticker (open / pre-open / closed / holiday with a ticking countdown, from
+`lib/marketClock.ts`; holidays are inferred when the feed's newest print
+isn't from today during session hours), "Updated Xs ago" on Market pulse,
+values that flash green/red when a refresh moves them (`LiveNumber`), each
+index's position within today's low-high, the "Sectors today" heatmap and
+Nifty 500 breadth (advances/declines, NSE source only). Clock timers pause
+while the tab is hidden (`useNow`).
+
 **Explain mode** is the product's signature: `explain.ts` holds one plain-
 language line per metric; the `<Explain>` component renders it under any
 number when the global toggle (topbar pill, on by default, persisted) is

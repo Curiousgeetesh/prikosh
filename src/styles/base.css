@@ -807,11 +807,75 @@ html {
 
 /* ---------- market ticker (home) ---------- */
 
-.tk {
-  overflow: hidden;
+.tk-wrap {
+  display: flex;
+  align-items: stretch;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
   margin: -8px 0 8px;
+  min-height: 38px;
+}
+
+.tk-state {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 2px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-right: 1px solid var(--hairline);
+}
+
+.tk-state-label {
+  font-weight: 600;
+}
+
+.tk-state-detail {
+  color: var(--ink-secondary);
+}
+
+.tk-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.tk-state.is-open .tk-dot {
+  background: var(--gain);
+}
+
+/* a slow ring while the market is trading */
+.tk-state.is-open .tk-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gain);
+  animation: tk-ring 2s ease-out infinite;
+}
+
+.tk-state.is-pre-open .tk-dot {
+  background: var(--marigold);
+}
+
+@keyframes tk-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.tk {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
@@ -850,7 +914,22 @@ html {
   }
 }
 
+@media (max-width: 640px) {
+  .tk-wrap {
+    flex-direction: column;
+  }
+  .tk-state {
+    padding: 8px 2px;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tk-state.is-open .tk-dot::after {
+    animation: none;
+    display: none;
+  }
   .tk {
     overflow-x: auto;
     -webkit-mask-image: none;
@@ -915,5 +994,181 @@ html {
   .spark-dot {
     opacity: 1;
     animation: none;
+  }
+}
+
+/* ---------- live data ---------- */
+
+.live-num {
+  border-radius: 3px;
+}
+
+.live-num.flash-up {
+  animation: flash-up 1.4s ease-out;
+}
+
+.live-num.flash-down {
+  animation: flash-down 1.4s ease-out;
+}
+
+@keyframes flash-up {
+  from {
+    background: color-mix(in srgb, var(--gain) 28%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gain) 28%, transparent);
+  }
+}
+
+@keyframes flash-down {
+  from {
+    background: color-mix(in srgb, var(--loss) 26%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--loss) 26%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-num.flash-up,
+  .live-num.flash-down {
+    animation: none;
+  }
+}
+
+.updated-ago {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.updated-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gain);
+}
+
+.updated-dot.is-fetching {
+  background: var(--marigold);
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+/* today's low-high with a marker where the price sits now */
+.day-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin: 2px 0 6px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.day-range-track {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--loss) 45%, var(--surface-sunken)), color-mix(in srgb, var(--gain) 45%, var(--surface-sunken)));
+}
+
+.day-range-mark {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 10px;
+  margin-left: -1.5px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+/* sectors today */
+.heat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.heat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.heat-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  padding: 11px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+  transition: background var(--dur-med) var(--ease-out);
+}
+
+.heat-name {
+  font-size: 13.5px;
+  font-weight: 560;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat-pct {
+  font-size: 14px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.heat-val {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.breadth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 560;
+}
+
+.breadth-bar {
+  display: flex;
+  width: 150px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.breadth-up {
+  background: var(--gain);
+}
+
+.breadth-flat {
+  background: var(--hairline-strong);
+}
+
+.breadth-down {
+  background: var(--loss);
+  margin-left: auto;
+}
+
+.breadth-of {
+  font-weight: 400;
+}
+
+@media (max-width: 560px) {
+  .heat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .breadth-bar {
+    width: 96px;
+  }
+  .breadth-of {
+    display: none;
   }
 }

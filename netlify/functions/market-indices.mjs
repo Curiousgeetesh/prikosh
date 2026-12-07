@@ -39,7 +39,10 @@ const YAHOO_SYMBOLS = {
   'NIFTY INFRASTRUCTURE': '^CNXINFRA',
 };
 
-function num(v) {
+/** "1,234.5" / 1234.5 → 1234.5; missing (null, undefined, "", "-") stays null, never 0 */
+export function num(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'string' && !/\d/.test(v)) return null;
   const n = typeof v === 'string' ? Number(v.replace(/,/g, '')) : Number(v);
   return Number.isFinite(n) ? n : null;
 }
@@ -241,6 +244,7 @@ export function rowFromGooglePage(name, symbol, html) {
   return {
     index: name,
     indexSymbol: name,
+    quoteTime: Number(quote[5]) * 1000,
     last,
     variation: change,
     percentChange: num(quote[3]), // already a percentage
@@ -279,6 +283,15 @@ async function getGoogleRows(names) {
   const found = rows.filter(Boolean);
   if (found.length) googleCache = { storedAt: Date.now(), rows: found };
   return found;
+}
+
+/** epoch ms → "07-Dec-2026 15:40" in IST, matching NSE's own timestamp */
+function nseStyleTime(ms) {
+  if (!ms) return null;
+  const d = new Date(ms + 5.5 * 60 * 60 * 1000);
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${istDay(ms)} ${hh}:${mm}`;
 }
 
 const BROWSER_HEADERS = {
@@ -444,7 +457,8 @@ export default async (request) => {
       source,
       historySource: 'Yahoo Finance chart API where available',
       ...(nse.error ? { nseError: nse.error } : {}),
-      timestamp: nse.raw?.timestamp ?? null,
+      // NSE style "07-Dec-2026 15:40" (IST); fallbacks use their newest quote time
+      timestamp: nse.raw?.timestamp ?? nseStyleTime(Math.max(0, ...rows.map((r) => r.quoteTime ?? 0))),
       fetchedAt: new Date().toISOString(),
       indices,
     },

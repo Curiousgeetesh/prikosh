@@ -5,7 +5,7 @@ import { CalendarRange, Layers, Trophy } from 'lucide-react';
 import { FundSearchBox } from '../components/FundSearchBox';
 import { FundXray } from '../components/FundXray';
 import { MarketTicker } from '../components/MarketTicker';
-import { DeskBestWorst, MarketPulse, WatchlistPulse } from '../components/DeskWidgets';
+import { DeskBestWorst, MarketPulse, SectorHeatmap, WatchlistPulse } from '../components/DeskWidgets';
 import { storage } from '../lib/storage';
 import { tidySchemeName } from '../lib/format';
 
@@ -74,6 +74,7 @@ export default function Home() {
       </section>
 
       <MarketPulse />
+      <SectorHeatmap />
       <WatchlistPulse />
       <DeskBestWorst />
 

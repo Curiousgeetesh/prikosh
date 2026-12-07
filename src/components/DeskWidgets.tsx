@@ -14,6 +14,7 @@ import { trailingReturns } from '../lib/analytics';
 import { formatDate, formatNumber, formatPercent } from '../lib/format';
 import {
   BROAD_MARKET_INDICES,
+  SECTOR_MARKET_INDICES,
   getMarketIndices,
   rangeChange,
   rangeLabel,
@@ -21,10 +22,108 @@ import {
 } from '../lib/market';
 import { useAppState } from '../hooks/useAppState';
 import { Signed, Skeleton } from './ui';
+import { LiveNumber } from './LiveNumber';
+import { INDEX_LABELS } from './MarketTicker';
+import { useNow } from '../hooks/useNow';
+import { formatAgo } from '../lib/marketClock';
 import { Sparkline } from './Sparkline';
 import { MarketRangeStrip } from './MarketRangeStrip';
 
 /* ---------------- market pulse ---------------- */
+
+/** "Updated 12s ago", ticking; a spinner-free hint while a refresh is in flight */
+function UpdatedAgo({ at, fetching }: { at: number; fetching: boolean }) {
+  const now = useNow(1000);
+  return (
+    <span className="updated-ago" aria-live="off">
+      <span className={`updated-dot${fetching ? ' is-fetching' : ''}`} aria-hidden />
+      {fetching ? 'Refreshing' : `Updated ${formatAgo(now - at)}`}
+    </span>
+  );
+}
+
+/** Where today's price sits between the day's low and high. */
+function DayRange({ low, high, last }: { low: number | null; high: number | null; last: number | null }) {
+  if (low === null || high === null || last === null || high <= low) return null;
+  const at = Math.min(100, Math.max(0, ((last - low) / (high - low)) * 100));
+  return (
+    <div className="day-range" title={`Day range ${formatNumber(low, 2)} to ${formatNumber(high, 2)}`}>
+      <span className="num">L {formatNumber(low, 0)}</span>
+      <span className="day-range-track" aria-hidden>
+        <motion.span className="day-range-mark" initial={false} animate={{ left: `${at}%` }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} />
+      </span>
+      <span className="num">H {formatNumber(high, 0)}</span>
+    </div>
+  );
+}
+
+/** Sector indices as a heatmap of today's move, with Nifty 500 breadth beside. */
+export function SectorHeatmap() {
+  const { data, isLoading } = useQuery({
+    queryKey: ['market-indices'],
+    queryFn: getMarketIndices,
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
+  });
+  const byName = new Map(data?.indices.map((idx) => [idx.index, idx]) ?? []);
+  const tiles = SECTOR_MARKET_INDICES.map((s) => ({ ...s, row: byName.get(s.index) }))
+    .filter((t) => t.row && t.row.changePct !== null)
+    .sort((a, b) => b.row!.changePct! - a.row!.changePct!);
+  const broad = byName.get('NIFTY 500');
+
+  if (isLoading) return <Skeleton h={150} style={{ marginBottom: 24 }} />;
+  if (tiles.length === 0) return null;
+
+  return (
+    <section style={{ marginBottom: 24 }}>
+      <div className="heat-head">
+        <DeskHeading style={{ margin: 0 }}>Sectors today</DeskHeading>
+        {broad && broad.advances !== null && broad.declines !== null && (
+          <Breadth up={broad.advances} down={broad.declines} flat={broad.unchanged ?? 0} />
+        )}
+      </div>
+      <div className="heat-grid">
+        {tiles.map(({ index, label, row }) => {
+          const pct = row!.changePct!;
+          // colour depth follows the size of the move, capped at ±2.5%
+          const depth = Math.round(10 + Math.min(Math.abs(pct) / 2.5, 1) * 48);
+          return (
+            <div
+              key={index}
+              className="heat-tile"
+              style={{ background: `color-mix(in srgb, var(${pct >= 0 ? '--gain' : '--loss'}) ${depth}%, var(--surface))` }}
+              title={INDEX_LABELS[index] ?? index}
+            >
+              <span className="heat-name">{label}</span>
+              <LiveNumber value={pct} className="num heat-pct">
+                {pct >= 0 ? '+' : ''}
+                {formatNumber(pct, 2)}%
+              </LiveNumber>
+              <span className="num heat-val">{formatNumber(row!.last!, 0)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** How many Nifty 500 stocks are up, flat and down today. */
+function Breadth({ up, down, flat }: { up: number; down: number; flat: number }) {
+  const total = up + down + flat || 1;
+  return (
+    <div className="breadth" aria-label={`Nifty 500 today: ${up} up, ${down} down, ${flat} unchanged`}>
+      <span className="num gain">{up} up</span>
+      <span className="breadth-bar" aria-hidden>
+        <motion.span className="breadth-up" initial={{ width: 0 }} animate={{ width: `${(up / total) * 100}%` }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} />
+        <span className="breadth-flat" style={{ width: `${(flat / total) * 100}%` }} />
+        <motion.span className="breadth-down" initial={{ width: 0 }} animate={{ width: `${(down / total) * 100}%` }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} />
+      </span>
+      <span className="num loss">{down} down</span>
+      <span className="muted breadth-of">in the Nifty 500</span>
+    </div>
+  );
+}
 
 function displayIndexName(name: string): string {
   return name
@@ -35,7 +134,7 @@ function displayIndexName(name: string): string {
 
 export function MarketPulse() {
   const [range, setRange] = useState<MarketRange>('1D');
-  const { data, isError, isLoading, refetch } = useQuery({
+  const { data, isError, isLoading, refetch, dataUpdatedAt, isFetching } = useQuery({
     queryKey: ['market-indices'],
     queryFn: getMarketIndices,
     staleTime: 30 * 1000,
@@ -47,6 +146,7 @@ export function MarketPulse() {
     <section style={{ marginBottom: 24 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
         <DeskHeading style={{ margin: 0 }}>Market pulse</DeskHeading>
+        {dataUpdatedAt > 0 && <UpdatedAgo at={dataUpdatedAt} fetching={isFetching} />}
       </div>
       <MarketRangeStrip
         range={range}
@@ -83,9 +183,9 @@ export function MarketPulse() {
             <motion.div
               key={name}
               className="card"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: i * 0.05, duration: 0.3 }}
               style={{ padding: '14px 16px' }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -97,9 +197,9 @@ export function MarketPulse() {
                 )}
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 4 }}>
-                <span className="num" style={{ fontSize: 20, fontWeight: 650 }}>
-                  {idx.last !== null ? formatNumber(idx.last, 2) : '-'}
-                </span>
+                <LiveNumber value={idx.last} className="num">
+                  <span style={{ fontSize: 20, fontWeight: 650 }}>{idx.last !== null ? formatNumber(idx.last, 2) : '-'}</span>
+                </LiveNumber>
                 <span className="num" style={{ fontSize: 12.5, fontWeight: 600 }}>
                   {change.points !== null ? (
                     <Signed value={change.points}>{formatNumber(change.points, 2)}</Signed>
@@ -116,10 +216,10 @@ export function MarketPulse() {
                   color={change.pct !== null && change.pct < 0 ? 'var(--loss)' : 'var(--series-1)'}
                 />
               </div>
+              <DayRange low={idx.low} high={idx.high} last={idx.last} />
               <div className="muted" style={{ fontSize: 11.5, display: 'grid', gap: 2 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>{rangeLabel(idx, range)}</span>
-                  <span>H {idx.high !== null ? formatNumber(idx.high, 0) : '-'} · L {idx.low !== null ? formatNumber(idx.low, 0) : '-'}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span>Open {idx.open !== null ? formatNumber(idx.open, 0) : '-'}</span>
