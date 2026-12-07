@@ -1,38 +1,43 @@
 /* ============================================================
    PriKosh design tokens
-   Indigo ink on warm paper; marigold reserved for guidance and
-   the Explain layer. Chart series colors are the validated
-   8-slot categorical palette (see docs/DESIGN.md).
+   A research desk, not a landing page: white panels on a cool
+   grey page, sapphire for brand and links, marigold reserved
+   for the Explain layer. One typeface (Mona Sans) with tabular
+   figures for every number. Chart series colors are the
+   validated 8-slot categorical palette (see docs/DESIGN.md).
+
+   Variable names are historical: --indigo is the brand blue.
    ============================================================ */
 
 :root {
-  /* surfaces & ink - light (warm paper) */
-  --bg: #faf9f5;
+  /* surfaces & ink - light */
+  --bg: #f4f6f9;
   --surface: #ffffff;
-  --surface-sunken: #f3f1ea;
-  --ink: #1b1c2e;
-  --ink-secondary: #565a73;
-  --ink-muted: #8b8e9f;
-  --hairline: #e7e5dc;
-  --hairline-strong: #d8d5c9;
+  --surface-sunken: #eff2f6;
+  --ink: #121a2b;
+  --ink-secondary: #485264;
+  --ink-muted: #727c8d;
+  --hairline: #e3e7ed;
+  --hairline-strong: #cbd2dc;
 
-  /* brand */
-  --indigo: #3b3f8c;
-  --indigo-deep: #2e3273;
-  --indigo-wash: #eceafa;
-  --marigold: #e8a320;
-  --marigold-ink: #9a6206; /* marigold legible as text on light */
-  --marigold-wash: #fdf3dd;
+  /* brand: sapphire */
+  --indigo: #2440a8;
+  --indigo-deep: #1a3189;
+  --indigo-wash: #e9eefc;
+  /* explain layer */
+  --marigold: #e3a21a;
+  --marigold-ink: #8a5800;
+  --marigold-wash: #fff5dc;
 
   /* market semantics */
-  --gain: #0b7a3e;
-  --gain-wash: #e7f4ec;
-  --loss: #c23b3b;
-  --loss-wash: #fbecec;
+  --gain: #0a7d44;
+  --gain-wash: #e6f4ec;
+  --loss: #c8372d;
+  --loss-wash: #fcedeb;
 
   /* chart chrome */
-  --chart-grid: #ecebe3;
-  --chart-axis: #c9c7ba;
+  --chart-grid: #edf0f4;
+  --chart-axis: #c5ccd6;
 
   /* chart series - validated categorical order, light */
   --series-1: #2a78d6;
@@ -44,52 +49,52 @@
   --series-7: #e87ba4;
   --series-8: #eb6834;
 
-  /* type */
-  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
-  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+  /* type: one family; "mono" is the same face with tabular figures */
+  --font-display: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* geometry */
-  --radius-s: 8px;
-  --radius-m: 12px;
-  --radius-l: 18px;
-  --shadow-card: 0 1px 2px rgba(27, 28, 46, 0.05), 0 4px 16px rgba(27, 28, 46, 0.05);
-  --shadow-pop: 0 4px 12px rgba(27, 28, 46, 0.1), 0 12px 32px rgba(27, 28, 46, 0.12);
+  /* geometry: small radii, borders over shadows */
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --shadow-card: none;
+  --shadow-pop: 0 2px 6px rgba(18, 26, 43, 0.06), 0 12px 28px rgba(18, 26, 43, 0.1);
 
   /* motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 160ms;
-  --dur-med: 280ms;
-  --dur-slow: 480ms;
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-slow: 420ms;
 
   color-scheme: light;
 }
 
-/* indigo night */
+/* night desk */
 :root[data-theme='dark'] {
-  --bg: #0e0f1a;
-  --surface: #141522;
-  --surface-sunken: #10111c;
-  --ink: #f2f1ec;
-  --ink-secondary: #b9bacb;
-  --ink-muted: #7d7f92;
-  --hairline: #262840;
-  --hairline-strong: #343652;
+  --bg: #0d121c;
+  --surface: #141a26;
+  --surface-sunken: #10151f;
+  --ink: #e9edf3;
+  --ink-secondary: #aeb6c4;
+  --ink-muted: #7c8595;
+  --hairline: #232b3a;
+  --hairline-strong: #313b4d;
 
-  --indigo: #8b8fe8;
-  --indigo-deep: #a5a8f0;
-  --indigo-wash: #1e2038;
-  --marigold: #f0b23e;
-  --marigold-ink: #f0b23e;
+  --indigo: #8ea4f7;
+  --indigo-deep: #a9baf9;
+  --indigo-wash: #1a2340;
+  --marigold: #f2b441;
+  --marigold-ink: #f2b441;
   --marigold-wash: #2a2314;
 
-  --gain: #3dbb72;
+  --gain: #3cc27d;
   --gain-wash: #12291c;
-  --loss: #e36a6a;
-  --loss-wash: #2e1717;
+  --loss: #f0695e;
+  --loss-wash: #301816;
 
-  --chart-grid: #1e2033;
-  --chart-axis: #3a3c55;
+  --chart-grid: #1c2331;
+  --chart-axis: #364154;
 
   /* chart series - same hues stepped for the dark surface */
   --series-1: #3987e5;
@@ -101,8 +106,8 @@
   --series-7: #d55181;
   --series-8: #d95926;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-card: none;
+  --shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.45);
 
   color-scheme: dark;
 }

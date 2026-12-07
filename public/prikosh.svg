@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#3B3F8C"/>
+  <rect width="32" height="32" rx="7" fill="#2440A8"/>
   <!-- an NAV journey ending in marigold: see clearly, invest calmly -->
-  <path d="M6 23.5 L11 17.5 L14.5 20 L20.5 12" fill="none" stroke="#F2F1EC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M20.5 12 L25.5 8.5" fill="none" stroke="#E8A320" stroke-width="2.4" stroke-linecap="round"/>
-  <circle cx="25.5" cy="8.5" r="2.4" fill="#E8A320"/>
-  <path d="M6 26.5h20" stroke="#F2F1EC" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6 23.5 L11 17.5 L14.5 20 L20.5 12" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20.5 12 L25.5 8.5" fill="none" stroke="#E3A21A" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="25.5" cy="8.5" r="2.4" fill="#E3A21A"/>
+  <path d="M6 26.5h20" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

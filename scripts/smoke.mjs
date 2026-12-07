@@ -32,7 +32,7 @@ async function main() {
 
   // 1. home
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('text=eyes open');
+  await page.waitForSelector('text=Look inside a mutual fund');
   await shot('01-home');
 
   // 1b. the search regression: typing "para" must surface Parag Parikh

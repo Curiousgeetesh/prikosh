@@ -89,18 +89,18 @@ export function MarketPulse() {
               style={{ padding: '14px 16px' }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <strong style={{ fontWeight: 700, fontSize: 14 }}>{displayIndexName(name)}</strong>
+                <strong style={{ fontWeight: 600, fontSize: 14 }}>{displayIndexName(name)}</strong>
                 {change.pct !== null && (
-                  <span className={`num ${change.pct >= 0 ? 'gain' : 'loss'}`} style={{ fontWeight: 700, fontSize: 14 }}>
+                  <span className={`num ${change.pct >= 0 ? 'gain' : 'loss'}`} style={{ fontWeight: 600, fontSize: 14 }}>
                     {formatPercent(change.pct, 2, true)}
                   </span>
                 )}
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 4 }}>
-                <span className="num" style={{ fontSize: 20, fontWeight: 800 }}>
+                <span className="num" style={{ fontSize: 20, fontWeight: 650 }}>
                   {idx.last !== null ? formatNumber(idx.last, 2) : '-'}
                 </span>
-                <span className="num" style={{ fontSize: 12.5, fontWeight: 700 }}>
+                <span className="num" style={{ fontSize: 12.5, fontWeight: 600 }}>
                   {change.points !== null ? (
                     <Signed value={change.points}>{formatNumber(change.points, 2)}</Signed>
                   ) : (
@@ -306,12 +306,11 @@ function DeskHeading({ children, style }: { children: React.ReactNode; style?: R
   return (
     <h2
       style={{
-        fontSize: 13,
-        fontWeight: 700,
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase',
-        color: 'var(--ink-muted)',
-        margin: '0 0 10px',
+        fontSize: 17,
+        fontWeight: 600,
+        letterSpacing: '-0.012em',
+        color: 'var(--ink)',
+        margin: '0 0 12px',
         ...style,
       }}
     >
@@ -369,7 +368,7 @@ function DeskCard({
                 {r.sub}
               </span>
             </span>
-            <span className="num" style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: 'nowrap' }}>
+            <span className="num" style={{ fontWeight: 600, fontSize: 13.5, whiteSpace: 'nowrap' }}>
               <Signed value={r.value}>{formatPercent(r.value, 1, true)}</Signed>
               <span className="muted" style={{ fontWeight: 400, fontSize: 10.5 }}>{suffix}</span>
             </span>
@@ -446,7 +445,7 @@ export function WatchlistPulse() {
               <span className="num muted" style={{ fontSize: 12, width: 84, textAlign: 'right' }}>
                 ₹{fund.latest.nav.toFixed(2)}
               </span>
-              <span className="num" style={{ width: 74, textAlign: 'right', fontWeight: 700, fontSize: 13 }}>
+              <span className="num" style={{ width: 74, textAlign: 'right', fontWeight: 600, fontSize: 13 }}>
                 {dayChange !== null ? (
                   <Signed value={dayChange}>{formatPercent(dayChange, 2, true)}</Signed>
                 ) : (

@@ -6,7 +6,7 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
@@ -118,7 +118,7 @@
   font-size: 10.5px;
   font-weight: 600;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface-sunken);
   color: var(--ink-secondary);
   white-space: nowrap;
@@ -161,7 +161,7 @@
 }
 
 .xray-drop-title {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
 }
 
@@ -352,13 +352,13 @@
 .xray-bar-track {
   position: relative;
   height: 12px;
-  border-radius: 99px;
+  border-radius: 3px;
   background: var(--surface-sunken);
 }
 
 .xray-bar-fill {
   height: 100%;
-  border-radius: 99px;
+  border-radius: 3px;
   transition: width var(--dur-slow) var(--ease-out);
 }
 
@@ -382,9 +382,9 @@
   display: inline-block;
   font-family: var(--font-body);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: 4px;
   margin-left: 4px;
   vertical-align: 1px;
 }
@@ -397,7 +397,7 @@
   color: var(--indigo);
   background: var(--indigo-wash);
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .xray-explore {

@@ -10,7 +10,7 @@ export default function NotFound() {
     <div className="page" style={{ maxWidth: 560, textAlign: 'center', paddingTop: 80 }}>
       <div
         className="mono"
-        style={{ fontSize: 13, color: 'var(--marigold-ink)', letterSpacing: '0.12em', marginBottom: 10 }}
+        style={{ fontSize: 14, color: 'var(--ink-muted)', marginBottom: 10 }}
       >
         404
       </div>

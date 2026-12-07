@@ -54,7 +54,6 @@ export default function Leaders() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Category leaders"
         title="Who leads each category, right now"
         sub={`Every direct-growth fund in a category, ranked by 3-year returns with cost, size and risk beside the number so a high return can’t hide anything. Refreshed ${formatDate(DATA.generatedAt)}.`}
       />
@@ -63,10 +62,8 @@ export default function Leaders() {
         <div key={group} style={{ marginBottom: 10 }}>
           <span
             style={{
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              fontSize: 13,
+              fontWeight: 500,
               color: 'var(--ink-muted)',
               marginRight: 10,
             }}
@@ -140,8 +137,9 @@ export default function Leaders() {
               <div
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: 26,
-                  fontWeight: 700,
+                  fontSize: 24,
+                  fontWeight: 600,
+                  fontVariantNumeric: 'tabular-nums',
                   color: i === 0 ? 'var(--marigold-ink)' : 'var(--ink-muted)',
                 }}
               >
@@ -266,10 +264,10 @@ function LeaderStat({
   }
   return (
     <div>
-      <div style={{ fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-muted)' }}>
+      <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
         {label}
       </div>
-      <div className="num" style={{ fontSize: strong ? 17 : 14.5, fontWeight: strong ? 700 : 600 }}>
+      <div className="num" style={{ fontSize: strong ? 17 : 14.5, fontWeight: strong ? 650 : 560 }}>
         {content}
       </div>
     </div>

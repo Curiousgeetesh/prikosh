@@ -43,7 +43,6 @@ export default function Calculators() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="SIP & SWP lab"
         title="Backtest with real dates, real NAVs"
         sub="No assumed 12%. Pick a fund, pick your own start and end dates, and see what a SIP, SWP or lumpsum actually did through those exact markets."
       />

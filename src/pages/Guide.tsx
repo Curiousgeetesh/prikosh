@@ -67,7 +67,6 @@ export default function Guide() {
   return (
     <div className="page" style={{ maxWidth: 860 }}>
       <PageHeader
-        eyebrow="Plain-words guide"
         title="Every number on this dashboard, in one line each"
         sub="The same one-liners Explain mode shows in place, collected here with a little extra context where it helps. No formulas required; the goal is knowing what a number is telling you when you see it."
       />

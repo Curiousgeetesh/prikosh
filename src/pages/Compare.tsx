@@ -87,7 +87,6 @@ export default function Compare() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Compare funds"
         title="Side by side, same yardstick"
         sub="Up to four funds on one rebased chart. Every fund starts at 100 on the same day, so the lines are directly comparable, with returns, risk and consistency laid out underneath."
       />

@@ -481,13 +481,13 @@ export default function FundDetail() {
                     <tr key={window}>
                       <td style={{ fontWeight: 600 }}>{window} year{window > 1 ? 's' : ''}</td>
                       <td className="r">
-                        <span className="gain" style={{ fontWeight: 700 }}>
+                        <span className="gain" style={{ fontWeight: 600 }}>
                           {formatPercent(best.value, 1, true)} p.a.
                         </span>
                       </td>
                       <td className="muted">{formatDate(best.date)}</td>
                       <td className="r">
-                        <span className={worst.value < 0 ? 'loss' : undefined} style={{ fontWeight: 700 }}>
+                        <span className={worst.value < 0 ? 'loss' : undefined} style={{ fontWeight: 600 }}>
                           {formatPercent(worst.value, 1, true)} p.a.
                         </span>
                       </td>
@@ -743,10 +743,8 @@ function Fact({
     <div>
       <div
         style={{
-          fontSize: 10.5,
-          fontWeight: 600,
-          textTransform: 'uppercase',
-          letterSpacing: '0.07em',
+          fontSize: 12.5,
+          fontWeight: 500,
           color: 'var(--ink-muted)',
           marginBottom: 3,
         }}

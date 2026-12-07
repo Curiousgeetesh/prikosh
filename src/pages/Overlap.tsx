@@ -74,7 +74,6 @@ export default function Overlap() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Portfolio overlap"
         title="Are you buying the same stocks twice?"
         sub="Two funds can look different on the label and still own the same companies underneath. Pick two and PriKosh compares their disclosed portfolios stock by stock and sector by sector."
       />
@@ -161,16 +160,16 @@ function SectorPulse() {
               {isLoading || r.change.pct === null ? (
                 <span className="muted mono">-</span>
               ) : (
-                <span className="num" style={{ fontWeight: 700 }}>
+                <span className="num" style={{ fontWeight: 600 }}>
                   <Signed value={r.change.pct}>{formatPercent(r.change.pct, 2, true)}</Signed>
                 </span>
               )}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginTop: 5 }}>
-              <span className="num" style={{ fontSize: 16, fontWeight: 800 }}>
+              <span className="num" style={{ fontSize: 16, fontWeight: 650 }}>
                 {r.idx?.last !== null && r.idx?.last !== undefined ? formatNumber(r.idx.last, 2) : '-'}
               </span>
-              <span className="num" style={{ fontSize: 12.5, fontWeight: 700 }}>
+              <span className="num" style={{ fontSize: 12.5, fontWeight: 600 }}>
                 {r.change.points !== null ? (
                   <Signed value={r.change.points}>{formatNumber(r.change.points, 2)}</Signed>
                 ) : (
@@ -297,7 +296,7 @@ function OverlapResult({ codeA, codeB }: { codeA: number; codeB: number }) {
         <div style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
           <VennBadge pct={result.overlapPct} />
           <div style={{ flex: '1 1 300px' }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: tier.tone, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: tier.tone }}>
               {tier.label}
             </div>
             <h2 style={{ fontSize: 22, margin: '4px 0 8px' }}>
@@ -336,7 +335,7 @@ function OverlapResult({ codeA, codeB }: { codeA: number; codeB: number }) {
                     <td className="muted">{c.sector ?? '-'}</td>
                     <td className="r">{formatNumber(c.weightA, 2)}%</td>
                     <td className="r">{formatNumber(c.weightB, 2)}%</td>
-                    <td className="r mono" style={{ fontWeight: 700 }}>
+                    <td className="r mono" style={{ fontWeight: 600 }}>
                       {formatNumber(c.min, 2)}%
                     </td>
                   </tr>
@@ -426,7 +425,7 @@ function VennBadge({ pct }: { pct: number }) {
         x="95"
         y="71"
         textAnchor="middle"
-        style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, fill: 'var(--ink)' }}
+        style={{ fontFamily: 'var(--font-display)', fontWeight: 650, fontSize: 22, fill: 'var(--ink)', fontVariantNumeric: 'tabular-nums' }}
       >
         <AnimatedNumber value={pct} format={(n) => `${formatNumber(n, 1)}%`} />
       </text>

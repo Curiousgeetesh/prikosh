@@ -126,12 +126,17 @@ NAV ≈ value. ISINs map to scheme codes through `src/data/isin-map.json`
 
 ## Design system
 
-Tokens live in `styles/tokens.css`: indigo ink on warm paper (light) /
-indigo night (dark), marigold reserved for the Explain layer and guidance.
-Chart series colors are a fixed 8-slot categorical palette validated for
-colorblind separation and contrast against both surfaces (see
-`docs/DESIGN.md` notes in tokens.css comments). Display face: Bricolage
-Grotesque; body: Figtree; data/mono: IBM Plex Mono.
+Tokens live in `styles/tokens.css`: a research desk, not a landing page.
+White panels on a cool grey page, sapphire (#2440A8) for brand, links and
+the active state, marigold reserved for the Explain layer; gain/loss keep
+green/red. One typeface, Mona Sans (variable width and weight), at medium
+weights: headings 600, body 400, the wordmark the only wide setting. Every
+number uses tabular figures (`.mono` / `.num` are the same face, aligned).
+Small radii (6/8px), borders instead of shadows, sentence case throughout
+(no tracked all-caps labels), no entrance animations on sections. Shaped in
+Dec 2026 after reviewing Groww, Zerodha, Kuvera, Value Research and
+Tickertape. Chart series colors are a fixed 8-slot categorical palette
+validated for colorblind separation and contrast against both surfaces.
 
 **Explain mode** is the product's signature: `explain.ts` holds one plain-
 language line per metric; the `<Explain>` component renders it under any

@@ -56,14 +56,15 @@ export function PageHeader({
   sub,
   children,
 }: {
-  eyebrow: string;
+  /** optional context line, only when it adds something the title doesn't (e.g. the tax year) */
+  eyebrow?: string;
   title: string;
   sub?: string;
   children?: ReactNode;
 }) {
   return (
     <header style={{ marginBottom: 28 }}>
-      <div className="page-eyebrow">{eyebrow}</div>
+      {eyebrow && <div className="page-eyebrow">{eyebrow}</div>}
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 380px' }}>
           <h1 className="page-title">{title}</h1>
@@ -89,14 +90,7 @@ export function Section({
   explainKey?: string;
 }) {
   return (
-    <motion.section
-      className="card card-pad"
-      style={{ marginBottom: 20 }}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <section className="card card-pad" style={{ marginBottom: 20 }}>
       <div
         style={{
           display: 'flex',
@@ -106,11 +100,11 @@ export function Section({
           flexWrap: 'wrap',
         }}
       >
-        <h2 style={{ fontSize: 18, fontWeight: 700 }}>{title}</h2>
+        <h2 style={{ fontSize: 19, fontWeight: 600, letterSpacing: '-0.015em' }}>{title}</h2>
         <div style={{ marginLeft: 'auto' }}>{right}</div>
       </div>
       {sub && (
-        <p className="muted" style={{ fontSize: 13, marginBottom: 4 }}>
+        <p style={{ fontSize: 14, color: 'var(--ink-secondary)', marginBottom: 4, maxWidth: '72ch' }}>
           {sub}
         </p>
       )}
@@ -119,8 +113,8 @@ export function Section({
           <Explain k={explainKey} />
         </div>
       )}
-      <div style={{ marginTop: 12 }}>{children}</div>
-    </motion.section>
+      <div style={{ marginTop: 14 }}>{children}</div>
+    </section>
   );
 }
 

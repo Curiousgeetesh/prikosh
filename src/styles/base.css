@@ -18,7 +18,9 @@ body {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.55;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
   transition: background var(--dur-med) var(--ease-out);
 }
 
@@ -27,9 +29,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  line-height: 1.15;
+  font-weight: 600;
+  line-height: 1.2;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
 
 p {
@@ -90,61 +93,45 @@ select {
   box-shadow: var(--shadow-card);
 }
 
-/* interactive cards (links, leader rows) lift gently on hover */
+/* interactive cards (links, leader rows): the border answers the pointer */
 .card-lift {
-  transition:
-    transform var(--dur-med) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out),
-    border-color var(--dur-med) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .card-lift:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-pop);
-  border-color: var(--hairline-strong);
+  border-color: var(--indigo);
 }
 
 .card-pad {
-  padding: 20px;
+  padding: 20px 22px;
 }
 
 .page {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 28px 24px 96px;
-  animation: page-in var(--dur-slow) var(--ease-out) both;
+  padding: 32px 28px 96px;
 }
 
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
+/* optional context line above a page title (e.g. the tax year) */
 .page-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--marigold-ink);
-  margin-bottom: 8px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
 }
 
 .page-title {
-  font-size: clamp(26px, 4vw, 34px);
-  font-weight: 700;
+  font-size: clamp(27px, 3.6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 .page-sub {
   color: var(--ink-secondary);
-  max-width: 62ch;
-  margin-top: 8px;
+  max-width: 64ch;
+  margin-top: 10px;
+  font-size: 15.5px;
 }
 
 .btn {
@@ -153,17 +140,13 @@ select {
   gap: 8px;
   padding: 9px 16px;
   border-radius: var(--radius-s);
-  font-weight: 600;
+  font-weight: 560;
   font-size: 14px;
   border: 1px solid transparent;
   transition:
     background var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-.btn:active {
-  transform: scale(0.97);
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .btn-primary {
@@ -172,7 +155,7 @@ select {
 }
 
 :root[data-theme='dark'] .btn-primary {
-  color: #0e0f1a;
+  color: #0d121c;
 }
 
 .btn-primary:hover {
@@ -215,9 +198,11 @@ select {
   margin-bottom: 6px;
 }
 
+/* figures: same face, tabular so columns of numbers line up */
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 .num {
@@ -240,10 +225,10 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: var(--radius-s);
   background: var(--surface-sunken);
   color: var(--ink-secondary);
   border: 1px solid var(--hairline);
@@ -277,10 +262,8 @@ table.data td {
 table.data th {
   text-align: left;
   vertical-align: bottom;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 560;
   color: var(--ink-muted);
   border-bottom: 1px solid var(--hairline-strong);
   white-space: nowrap;
@@ -337,9 +320,9 @@ td.r {
 
 .tab {
   padding: 7px 14px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 560;
   color: var(--ink-secondary);
   white-space: nowrap;
   transition:
@@ -354,7 +337,7 @@ td.r {
 .tab.active {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 0 0 1px var(--hairline-strong);
 }
 
 /* ---------- explain layer (the PriKosh signature) ---------- */
@@ -441,119 +424,6 @@ td.r {
   }
 }
 
-/* ---------- hero backdrop (Home) ---------- */
-
-.hero-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
-}
-
-.hero-backdrop svg {
-  width: 100%;
-  height: 100%;
-}
-
-.bg-grid {
-  stroke: var(--hairline);
-  stroke-width: 1;
-  opacity: 0.55;
-}
-
-.bg-line {
-  fill: none;
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-dasharray: 2600;
-  stroke-dashoffset: 2600;
-  animation: bg-draw 2.4s var(--ease-out) forwards;
-}
-
-.bg-line-indigo {
-  stroke: var(--indigo);
-  opacity: 0.34;
-}
-
-.bg-line-marigold {
-  stroke: var(--marigold);
-  opacity: 0.3;
-  animation-delay: 0.45s;
-}
-
-.bg-area {
-  opacity: 0;
-  animation: bg-fade 1.4s ease-out 1.6s forwards;
-}
-
-.bg-dot {
-  opacity: 0;
-  animation: bg-fade 0.8s ease-out 2.3s forwards, bg-pulse 3.2s ease-in-out 3s infinite;
-}
-
-.bg-dot-indigo {
-  fill: var(--indigo);
-}
-
-.bg-dot-marigold {
-  fill: var(--marigold);
-}
-
-.bg-drift {
-  animation: bg-drift 14s ease-in-out 3s infinite;
-}
-
-@keyframes bg-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes bg-fade {
-  to {
-    opacity: 0.55;
-  }
-}
-
-@keyframes bg-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.2;
-  }
-}
-
-@keyframes bg-drift {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-line {
-    stroke-dashoffset: 0;
-    animation: none;
-  }
-  .bg-area,
-  .bg-dot {
-    opacity: 0.55;
-    animation: none;
-  }
-  .bg-drift {
-    animation: none;
-  }
-}
-
 .desk-row {
   transition: background var(--dur-fast) var(--ease-out);
 }
@@ -569,9 +439,9 @@ td.r {
   align-items: center;
   gap: 7px;
   padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: var(--radius-s);
+  font-size: 12.5px;
+  font-weight: 500;
   border: 1px solid var(--hairline-strong);
   background: var(--surface);
   color: var(--ink-secondary);
@@ -628,17 +498,13 @@ html {
 
 *::-webkit-scrollbar-thumb {
   background: var(--hairline-strong);
-  border-radius: 99px;
+  border-radius: 8px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 *::-webkit-scrollbar-track {
   background: transparent;
-}
-
-.btn-primary:hover {
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--indigo) 35%, transparent);
 }
 
 @media (max-width: 640px) {
@@ -664,4 +530,86 @@ html {
 .skip-link:focus {
   top: 12px;
   text-decoration: none;
+}
+
+/* ---------- home ---------- */
+
+.home-hero {
+  padding: 40px 0 36px;
+  max-width: 760px;
+}
+
+/* the one loud thing on the page: a plain sentence, set large */
+.home-title {
+  font-size: clamp(32px, 5.2vw, 54px);
+  font-weight: 620;
+  font-stretch: 104%;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
+  max-width: 17ch;
+}
+
+.home-sub {
+  margin-top: 18px;
+  max-width: 60ch;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.home-search {
+  margin-top: 26px;
+  max-width: 600px;
+}
+
+.home-try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.home-try span {
+  color: var(--ink-muted);
+}
+
+.home-try a {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 4px;
+}
+
+.home-try a:hover {
+  color: var(--indigo);
+  text-decoration-color: currentColor;
+}
+
+.home-doors {
+  margin-bottom: 28px;
+}
+
+.home-door {
+  display: block;
+  height: 100%;
+  color: inherit;
+}
+
+.home-door:hover {
+  text-decoration: none;
+}
+
+.home-door svg {
+  color: var(--indigo);
+}
+
+.home-door h3 {
+  font-size: 16.5px;
+  margin: 12px 0 6px;
+}
+
+.home-door p {
+  font-size: 14px;
+  color: var(--ink-secondary);
 }

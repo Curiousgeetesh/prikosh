@@ -66,7 +66,7 @@ export default function Tax() {
   return (
     <div className="page" style={{ maxWidth: 900 }}>
       <PageHeader
-        eyebrow="Tax reckoner · FY 2025-26"
+        eyebrow="For FY 2025-26"
         title="What the taxman takes, and when"
         sub="The rules that actually change your returns, category by category. Current for rates in force since July 2024. A reckoner to orient you, not a substitute for your CA."
       />

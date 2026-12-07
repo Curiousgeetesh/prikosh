@@ -48,7 +48,7 @@ export default function App() {
           <img src="/prikosh.svg" alt="" />
           <div>
             <span className="brand-name">PriKosh</span>
-            <span className="brand-hindi">प्रियकोश · see clearly, invest calmly</span>
+            <span className="brand-hindi" lang="hi">प्रियकोश</span>
           </div>
         </button>
 
@@ -81,6 +81,9 @@ export default function App() {
 
       <div>
         <header className="topbar">
+          <button className="topbar-mark" onClick={refreshHome} aria-label="PriKosh home">
+            <img src="/prikosh.svg" alt="" />
+          </button>
           <div className="topbar-search">
             <FundSearchBox
               compact
@@ -96,7 +99,7 @@ export default function App() {
             aria-pressed={explainMode}
           >
             <span className="explain-dot" />
-            Explain {explainMode ? 'on' : 'off'}
+            Explain<span className="explain-state"> {explainMode ? 'on' : 'off'}</span>
           </button>
           <button className="icon-btn" onClick={toggleTheme} aria-label="Switch theme">
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
