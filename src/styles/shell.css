@@ -78,11 +78,31 @@
   text-decoration: none;
 }
 
+.nav-link {
+  position: relative;
+}
+
+.nav-link > svg,
+.nav-text {
+  position: relative;
+}
+
 .nav-link.active {
-  background: var(--surface-sunken);
   color: var(--ink);
   font-weight: 600;
+}
+
+/* slides between items (framer layoutId) */
+.nav-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-s);
+  background: var(--surface-sunken);
   box-shadow: inset 2px 0 0 var(--indigo);
+}
+
+.nav-active-bar {
+  display: none;
 }
 
 .nav-link.active svg {
@@ -216,7 +236,17 @@
 
 .market-range-tab.active {
   color: var(--surface);
+}
+
+.market-range-active {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
   background: var(--ink);
+}
+
+.market-range-text {
+  position: relative;
 }
 
 .market-range-tab:disabled {
@@ -338,8 +368,18 @@
 
   .bottom-nav .nav-link.active {
     background: none;
-    box-shadow: inset 0 2px 0 var(--indigo);
     color: var(--indigo);
+  }
+
+  .bottom-nav .nav-active-bar {
+    display: block;
+    position: absolute;
+    top: -6px;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--indigo);
   }
 }
 

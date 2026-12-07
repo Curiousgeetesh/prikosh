@@ -267,7 +267,7 @@ export function DeskBestWorst() {
             Categories, ranked
           </h3>
           <div style={{ display: 'grid', gap: 8 }}>
-            {data.categories.slice(0, 6).map((c) => {
+            {data.categories.slice(0, 6).map((c, i) => {
               const max = data.categories[0].avg3y;
               return (
                 <Link key={c.display} to="/leaders" style={{ textDecoration: 'none', color: 'inherit' }}>
@@ -279,13 +279,14 @@ export function DeskBestWorst() {
                   </div>
                   <div style={{ background: 'var(--surface-sunken)', borderRadius: 3, height: 6 }}>
                     <div
+                      className="grow-x"
                       style={{
                         width: `${Math.max((c.avg3y / max) * 100, 4)}%`,
                         background: 'var(--indigo)',
                         opacity: 0.75,
                         height: '100%',
                         borderRadius: 3,
-                        transition: 'width 600ms var(--ease-out)',
+                        animationDelay: `${i * 60}ms`,
                       }}
                     />
                   </div>

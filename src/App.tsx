@@ -1,5 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
+import type { LucideIcon } from 'lucide-react';
 import {
   BookOpenText,
   CalendarRange,
@@ -26,6 +28,23 @@ const NAV = [
 ];
 
 const MOBILE_NAV = [NAV[0], NAV[1], NAV[3], NAV[4], NAV[6]];
+
+/** the active highlight glides to the page you picked */
+const NAV_SLIDE = { type: 'spring', stiffness: 520, damping: 42, mass: 0.8 } as const;
+
+function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; icon: LucideIcon; end?: boolean }) {
+  return (
+    <NavLink to={to} end={end} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+      {({ isActive }) => (
+        <>
+          {isActive && <motion.span layoutId="side-nav-active" className="nav-active-bg" transition={NAV_SLIDE} />}
+          <Icon size={17} strokeWidth={2} />
+          <span className="nav-text">{label}</span>
+        </>
+      )}
+    </NavLink>
+  );
+}
 const MOBILE_LABELS = ['Desk', 'Leaders', 'Overlap', 'SIP lab', 'Guide'];
 
 export default function App() {
@@ -53,28 +72,13 @@ export default function App() {
         </button>
 
         <div className="nav-section">Analyse</div>
-        {NAV.slice(0, 4).map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-          >
-            <Icon size={17} strokeWidth={2} />
-            {label}
-          </NavLink>
+        {NAV.slice(0, 4).map((item) => (
+          <SideLink key={item.to} {...item} />
         ))}
 
         <div className="nav-section">Plan & learn</div>
-        {NAV.slice(4).map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-          >
-            <Icon size={17} strokeWidth={2} />
-            {label}
-          </NavLink>
+        {NAV.slice(4).map((item) => (
+          <SideLink key={item.to} {...item} />
         ))}
 
       </aside>
@@ -119,8 +123,13 @@ export default function App() {
             end={end}
             className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
           >
-            <Icon size={18} strokeWidth={2} />
-            {MOBILE_LABELS[i]}
+            {({ isActive }) => (
+              <>
+                {isActive && <motion.span layoutId="bottom-nav-active" className="nav-active-bar" transition={NAV_SLIDE} />}
+                <Icon size={18} strokeWidth={2} />
+                {MOBILE_LABELS[i]}
+              </>
+            )}
           </NavLink>
         ))}
       </nav>

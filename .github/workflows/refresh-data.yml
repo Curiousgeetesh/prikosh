@@ -40,6 +40,9 @@ jobs:
       - name: Rebuild stock master & market sector weights
         run: npm run build:data:stocks
 
+      - name: Rebuild the home page sample panel
+        run: npm run build:data:hero
+
       - name: Guard — verify the refreshed data is sane
         run: |
           node -e "

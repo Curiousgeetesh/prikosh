@@ -138,6 +138,15 @@ Dec 2026 after reviewing Groww, Zerodha, Kuvera, Value Research and
 Tickertape. Chart series colors are a fixed 8-slot categorical palette
 validated for colorblind separation and contrast against both surfaces.
 
+Motion carries meaning or answers an action, and is off under
+`prefers-reduced-motion`. The one orchestrated moment is the home panel
+(`FundXray.tsx`, data baked by `build:data:hero`): a sample fund's sector
+bar sweeps in beside the Nifty 500's, then its top holdings grow; switching
+fund morphs the bars. Otherwise: the market ticker (pauses on hover/focus),
+active nav items and range tabs that slide to the choice (framer
+`layoutId`), sparklines that draw in when data lands, and bars that grow
+from their baseline on first render.
+
 **Explain mode** is the product's signature: `explain.ts` holds one plain-
 language line per metric; the `<Explain>` component renders it under any
 number when the global toggle (topbar pill, on by default, persisted) is

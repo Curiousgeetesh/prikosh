@@ -13,7 +13,8 @@
     "validate": "vitest run src/lib/validate-live.test.ts",
     "build:data:factsheets": "node scripts/pipeline/enrich-factsheets.mjs",
     "build:data:search": "node scripts/pipeline/build-search-index.mjs",
-    "build:data:stocks": "node scripts/pipeline/build-stocks.mjs"
+    "build:data:stocks": "node scripts/pipeline/build-stocks.mjs",
+    "build:data:hero": "node scripts/pipeline/build-hero.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.101.2",

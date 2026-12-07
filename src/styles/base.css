@@ -535,13 +535,23 @@ html {
 /* ---------- home ---------- */
 
 .home-hero {
-  padding: 40px 0 36px;
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 48px;
+  align-items: center;
+  padding: 36px 0 40px;
+}
+
+@media (max-width: 1080px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
 }
 
 /* the one loud thing on the page: a plain sentence, set large */
 .home-title {
-  font-size: clamp(32px, 5.2vw, 54px);
+  font-size: clamp(32px, 4.6vw, 52px);
   font-weight: 620;
   font-stretch: 104%;
   letter-spacing: -0.028em;
@@ -612,4 +622,298 @@ html {
 .home-door p {
   font-size: 14px;
   color: var(--ink-secondary);
+}
+
+/* ---------- home hero panel: a fund, opened up ---------- */
+
+.xr {
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.xr-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-m);
+  background: var(--surface-sunken);
+  overflow-x: auto;
+}
+
+.xr-tab {
+  position: relative;
+  flex: 1 0 auto;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.xr-tab:hover {
+  color: var(--ink);
+}
+
+.xr-tab.active {
+  color: var(--ink);
+}
+
+.xr-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+}
+
+.xr-tab-text {
+  position: relative;
+}
+
+.xr-head {
+  display: grid;
+  gap: 1px;
+  font-size: 15px;
+}
+
+.xr-head .muted {
+  font-size: 12.5px;
+}
+
+.xr-bar-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.xr-bar-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.xr-bar {
+  position: relative;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.xr-bar-fill {
+  display: flex;
+  height: 100%;
+}
+
+.xr-seg {
+  display: block;
+  height: 100%;
+  flex: none;
+  box-shadow: inset -1px 0 0 var(--surface);
+}
+
+.xr-scan {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.xr-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.xr-legend li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) 40px 64px;
+  gap: 8px;
+  align-items: center;
+}
+
+.xr-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.xr-legend .num {
+  text-align: right;
+}
+
+.xr-legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xr-top {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.xr-sub {
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink-secondary);
+}
+
+.xr-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 44px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.xr-top-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xr-top-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.xr-top-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.xr-top-pct {
+  text-align: right;
+}
+
+.xr-link {
+  font-size: 13.5px;
+  font-weight: 560;
+}
+
+/* ---------- market ticker (home) ---------- */
+
+.tk {
+  overflow: hidden;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin: -8px 0 8px;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.tk-track {
+  display: flex;
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: tk-scroll linear infinite;
+}
+
+.tk:hover .tk-track,
+.tk:focus-within .tk-track {
+  animation-play-state: paused;
+}
+
+.tk-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 22px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-right: 1px solid var(--hairline);
+}
+
+.tk-name {
+  color: var(--ink-secondary);
+}
+
+@keyframes tk-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tk-track {
+    animation: none;
+  }
+  .tk-item[aria-hidden] {
+    display: none;
+  }
+}
+
+/* ---------- data arriving ---------- */
+
+/* bars grow from their baseline the first time they render */
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 700ms var(--ease-out) both;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* sparklines draw left to right when their numbers arrive, then the dot lands */
+.spark-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: spark-draw 900ms var(--ease-out) 80ms forwards;
+}
+
+.spark-dot {
+  opacity: 0;
+  animation: spark-dot 260ms ease-out 860ms forwards;
+}
+
+@keyframes spark-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spark-dot {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow-x,
+  .xray-bar-fill {
+    animation: none;
+  }
+  .spark-draw {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .spark-dot {
+    opacity: 1;
+    animation: none;
+  }
 }

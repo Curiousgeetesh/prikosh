@@ -11,7 +11,7 @@ Read docs/ARCHITECTURE.md, docs/DATA.md and docs/METRICS.md before touching data
 - `npm run validate` — cross-checks computed returns vs Kuvera's published numbers (network)
 - `npm run build` — typecheck + production build to dist/
 - `node scripts/smoke.mjs` — drives every page in headless Chrome (needs dev server running)
-- `npm run build:data && npm run build:data:factsheets && npm run build:data:search && npm run build:data:stocks` — monthly data refresh (~6 min)
+- `npm run build:data && npm run build:data:factsheets && npm run build:data:search && npm run build:data:stocks && npm run build:data:hero` — monthly data refresh (~6 min)
 - `SMOKE_BASE=http://localhost:4173 node scripts/smoke.mjs` — smoke against `npm run preview` (dev mode's first search load is slow)
 - `npx netlify-cli deploy --prod --dir dist` — deploy to prikosh.netlify.app
 

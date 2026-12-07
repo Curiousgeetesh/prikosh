@@ -3,6 +3,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { getFund } from '../lib/api';
 import { CalendarRange, Layers, Trophy } from 'lucide-react';
 import { FundSearchBox } from '../components/FundSearchBox';
+import { FundXray } from '../components/FundXray';
+import { MarketTicker } from '../components/MarketTicker';
 import { DeskBestWorst, MarketPulse, WatchlistPulse } from '../components/DeskWidgets';
 import { storage } from '../lib/storage';
 import { tidySchemeName } from '../lib/format';
@@ -47,8 +49,10 @@ export default function Home() {
     });
 
   return (
-    <div className="page" style={{ maxWidth: 1040 }}>
+    <div className="page" style={{ maxWidth: 1160 }}>
+      <MarketTicker />
       <section className="home-hero">
+        <div className="home-hero-text">
         <h1 className="home-title">Look inside a mutual fund before you put money in it.</h1>
         <p className="home-sub">
           Returns, risk, SIP backtests and portfolio overlap for 37,000+ Indian schemes, worked out from their
@@ -65,6 +69,8 @@ export default function Home() {
             </Link>
           ))}
         </p>
+        </div>
+        <FundXray />
       </section>
 
       <MarketPulse />

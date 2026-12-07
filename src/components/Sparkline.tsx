@@ -24,6 +24,8 @@ export function Sparkline({
   return (
     <svg width={width} height={height} aria-hidden="true" style={{ display: 'block' }}>
       <polyline
+        className="spark-draw"
+        pathLength={1}
         points={pts.join(' ')}
         fill="none"
         stroke={color}
@@ -31,7 +33,7 @@ export function Sparkline({
         strokeLinejoin="round"
         strokeLinecap="round"
       />
-      <circle cx={last[0]} cy={last[1]} r="2.4" fill={color} />
+      <circle className="spark-dot" cx={last[0]} cy={last[1]} r="2.4" fill={color} />
     </svg>
   );
 }
