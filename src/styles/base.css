@@ -1172,3 +1172,79 @@ html {
     display: none;
   }
 }
+
+/* ---------- print / Save as PDF ---------- */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-sunken: #f2f4f7;
+    --ink: #121a2b;
+    --ink-secondary: #3c4556;
+    --ink-muted: #5f6878;
+    --hairline: #d9dee5;
+    --hairline-strong: #c3cad4;
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+    font-size: 11.5pt;
+  }
+  /* shell.css loads after this file, so out-rank its grid */
+  body .shell {
+    display: block;
+  }
+  body .page {
+    padding: 0;
+    max-width: none;
+  }
+  .sidebar,
+  .topbar,
+  .bottom-nav,
+  .skip-link,
+  .no-print,
+  .xray-drop,
+  .tk-wrap,
+  button,
+  input[type='range'] {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  .page {
+    padding: 0;
+    max-width: none;
+  }
+  .card,
+  section,
+  .metric-tile {
+    break-inside: avoid;
+  }
+  .card {
+    border-color: var(--hairline-strong);
+  }
+  a {
+    color: inherit;
+  }
+  .explain {
+    display: none;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  input {
+    border: none !important;
+    padding: 0 !important;
+    background: none !important;
+  }
+}

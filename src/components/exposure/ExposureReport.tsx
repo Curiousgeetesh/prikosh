@@ -138,6 +138,7 @@ export function ExposureReport({
             {unplaced && unplaced.value > 0 && ` ${formatINRCompact(unplaced.value)} has no sector yet and is left out.`}
           </p>
           <Explain k="sectorVsMarket" />
+          {result.capRows.length > 0 && <SizeMix result={result} market={index.market.caps} />}
         </div>
 
         <div>
@@ -228,6 +229,50 @@ export function ExposureReport({
         <p className="muted" style={{ fontSize: 12, marginTop: 12 }}>
           {result.unmappedFunds} fund{result.unmappedFunds === 1 ? '' : 's'} couldn’t be opened up into companies, so{' '}
           {result.unmappedFunds === 1 ? 'it stays' : 'they stay'} outside the company and sector rows.
+        </p>
+      )}
+    </div>
+  );
+}
+
+const CAP_ORDER = ['Large', 'Mid', 'Small', 'Other', 'Abroad'];
+const CAP_LABEL: Record<string, string> = {
+  Large: 'Large companies (top 100)',
+  Mid: 'Mid-sized (next 150)',
+  Small: 'Small (next 250)',
+  Other: 'Smaller listed',
+  Abroad: 'Shares abroad',
+};
+
+/** Company size (SEBI's buckets) and overseas share, against the market. */
+function SizeMix({ result, market }: { result: ExposureResult; market?: Record<string, number> }) {
+  const rows = CAP_ORDER.map((cap) => ({
+    cap,
+    pct: result.capRows.find((r) => r.cap === cap)?.eqPct ?? 0,
+    mkt: market?.[cap] ?? 0,
+  })).filter((r) => r.pct > 0.05 || r.mkt > 0.05);
+  const unknown = result.capRows.find((r) => r.cap === UNSPECIFIED)?.eqPct ?? 0;
+  const max = Math.max(...rows.map((r) => Math.max(r.pct, r.mkt)), 10);
+  return (
+    <div style={{ marginTop: 20 }}>
+      <h3 className="xray-h3">By company size</h3>
+      <div className="xray-bars">
+        {rows.map((r) => (
+          <div key={r.cap} className="xray-bar-row">
+            <div className="xray-bar-label">{CAP_LABEL[r.cap] ?? r.cap}</div>
+            <div className="xray-bar-track" aria-hidden>
+              <div className="xray-bar-fill" style={{ width: `${(r.pct / max) * 100}%`, background: 'var(--indigo)' }} />
+              {r.mkt > 0 && <div className="xray-bar-market" style={{ left: `${(r.mkt / max) * 100}%` }} />}
+            </div>
+            <div className="xray-bar-val mono">
+              {formatNumber(r.pct, 1)}%{market ? <span className="muted"> / {formatNumber(r.mkt, 1)}%</span> : null}
+            </div>
+          </div>
+        ))}
+      </div>
+      {unknown > 1 && (
+        <p className="muted" style={{ fontSize: 11.5, marginTop: 8 }}>
+          {formatNumber(unknown, 0)}% couldn’t be matched to a listed company and is left out of the sizes.
         </p>
       )}
     </div>

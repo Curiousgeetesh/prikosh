@@ -152,7 +152,10 @@ export function planOf(name: string): 'direct' | 'regular' | null {
 export function parseCasText(lines: string[], isinToCode: Record<string, number>): CasResult {
   const text = lines.join('\n');
   const asOf =
-    text.match(/(?:as on|as of|for the period[^\n]*?to)\s+(\d{1,2}[-/ ][A-Za-z]{3}[-/ ]\d{4})/i)?.[1] ?? null;
+    text.match(/(?:as on|as of|for the period[^\n]*?to)\s+(\d{1,2}[-/ ][A-Za-z]{3}[-/ ]\d{4})/i)?.[1] ??
+    // CAMS/KFintech header: "01-Jan-2023 To 04-Dec-2026"
+    text.match(/\d{1,2}-[A-Za-z]{3}-\d{4}\s+to\s+(\d{1,2}-[A-Za-z]{3}-\d{4})/i)?.[1] ??
+    null;
 
   // every ISIN mention, with the text that belongs to it (up to the next ISIN)
   const hits = [...text.matchAll(ISIN)];

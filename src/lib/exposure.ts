@@ -18,10 +18,19 @@ import type { BundledHoldingsFile } from './api';
 export interface StockMasterFile {
   generatedAt: string;
   sectors: string[];
-  market: { index: string; proxy: string; asOf: string | null; weights: Record<string, number> };
+  /** size buckets: Large, Mid, Small, Other (listed outside the Nifty 500) */
+  caps?: string[];
+  market: {
+    index: string;
+    proxy: string;
+    asOf: string | null;
+    weights: Record<string, number>;
+    /** the market's size mix, % */
+    caps?: Record<string, number>;
+  };
   aliases: Record<string, string>;
-  /** [symbol|null, name, isin|null, sectorId|-1] */
-  stocks: [string | null, string, string | null, number][];
+  /** [symbol|null, name, isin|null, sectorId|-1, capId|-1] */
+  stocks: [string | null, string, string | null, number, number?][];
 }
 
 export interface StockRef {
@@ -29,6 +38,8 @@ export interface StockRef {
   name: string;
   isin: string | null;
   sector: string | null;
+  /** Large / Mid / Small / Other, or null when unknown */
+  cap?: string | null;
 }
 
 export interface StockIndex {
@@ -56,8 +67,14 @@ export function buildStockIndex(file: StockMasterFile): StockIndex {
   const bySymbol = new Map<string, StockRef>();
   const byIsin = new Map<string, StockRef>();
   const byKey = new Map<string, StockRef>();
-  for (const [symbol, name, isin, sectorId] of file.stocks) {
-    const ref: StockRef = { symbol, name, isin, sector: file.sectors[sectorId] ?? null };
+  for (const [symbol, name, isin, sectorId, capId] of file.stocks) {
+    const ref: StockRef = {
+      symbol,
+      name,
+      isin,
+      sector: file.sectors[sectorId] ?? null,
+      cap: capId !== undefined && capId >= 0 ? (file.caps?.[capId] ?? null) : null,
+    };
     const key = nameKey(name);
     list.push({ ...ref, key });
     if (symbol) bySymbol.set(symbol.toUpperCase(), ref);
@@ -219,6 +236,15 @@ export interface ExposureResult {
   unmappedFunds: number;
   stockRows: ExposureRow[];
   sectorRows: { sector: string; value: number; pct: number; eqPct: number }[];
+  /** size mix of the looked-through equity (only when sizes were supplied) */
+  capRows: { cap: string; value: number; eqPct: number }[];
+}
+
+export const FOREIGN = 'Abroad';
+
+/** Fund holdings of overseas shares are labelled like "Alphabet Inc Forgn. Eq (GOOGL)". */
+export function isForeignHolding(name: string): boolean {
+  return /\bforgn\b|\bforeign\b|\(usa?\)|\bADR\b|\bGDR\b/i.test(name);
 }
 
 export const UNSPECIFIED = 'Unspecified';
@@ -228,7 +254,12 @@ export function cleanSector(sector: string | undefined | null): string {
   return sector;
 }
 
-export function computeExposure(funds: ExposureFundInput[], stocks: ExposureStockInput[]): ExposureResult {
+export function computeExposure(
+  funds: ExposureFundInput[],
+  stocks: ExposureStockInput[],
+  /** size bucket for a company name; leave out to skip the size mix */
+  capOf?: (name: string) => string | null,
+): ExposureResult {
   const byStock = new Map<string, Omit<ExposureRow, 'pct' | 'eqPct'>>();
   const bySector = new Map<string, number>();
   let total = 0;
@@ -272,7 +303,15 @@ export function computeExposure(funds: ExposureFundInput[], stocks: ExposureStoc
   const sectorRows = [...bySector.entries()]
     .map(([sector, value]) => ({ sector, value, pct: share(value, total), eqPct: share(value, mapped) }))
     .sort((a, b) => b.value - a.value);
-  return { total, mapped, unmappedFunds, stockRows, sectorRows };
+  const byCap = new Map<string, number>();
+  if (capOf) {
+    for (const r of stockRows) {
+      const cap = isForeignHolding(r.name) ? FOREIGN : (capOf(r.name) ?? UNSPECIFIED);
+      byCap.set(cap, (byCap.get(cap) ?? 0) + r.value);
+    }
+  }
+  const capRows = [...byCap.entries()].map(([cap, value]) => ({ cap, value, eqPct: share(value, mapped) }));
+  return { total, mapped, unmappedFunds, stockRows, sectorRows, capRows };
 }
 
 /* ---------------- concentration vs market ---------------- */

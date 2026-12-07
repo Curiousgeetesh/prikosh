@@ -189,3 +189,30 @@ describe('fundsLeaningInto', () => {
     ]);
   });
 });
+
+describe('size and abroad mix', () => {
+  it('splits looked-through equity into size buckets, overseas shares apart', async () => {
+    const { computeExposure, isForeignHolding, FOREIGN } = await import('./exposure');
+    expect(isForeignHolding('Alphabet Inc Forgn. Eq (GOOGL)')).toBe(true);
+    expect(isForeignHolding('Amazon. com Inc. (USA) Forgn. Eq (AMZN)')).toBe(true);
+    expect(isForeignHolding('Madras Fertilizers Ltd')).toBe(false);
+    const caps: Record<string, string> = { 'HDFC Bank Ltd': 'Large', 'Dixon Technologies': 'Mid' };
+    const r = computeExposure(
+      [
+        {
+          label: 'F',
+          amount: 1000,
+          holdings: [
+            { name: 'HDFC Bank Ltd', weight: 50, sector: 'Financial' },
+            { name: 'Dixon Technologies', weight: 30, sector: 'Technology' },
+            { name: 'Alphabet Inc Forgn. Eq (GOOGL)', weight: 20, sector: 'Technology' },
+          ],
+        },
+      ],
+      [],
+      (n) => caps[n] ?? null,
+    );
+    const mix = Object.fromEntries(r.capRows.map((c) => [c.cap, Math.round(c.eqPct)]));
+    expect(mix).toEqual({ Large: 50, Mid: 30, [FOREIGN]: 20 });
+  });
+});

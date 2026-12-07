@@ -98,6 +98,10 @@ async function main() {
   await page.goto(`${BASE}/tax`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=What the taxman takes');
   await shot('08-tax');
+  // 7b. my portfolio, empty state (the statement drop)
+  await page.goto(`${BASE}/portfolio`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('text=Drop your CAS statement PDF');
+  await shot('08b-portfolio');
   await page.goto(`${BASE}/guide`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('text=in one line each');
   await shot('09-guide');

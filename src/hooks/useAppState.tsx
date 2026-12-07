@@ -20,6 +20,19 @@ interface AppState {
   watchlist: WatchItem[];
   isWatched: (schemeCode: number) => boolean;
   toggleWatch: (schemeCode: number, schemeName: string) => void;
+  /** Explain lines and navigation in English or Hindi */
+  lang: 'en' | 'hi';
+  toggleLang: () => void;
+}
+
+const LANG_KEY = 'prikosh.lang';
+
+function initialLang(): 'en' | 'hi' {
+  try {
+    return window.localStorage.getItem(LANG_KEY) === 'hi' ? 'hi' : 'en';
+  } catch {
+    return 'en';
+  }
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -34,6 +47,18 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<'light' | 'dark'>(initialTheme);
   const [explainMode, setExplainMode] = useState<boolean>(storage.getExplainMode);
   const [watchlist, setWatchlist] = useState<WatchItem[]>(storage.getWatchlist);
+  const [lang, setLang] = useState<'en' | 'hi'>(initialLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+    try {
+      window.localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      // storage unavailable: the choice lasts for this visit
+    }
+  }, [lang]);
+
+  const toggleLang = useCallback(() => setLang((l) => (l === 'hi' ? 'en' : 'hi')), []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -67,8 +92,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ theme, toggleTheme, explainMode, toggleExplainMode, watchlist, isWatched, toggleWatch }),
-    [theme, toggleTheme, explainMode, toggleExplainMode, watchlist, isWatched, toggleWatch],
+    () => ({ theme, toggleTheme, explainMode, toggleExplainMode, watchlist, isWatched, toggleWatch, lang, toggleLang }),
+    [theme, toggleTheme, explainMode, toggleExplainMode, watchlist, isWatched, toggleWatch, lang, toggleLang],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

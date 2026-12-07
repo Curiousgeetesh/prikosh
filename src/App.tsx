@@ -17,6 +17,7 @@ import {
 import { FundSearchBox } from './components/FundSearchBox';
 import { LiveStatus } from './components/LiveStatus';
 import { useAppState } from './hooks/useAppState';
+import { UI_HI } from './lib/explain.hi';
 
 const NAV = [
   { to: '/', label: 'My desk', icon: Sparkles, end: true },
@@ -34,14 +35,21 @@ const MOBILE_NAV = [NAV[0], NAV[1], NAV[2], NAV[4], NAV[5]];
 /** the active highlight glides to the page you picked */
 const NAV_SLIDE = { type: 'spring', stiffness: 520, damping: 42, mass: 0.8 } as const;
 
+/** a UI word in the visitor's language */
+function useT() {
+  const { lang } = useAppState();
+  return (en: string) => (lang === 'hi' ? (UI_HI[en] ?? en) : en);
+}
+
 function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; icon: LucideIcon; end?: boolean }) {
+  const t = useT();
   return (
     <NavLink to={to} end={end} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
       {({ isActive }) => (
         <>
           {isActive && <motion.span layoutId="side-nav-active" className="nav-active-bg" transition={NAV_SLIDE} />}
           <Icon size={17} strokeWidth={2} />
-          <span className="nav-text">{label}</span>
+          <span className="nav-text">{t(label)}</span>
         </>
       )}
     </NavLink>
@@ -52,7 +60,8 @@ const MOBILE_LABELS = ['Desk', 'Portfolio', 'Leaders', 'Overlap', 'SIP lab'];
 export default function App() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { theme, toggleTheme, explainMode, toggleExplainMode } = useAppState();
+  const { theme, toggleTheme, explainMode, toggleExplainMode, lang, toggleLang } = useAppState();
+  const t = useT();
   const refreshHome = () => {
     navigate('/');
     queryClient.invalidateQueries({ queryKey: ['market-indices'] });
@@ -73,12 +82,12 @@ export default function App() {
           </div>
         </button>
 
-        <div className="nav-section">Analyse</div>
+        <div className="nav-section">{t('Analyse')}</div>
         {NAV.slice(0, 5).map((item) => (
           <SideLink key={item.to} {...item} />
         ))}
 
-        <div className="nav-section">Plan & learn</div>
+        <div className="nav-section">{t('Plan & learn')}</div>
         {NAV.slice(5).map((item) => (
           <SideLink key={item.to} {...item} />
         ))}
@@ -105,7 +114,16 @@ export default function App() {
             aria-pressed={explainMode}
           >
             <span className="explain-dot" />
-            Explain<span className="explain-state"> {explainMode ? 'on' : 'off'}</span>
+            {t('Explain')}
+            <span className="explain-state"> {lang === 'hi' ? (explainMode ? 'चालू' : 'बंद') : explainMode ? 'on' : 'off'}</span>
+          </button>
+          <button
+            className="icon-btn lang-btn"
+            onClick={toggleLang}
+            aria-label={lang === 'hi' ? 'Switch to English' : 'हिंदी में देखें'}
+            title={lang === 'hi' ? 'Switch to English' : 'हिंदी में देखें (Explain mode and menu)'}
+          >
+            {lang === 'hi' ? 'EN' : 'हिं'}
           </button>
           <button className="icon-btn" onClick={toggleTheme} aria-label="Switch theme">
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
@@ -129,7 +147,7 @@ export default function App() {
               <>
                 {isActive && <motion.span layoutId="bottom-nav-active" className="nav-active-bar" transition={NAV_SLIDE} />}
                 <Icon size={18} strokeWidth={2} />
-                {MOBILE_LABELS[i]}
+                {t(MOBILE_LABELS[i])}
               </>
             )}
           </NavLink>

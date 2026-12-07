@@ -8,7 +8,7 @@
  */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Layers, Trash2 } from 'lucide-react';
+import { FileDown, Layers, Trash2 } from 'lucide-react';
 import { PageHeader, Explain, MetricTile, Signed } from '../components/ui';
 import { CasDrop } from '../components/portfolio/CasDrop';
 import { Holdings } from '../components/portfolio/Holdings';
@@ -73,12 +73,23 @@ export default function MyPortfolio() {
 
   return (
     <div className="page">
+      <div className="print-only pf-print-head">
+        <strong>PriKosh portfolio report</strong>
+        <span>
+          Prepared {formatDate(new Date())}
+          {live.navDate ? `, NAVs of ${formatDate(live.navDate)}` : ''}. Figures from the investor’s own CAS statement and
+          public NAV data.
+        </span>
+      </div>
       <PageHeader
         eyebrow={`Statement ${portfolio.asOf ? `as on ${portfolio.asOf}` : `imported ${formatDate(portfolio.importedAt)}`}`}
         title="My portfolio"
         sub={`${portfolio.funds.length} mutual funds, valued with the latest NAV${live.navDate ? ` (${formatDate(live.navDate)})` : ''}. Saved only in this browser.`}
       >
-        <div className="pf-actions">
+        <div className="pf-actions no-print">
+          <button className="btn btn-primary" onClick={() => window.print()} title="Opens your browser’s print window; choose Save as PDF">
+            <FileDown size={15} /> Download PDF report
+          </button>
           <Link to="/overlap" className="btn btn-ghost" onClick={sendToExposure}>
             <Layers size={15} /> See my sector exposure
           </Link>

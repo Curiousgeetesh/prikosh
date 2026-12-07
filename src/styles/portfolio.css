@@ -210,3 +210,19 @@
     grid-column: 1 / -1;
   }
 }
+
+.pf-print-head {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.pf-print-head strong {
+  display: block;
+  font-size: 15pt;
+}
+
+.pf-print-head span {
+  font-size: 9.5pt;
+  color: var(--ink-secondary);
+}

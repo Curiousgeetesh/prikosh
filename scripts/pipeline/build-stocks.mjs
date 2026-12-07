@@ -12,7 +12,9 @@
  *     market    Nifty 500 sector weights, from a Nifty 500 index fund's
  *               disclosed portfolio (same "index fund as benchmark" call as
  *               src/lib/benchmarks.ts)
- *     stocks    [symbol|null, name, isin|null, sectorId|-1]
+ *     stocks    [symbol|null, name, isin|null, sectorId|-1, capId|-1]
+ *               capId: 0 large (Nifty 100), 1 mid (Midcap 150),
+ *               2 small (Smallcap 250), 3 other listed; -1 unknown
  *     aliases   brand / old names → symbol (Paytm → PAYTM, Zomato → ETERNAL)
  *
  * Sector precedence: the sector Groww gives the stock inside fund portfolios
@@ -37,6 +39,13 @@ const BROWSER_UA = {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36',
 };
 const EQUITY_L = 'https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv';
+// size buckets, as SEBI defines them: top 100 large, next 150 mid, next 250 small
+export const CAPS = ['Large', 'Mid', 'Small', 'Other'];
+const CAP_LISTS = [
+  'https://niftyindices.com/IndexConstituent/ind_nifty100list.csv',
+  'https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv',
+  'https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv',
+];
 const INDEX_LISTS = [
   'https://niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv',
   'https://niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv',
@@ -183,6 +192,10 @@ async function marketWeights() {
         proxy: scheme.title ?? scheme.search_id,
         asOf: rows[0]?.portfolio_date ?? null,
         weights,
+        // equity rows kept so the market's size mix can be worked out once caps are known
+        rows: rows
+          .filter((r) => r.nature_name === 'EQUITY')
+          .map((r) => ({ name: r.company_name ?? r.instrument_name ?? '', w: Number(r.corpus_per) || 0 })),
       };
     } catch (e) {
       console.warn(`  ✗ ${scheme.search_id}: ${e.message}`);
@@ -220,6 +233,18 @@ async function main() {
     }
   }
 
+  // 2b. Size buckets. A failed download keeps sizes unknown rather than wrong.
+  const capBySymbol = new Map();
+  for (const [i, url] of CAP_LISTS.entries()) {
+    try {
+      for (const r of parseCSV(await fetchText(url))) if (r.Symbol) capBySymbol.set(r.Symbol, i);
+    } catch (e) {
+      console.warn(`  ✗ size list ${url}: ${e.message}`);
+    }
+  }
+  const capsKnown = capBySymbol.size >= 450;
+  if (!capsKnown) console.warn(`  size lists incomplete (${capBySymbol.size} of 500): sizes left unknown`);
+
   // 3. Every NSE-listed equity: symbol, name, ISIN.
   const listed = parseCSV(await fetchText(EQUITY_L)).filter((r) =>
     ['EQ', 'BE', 'BZ', 'SM', 'ST'].includes(r.SERIES ?? r[' SERIES'] ?? 'EQ'),
@@ -239,13 +264,14 @@ async function main() {
     if (sector) fromGroww++;
     else if ((sector = nseIndustry.get(symbol))) fromNse++;
     seenKeys.add(k);
-    stocks.push([symbol, growwName.get(k) ?? tidyName(name), isin, sector ? SECTORS.indexOf(sector) : -1]);
+    const cap = capsKnown ? (capBySymbol.get(symbol) ?? 3) : -1;
+    stocks.push([symbol, growwName.get(k) ?? tidyName(name), isin, sector ? SECTORS.indexOf(sector) : -1, cap]);
   }
   // Stocks only funds know about (name drift, BSE-only, recent listings).
   let growwOnly = 0;
   for (const [k, sector] of growwSector) {
     if (seenKeys.has(k)) continue;
-    stocks.push([null, growwName.get(k), null, SECTORS.indexOf(sector)]);
+    stocks.push([null, growwName.get(k), null, SECTORS.indexOf(sector), -1]);
     growwOnly++;
   }
   stocks.sort((a, b) => a[1].localeCompare(b[1]));
@@ -253,12 +279,30 @@ async function main() {
   const symbols = new Set(stocks.map((s) => s[0]).filter(Boolean));
   const aliases = Object.fromEntries(Object.entries(ALIASES).filter(([, sym]) => symbols.has(sym)));
 
-  const market = await marketWeights();
+  const { rows: marketRows, ...market } = await marketWeights();
+  if (capsKnown) {
+    const capByKey = new Map(stocks.filter((s) => s[4] >= 0).map((s) => [nameKey(s[1]), s[4]]));
+    for (const s of listed) {
+      const c = capBySymbol.get(s.SYMBOL);
+      if (c !== undefined) capByKey.set(nameKey(s['NAME OF COMPANY']), c);
+    }
+    const sums = [0, 0, 0, 0];
+    let placed = 0;
+    for (const r of marketRows) {
+      const c = capByKey.get(nameKey(r.name));
+      if (c === undefined) continue;
+      sums[c] += r.w;
+      placed += r.w;
+    }
+    if (placed > 90) market.caps = Object.fromEntries(CAPS.map((c, i) => [c, Math.round((sums[i] / placed) * 1000) / 10]));
+    else console.warn(`  market size mix: only ${placed.toFixed(1)}% placed, left out`);
+  }
 
   const out = {
     generatedAt: new Date().toISOString(),
     source: 'NSE EQUITY_L + niftyindices.com constituents + Groww fund portfolios',
     sectors: SECTORS,
+    caps: CAPS,
     market,
     aliases,
     stocks,
@@ -272,6 +316,8 @@ async function main() {
       `${Object.keys(aliases).length} aliases`,
   );
   console.log(`market: ${market.index} via ${market.proxy} (${market.asOf})`);
+  if (market.caps) console.log('  sizes: ' + Object.entries(market.caps).map(([c, w]) => `${c} ${w}%`).join(', '));
+  console.log(`  ${stocks.filter((s) => s[4] >= 0 && s[4] < 3).length} stocks in a size bucket`);
   console.log('  ' + Object.entries(market.weights).map(([s, w]) => `${s} ${w}%`).join(', '));
   if (withSector < 900 || Object.values(market.weights).reduce((a, b) => a + b, 0) < 95) {
     console.error('Stock master looks incomplete — refusing to continue.');

@@ -115,6 +115,26 @@ before it is used.
 
 **"What if I switch?"** (SwitchSimulator.tsx) re-runs computeExposure with money moved from one held fund into another (any fund with a portfolio, or a "Try switching into this" pick from the explore cards) and shows before/after per sector against the market; it calls out any sector the move would push to "high". Apply rewrites the fund list; nothing changes before that.
 
+**My portfolio (`pages/MyPortfolio.tsx`, `lib/portfolio.ts`).** The CAS
+statement's funds, units, cost and full transaction history are kept in
+localStorage only and valued with each fund's latest NAV. FIFO purchase lots
+drive cost, gains, holding periods and tax; XIRR uses every purchase and
+redemption. The commission check compares each regular plan with its direct
+twin (same scheme and option, found by `findDirectTwin`) by measuring both
+NAV histories' 3-year returns, so the gap is real, not an assumed TER. The
+report card compares 3y/5y returns with the category average from the fund's
+factsheet and leaves a fact unmarked when there is no average. The tax
+planner covers equity-oriented funds only (12-month clock, ₹1.25 lakh LTCG
+exemption) and never suggests selling ELSS units still in their lock-in.
+"Download PDF report" is the browser's print-to-PDF with print styles in
+base.css. Holdings for funds outside the bundle come from
+`netlify/functions/fund-holdings.mjs` (Groww fund page, CDN-cached a day);
+an unbundled regular plan uses its direct twin's bundled portfolio.
+
+**Hindi.** A toggle beside Explain switches the Explain lines
+(`lib/explain.hi.ts`) and navigation to Hindi; Noto Sans Devanagari loads only
+when Hindi text is on screen. Page copy stays English.
+
 **CAS statements fill the fund list in one drop.** A CAMS/KFintech CAS (or an
 NSDL/CDSL depository CAS, which also carries shares) is opened with pdf.js on
 the device; the password (PAN, or PAN + DOB) is used only to decrypt and is

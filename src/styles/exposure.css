@@ -525,3 +525,24 @@
     transition: none;
   }
 }
+
+.xray-cost {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin-top: 20px;
+}
+
+.xray-cost-figs {
+  display: grid;
+  justify-items: end;
+  font-size: 14px;
+}
+
+.xray-cost-figs strong {
+  font-size: 22px;
+  font-weight: 650;
+}

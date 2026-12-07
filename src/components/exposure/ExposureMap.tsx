@@ -10,6 +10,7 @@ import { useQueries } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { getHoldings } from '../../lib/api';
 import { computeExposure, matchStock, type StockIndex } from '../../lib/exposure';
+import { nameKey } from '../../lib/analytics';
 import { formatINRCompact, tidySchemeName } from '../../lib/format';
 import { useStockIndex } from '../../hooks/useStockIndex';
 import { FundSearchBox } from '../FundSearchBox';
@@ -18,6 +19,7 @@ import { StockPicker } from './StockPicker';
 import { ImportHoldings, type ImportedFund, type ImportedStock } from './ImportHoldings';
 import { ExposureReport } from './ExposureReport';
 import { SwitchSimulator, type SimFund, type SwitchTarget } from './SwitchSimulator';
+import { FundCosts } from './FundCosts';
 import '../../styles/exposure.css';
 
 const STORAGE_KEY = 'prikosh.overlap.portfolio.v1';
@@ -106,7 +108,8 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
       retry: 1,
     })),
   });
-  const fundsLoading = funds.some((f, i) => f.code !== null && holdings[i]?.isLoading);
+  const pendingFunds = funds.filter((f, i) => f.code !== null && holdings[i]?.isLoading).length;
+  const fundsLoading = pendingFunds > 0;
 
   const fundInputs: SimFund[] = useMemo(
     () =>
@@ -122,7 +125,15 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [funds, ...holdings.map((h) => h.data)],
   );
-  const result = useMemo(() => computeExposure(fundInputs, stocks), [fundInputs, stocks]);
+  const result = useMemo(
+    () =>
+      computeExposure(
+        fundInputs,
+        stocks,
+        index ? (name) => index.byKey.get(nameKey(name))?.cap ?? null : undefined,
+      ),
+    [fundInputs, stocks, index],
+  );
 
   const [switchTarget, setSwitchTarget] = useState<SwitchTarget | null>(null);
   const simRef = useRef<HTMLDivElement>(null);
@@ -320,7 +331,13 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
 
       {result.total > 0 && (
         <div style={{ marginTop: 24 }}>
-          {indexLoading || !index || fundsLoading ? (
+          {fundsLoading && result.mapped > 0 && (
+            <p className="muted" style={{ fontSize: 13, marginBottom: 10 }}>
+              Still opening {pendingFunds} fund{pendingFunds === 1 ? '' : 's'}; the picture below updates when{' '}
+              {pendingFunds === 1 ? 'it arrives' : 'they arrive'}.
+            </p>
+          )}
+          {indexLoading || !index || (fundsLoading && result.mapped === 0) ? (
             <div style={{ display: 'grid', gap: 10 }}>
               <Skeleton h={84} />
               <Skeleton h={220} />
@@ -328,6 +345,7 @@ export function ExposureMap({ portfoliosCovered }: { portfoliosCovered: number |
           ) : (
             <>
               <ExposureReport result={result} index={index} heldFundCodes={heldFundCodes} onTry={tryFund} />
+              <FundCosts funds={fundInputs} />
               <SwitchSimulator
                 ref={simRef}
                 funds={fundInputs}

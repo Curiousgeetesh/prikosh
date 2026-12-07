@@ -2,15 +2,21 @@
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { EXPLAIN } from '../lib/explain';
+import { EXPLAIN_HI } from '../lib/explain.hi';
 import { useAppState } from '../hooks/useAppState';
 
 /** One-line plain-language caption, shown when Explain mode is on. */
 export function Explain({ k, text }: { k?: string; text?: string }) {
-  const { explainMode } = useAppState();
+  const { explainMode, lang } = useAppState();
   if (!explainMode) return null;
-  const line = text ?? (k ? EXPLAIN[k] : undefined);
+  const hindi = lang === 'hi' && k ? EXPLAIN_HI[k] : undefined;
+  const line = text ?? hindi ?? (k ? EXPLAIN[k] : undefined);
   if (!line) return null;
-  return <span className="explain">{line}</span>;
+  return (
+    <span className="explain" lang={hindi ? 'hi' : undefined}>
+      {line}
+    </span>
+  );
 }
 
 export function MetricTile({

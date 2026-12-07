@@ -50,8 +50,8 @@
   --series-8: #eb6834;
 
   /* type: one family; "mono" is the same face with tabular figures */
-  --font-display: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Mona Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Mona Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* geometry: small radii, borders over shadows */

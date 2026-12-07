@@ -394,11 +394,23 @@ export async function getBundledHoldings(): Promise<BundledHoldingsFile | null> 
   return bundledHoldings;
 }
 
+async function directTwinEntry(schemeCode: number, bundle: BundledHoldingsFile) {
+  const { loadSchemeIndex } = await import('./searchIndex');
+  const { findDirectTwin } = await import('./portfolio');
+  const schemes = await loadSchemeIndex();
+  const name = schemes.find((s) => s.schemeCode === schemeCode)?.schemeName;
+  if (!name || !/\bregular\b/i.test(name)) return undefined;
+  const twin = findDirectTwin(name, schemes);
+  return twin ? bundle.funds[String(twin.schemeCode)] : undefined;
+}
+
 export async function getHoldings(
   schemeCode: number,
 ): Promise<{ holdings: Holding[]; asOf: string | null; source: 'bundled' | 'live' } | null> {
   const bundle = await getBundledHoldings();
-  const entry = bundle?.funds[String(schemeCode)];
+  // A regular plan owns exactly what its direct plan owns (only the fee
+  // differs), so an unbundled regular plan borrows its direct twin's portfolio.
+  const entry = bundle?.funds[String(schemeCode)] ?? (bundle ? await directTwinEntry(schemeCode, bundle) : undefined);
   if (entry) {
     return {
       holdings: entry.holdings.map((h) => ({
@@ -419,6 +431,28 @@ export async function getHoldings(
 async function getLiveHoldings(
   schemeCode: number,
 ): Promise<{ holdings: Holding[]; asOf: string | null; source: 'live' } | null> {
+  // 1. our own relay to the fund's Groww page (netlify/functions/fund-holdings)
+  try {
+    const { loadSchemeIndex } = await import('./searchIndex');
+    const name = (await loadSchemeIndex()).find((x) => x.schemeCode === schemeCode)?.schemeName;
+    if (name) {
+      const base = onLocalhost ? 'https://prikosh.netlify.app' : '';
+      const raw = await getJSON<{ asOf: string | null; holdings: Holding[] }>(
+        `${base}/.netlify/functions/fund-holdings?code=${schemeCode}&name=${encodeURIComponent(name)}`,
+        20_000,
+      );
+      if (raw.holdings?.length > 3) {
+        return {
+          holdings: raw.holdings.map((h) => ({ ...h, sector: h.sector ?? undefined, nature: h.nature ?? undefined })),
+          asOf: raw.asOf,
+          source: 'live',
+        };
+      }
+    }
+  } catch {
+    // fall through to the public sources
+  }
+  // 2. mfdata.in, direct then through public CORS proxies
   const target = `https://mfdata.in/api/v1/schemes/${schemeCode}/holdings`;
   const proxies = [(u: string) => u, ...CORS_PROXIES];
   for (const wrap of proxies) {
